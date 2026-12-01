@@ -18,6 +18,9 @@ export function TopBar({
   onOpenCodex,
   onOpenTimeline,
   onOpenLog,
+  motion,
+  systemReducedMotion,
+  onToggleMotion,
 }: {
   stars: number
   starTotal: number
@@ -26,6 +29,11 @@ export function TopBar({
   animals: number
   animalTotal: number
   sound: boolean
+  /** 站内动效是否开启 */
+  motion: boolean
+  /** 系统是否要求减少动效（决定按钮上要不要给一句解释） */
+  systemReducedMotion: boolean
+  onToggleMotion: () => void
   onToggleSound: () => void
   onOpenCodex: () => void
   onOpenTimeline: () => void
@@ -100,6 +108,21 @@ export function TopBar({
             aria-pressed={sound}
           >
             {sound ? '♪ 音效开' : '♪ 音效关'}
+          </button>
+          <button
+            type="button"
+            className={'sound-btn' + (motion ? '' : ' off')}
+            onClick={onToggleMotion}
+            aria-pressed={motion}
+            title={
+              systemReducedMotion && !motion
+                ? '你的系统开了「减少动效」，所以海浪和动物默认静止。点这里让它们动起来。'
+                : motion
+                  ? '海浪与海洋动物正在动'
+                  : '海浪与海洋动物已静止'
+            }
+          >
+            {motion ? '〜 动效开' : '〜 动效关'}
           </button>
         </div>
       </div>

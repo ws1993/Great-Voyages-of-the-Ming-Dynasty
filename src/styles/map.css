@@ -575,3 +575,12 @@
     transform: none;
   }
 }
+
+/* 用户显式打开动效时，覆盖上一个媒体查询里的隐藏（选择器权重更高） */
+html[data-motion='on'] .waves-drift {
+  display: block;
+}
+
+html[data-motion='on'] .sea-rain {
+  display: inline;
+}

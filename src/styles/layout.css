@@ -446,6 +446,35 @@
   }
 }
 
+/* ---------- 单列（900 以下）时的重排 ----------
+   单列下顺序是：地图 → 本程目标 → 手册。
+   地图仍是第一屏第一块，手册紧跟在目标卡后面，
+   这样窄屏也不会出现"翻不到手册"或"手册挤走地图"。 */
+@media (max-width: 900px) {
+  .stage__main {
+    order: 1;
+  }
+
+  .panel {
+    order: 2;
+  }
+
+  /* 单列时右栏变成横排两张卡，把竖向长度换成横向宽度 */
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--gap);
+  }
+}
+
+/* 620 以下再回到一列一卡：两列会把每张卡压到 150px，没法读 */
+@media (max-width: 620px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 620px) {
   .page {
     padding: 16px 16px 40px;

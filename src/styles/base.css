@@ -77,13 +77,33 @@ svg {
   border: 0;
 }
 
-/* 减少动效偏好：全局关掉动画（保持功能可用） */
+/* ============================================================
+   动效偏好
+
+   默认：尊重系统的「减少动效」设置，全部动画近似关闭（功能不受影响）。
+   例外：html[data-motion='on'] 表示用户在本站显式打开了动效。
+
+   为什么需要这个例外：本机等环境的系统「减少动效」常年开着，
+   而地图的海浪与海洋动物是作品的视觉主体，实测用户会以为「没做动效」。
+   因此给一个显式开关，把选择权交回用户；系统偏好仍是默认值。
+   ============================================================ */
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  html:not([data-motion='on']) *,
+  html:not([data-motion='on']) *::before,
+  html:not([data-motion='on']) *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+
+  html:not([data-motion='on']) .waves-drift,
+  html:not([data-motion='on']) .sea-rain {
+    display: none;
+  }
+}
+
+/* 用户显式打开动效时，这两层要恢复显示（其余规则本来就没隐藏它们） */
+html[data-motion='on'] .waves-drift {
+  display: block;
 }

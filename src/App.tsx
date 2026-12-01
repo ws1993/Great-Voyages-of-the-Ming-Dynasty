@@ -19,6 +19,7 @@ import {
   LogList,
   Toast,
 } from './components/Panels'
+import { useMotionPreference } from './lib/motion'
 import { Handbook } from './components/Handbook'
 import { QuizCard, TaskCard } from './components/Games'
 
@@ -28,8 +29,18 @@ import { useProgress, useSound, useToast } from './lib/hooks'
 type ModalKind = 'task' | 'quiz' | 'story' | 'codex' | 'timeline' | 'log' | null
 
 export default function App(): JSX.Element {
-  const { progress, setSound, setVoyage, visitStop, completeTask, completeQuiz, unlockAnimals, addLog } =
-    useProgress()
+  const {
+    progress,
+    setSound,
+    setVoyage,
+    visitStop,
+    completeTask,
+    completeQuiz,
+    unlockAnimals,
+    addLog,
+    resetVoyage,
+  } = useProgress()
+  const { motionOn, systemReduced, setMotion } = useMotionPreference()
   const { play: sound } = useSound(progress.sound)
   const { message, notify } = useToast()
 
@@ -46,8 +57,11 @@ export default function App(): JSX.Element {
   const [modal, setModal] = useState<ModalKind>(null)
 
   const voyage = VOYAGES[voyageN - 1]
+  /** 历史足迹：只增不减，星星 / 徽章 / 图鉴都看这一份 */
   const visited = progress.visited[voyageN] ?? []
-  const explored = visited.length
+  /** 本轮探索：地图上的船、进度条看这一份，「重新开始」只清它 */
+  const run = progress.run[voyageN] ?? []
+  const explored = run.length
   const taskDone = progress.taskDone[voyageN] === true
   const quizDone = progress.quizDone[voyageN] === true
 
@@ -78,7 +92,7 @@ export default function App(): JSX.Element {
 
   const visitPort = useCallback(
     (id: string) => {
-      const revisited = visited.includes(id)
+      const revisited = run.includes(id)
       visitStop(voyageN, id)
       setFocus(id)
       setNote(noteFor(id, revisited ? '（这回再看一遍，说不定有新发现。）' : ''))
@@ -86,17 +100,17 @@ export default function App(): JSX.Element {
     },
     // noteFor 只依赖纯数据，不需要进依赖
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [visited, visitStop, voyageN, sound],
+    [run, visitStop, voyageN, sound],
   )
 
   const nextPort = useCallback(() => {
-    const next = voyage.stops.find((s) => !visited.includes(s))
+    const next = voyage.stops.find((s) => !run.includes(s))
     if (next === undefined) {
       notify('这一程的航线已经走完了')
       return
     }
     visitPort(next)
-  }, [voyage.stops, visited, visitPort, notify])
+  }, [voyage.stops, run, visitPort, notify])
 
   const prevPort = useCallback(() => {
     const idx = focus === null ? -1 : voyage.stops.indexOf(focus)
@@ -106,11 +120,13 @@ export default function App(): JSX.Element {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus, voyage.stops])
 
+  /** 「重新开始」：船回起点 + 本轮探索清零；历史足迹不动，星星与徽章留着 */
   const resetRoute = useCallback(() => {
     setFocus(null)
     setNote(null)
-    notify('想重新走，就从头再点一遍吧')
-  }, [notify])
+    resetVoyage(voyageN)
+    notify('从头再走一遍，已经拿到的星星和徽章都留着')
+  }, [notify, resetVoyage, voyageN])
 
   const selectVoyage = useCallback(
     (n: number) => {
@@ -126,8 +142,8 @@ export default function App(): JSX.Element {
   /* ---------- 「下一步」：全页唯一的主动作，由进度自动推导 ---------- */
   // 下一个还没去过的站点：地图上的声呐引导与主按钮都指向它
   const nextStopId = useMemo(
-    () => voyage.stops.find((s) => !visited.includes(s)) ?? null,
-    [voyage.stops, visited],
+    () => voyage.stops.find((s) => !run.includes(s)) ?? null,
+    [voyage.stops, run],
   )
 
   const nextStep = useMemo<NextStep>(() => {
@@ -262,6 +278,9 @@ export default function App(): JSX.Element {
         animalTotal={ALL_ANIMAL_IDS.length}
         sound={progress.sound}
         onToggleSound={() => setSound(!progress.sound)}
+        motion={motionOn}
+        systemReducedMotion={systemReduced}
+        onToggleMotion={() => setMotion(!motionOn)}
         onOpenCodex={() => setModal('codex')}
         onOpenTimeline={() => setModal('timeline')}
         onOpenLog={() => setModal('log')}
@@ -271,7 +290,7 @@ export default function App(): JSX.Element {
         <div className="stage__main">
           <MapBoard
             voyage={voyage}
-            visited={visited}
+            visited={run}
             focus={focus}
             onPortClick={visitPort}
             onNext={nextPort}
@@ -288,6 +307,7 @@ export default function App(): JSX.Element {
             voyage={voyage}
             next={nextStep}
             explored={explored}
+            routeDone={visited.length >= voyage.stops.length}
             taskDone={taskDone}
             quizDone={quizDone}
             animalUnlocked={animalUnlockedCount}
@@ -299,7 +319,7 @@ export default function App(): JSX.Element {
           />
           <Handbook
             voyage={voyage}
-            visited={visited}
+            visited={run}
             focus={focus}
             unlockedAnimals={progress.animals}
             onSelectStop={visitPort}

@@ -29,8 +29,10 @@ export interface Progress {
   sound: boolean
   /** 上次看到第几程，刷新后回到同一程 */
   voyage: number
-  /** 航次号 → 已探索到的站点 id 列表 */
+  /** 航次号 → 历史足迹的站点 id 列表（只增不减，决定星星与徽章） */
   visited: Record<number, string[]>
+  /** 航次号 → 本轮探索的站点 id 列表（「重新开始」会把它清空） */
+  run: Record<number, string[]>
   taskDone: Record<number, boolean>
   quizDone: Record<number, boolean>
   /** 已解锁的动物 id */
@@ -49,6 +51,7 @@ function defaultProgress(): Progress {
     sound: true,
     voyage: 1,
     visited: {},
+    run: {},
     taskDone: {},
     quizDone: {},
     animals: [],
@@ -83,6 +86,19 @@ function readProgress(): Progress {
         if (!Number.isFinite(n) || !Array.isArray(value)) continue
         base.visited[n] = value.filter((item): item is string => typeof item === 'string')
       }
+    }
+
+    // 本轮探索：老存档没有这一项，就按「已探索到的站点」补齐，升级后进度不会凭空归零
+    if (isRecord(data.run)) {
+      for (const [key, value] of Object.entries(data.run)) {
+        const n = Number(key)
+        if (!Number.isFinite(n) || !Array.isArray(value)) continue
+        base.run[n] = value.filter((item): item is string => typeof item === 'string')
+      }
+    }
+    for (const [key, value] of Object.entries(base.visited)) {
+      const n = Number(key)
+      if (!(n in base.run)) base.run[n] = [...value]
     }
 
     if (isRecord(data.taskDone)) {
@@ -155,6 +171,8 @@ export function useProgress(): {
   unlockAnimals(ids: string[], voyageN?: number): void
   addLog(entry: LogEntry): void
   reset(): void
+  /** 只把本程的探索进度清零（船回到起点），已得的星星与徽章保留 */
+  resetVoyage(voyageN: number): void
 } {
   const [progress, setProgress] = useState<Progress>(() => readProgress())
   const mounted = useRef(false)
@@ -179,9 +197,18 @@ export function useProgress(): {
 
   const visitStop = useCallback((voyageN: number, stopId: string) => {
     setProgress((prev) => {
-      const list = prev.visited[voyageN] ?? []
-      if (list.includes(stopId)) return prev
-      return { ...prev, visited: { ...prev.visited, [voyageN]: [...list, stopId] } }
+      const runList = prev.run[voyageN] ?? []
+      const allList = prev.visited[voyageN] ?? []
+      const inRun = runList.includes(stopId)
+      const inAll = allList.includes(stopId)
+      if (inRun && inAll) return prev
+      return {
+        ...prev,
+        // 本轮探索：会被「重新开始」清零，地图与进度条只看它
+        run: inRun ? prev.run : { ...prev.run, [voyageN]: [...runList, stopId] },
+        // 历史足迹：只增不减，星星与徽章只看它
+        visited: inAll ? prev.visited : { ...prev.visited, [voyageN]: [...allList, stopId] },
+      }
     })
   }, [])
 
@@ -237,6 +264,17 @@ export function useProgress(): {
     saveProgress(fresh)
   }, [])
 
+  /**
+   * 「重新开始」：只把这一程的**本轮探索**清零，船与进度条一起回到起点。
+   * 历史足迹（visited）不动，所以已经拿到的星星、徽章、图鉴都不会被回收。
+   */
+  const resetVoyage = useCallback((voyageN: number) => {
+    setProgress((prev) => {
+      if ((prev.run[voyageN] ?? []).length === 0) return prev
+      return { ...prev, run: { ...prev.run, [voyageN]: [] } }
+    })
+  }, [])
+
   return {
     progress,
     setSound,
@@ -247,6 +285,7 @@ export function useProgress(): {
     unlockAnimals,
     addLog,
     reset,
+    resetVoyage,
   }
 }
 

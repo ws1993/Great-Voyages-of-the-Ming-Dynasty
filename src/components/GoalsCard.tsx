@@ -25,6 +25,7 @@ export function GoalsCard({
   voyage,
   next,
   explored,
+  routeDone,
   taskDone,
   quizDone,
   animalUnlocked,
@@ -37,6 +38,8 @@ export function GoalsCard({
   voyage: Voyage
   next: NextStep
   explored: number
+  /** 航线是否已经完整走过 —— 看历史足迹，重走期间星星不被回收 */
+  routeDone: boolean
   taskDone: boolean
   quizDone: boolean
   animalUnlocked: number
@@ -47,7 +50,6 @@ export function GoalsCard({
   onStory: () => void
 }): JSX.Element {
   const total = voyage.stops.length
-  const routeDone = explored >= total
   const starCount = (routeDone ? 1 : 0) + (taskDone ? 1 : 0) + (quizDone ? 1 : 0)
 
   return (
