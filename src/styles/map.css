@@ -1,0 +1,314 @@
+/* ============================================================
+   航海图（MapBoard）专用样式
+   —— 只负责 SVG 内部的手绘交互：三层航线、地名胶囊、寻宝目标、宝船与云朵。
+      颜色一律取 tokens.css 的变量；动效统一由 base.css 的
+      prefers-reduced-motion 全局收口，这里不重复写媒体查询。
+   ============================================================ */
+
+/* ---------- 航线三层 ---------- */
+
+/* 其他航次的淡白底图 */
+.route-ghost {
+  stroke: var(--white);
+  stroke-width: 11;
+  opacity: 0.18;
+}
+
+/* 白色粗描边：让珊瑚色虚线在陆地与深海上都看得清 */
+.route-under {
+  stroke: var(--white);
+  stroke-width: 19;
+  opacity: 0.8;
+}
+
+/* 本次航线：会自己往前流动的虚线 */
+.route-active {
+  stroke: var(--coral);
+  stroke-width: 9.5;
+  stroke-dasharray: 15 13;
+  stroke-linecap: round;
+  animation: sail 2.2s linear infinite;
+}
+
+/* 已经走过的段更亮；还没走的段压暗、流得慢一点 */
+.route-done {
+  opacity: 1;
+}
+
+.route-todo {
+  opacity: 0.55;
+  animation-duration: 3.6s;
+}
+
+/* 航线上的方向小三角 */
+.route-arrow {
+  fill: var(--coral);
+  stroke: var(--line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+/* ---------- 站点（点 + 地名胶囊） ---------- */
+
+.port {
+  cursor: pointer;
+}
+
+.port-dot {
+  fill: var(--coral);
+  stroke: var(--line);
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.16s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.port:hover .port-dot {
+  transform: scale(1.3);
+}
+
+.port:active .port-dot {
+  transform: scale(1.1);
+}
+
+.port-cap {
+  fill: var(--white);
+  stroke: var(--line);
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: stroke 0.16s ease, fill 0.16s ease, opacity 0.18s ease,
+    transform 0.22s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.port-name {
+  pointer-events: none;
+}
+
+.port:hover .port-cap {
+  stroke: var(--coral);
+}
+
+/* 本航次到达的站点：橙色胶囊（淡橙底 + 珊瑚描边），字仍是深墨色保证对比度 */
+.port.active .port-cap {
+  fill: #ffdda8;
+  stroke: var(--coral-deep);
+  stroke-width: 3;
+}
+
+.port.active .port-dot {
+  fill: var(--coral);
+}
+
+/* 当前所在的站点：加一层脉冲光环 */
+.port-halo {
+  fill: var(--coral);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.port.is-focus .port-halo {
+  opacity: 0.3;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.port.is-focus .port-dot {
+  fill: var(--coral-deep);
+}
+
+.port.is-focus .port-cap {
+  fill: var(--yellow);
+  stroke: var(--line);
+  stroke-width: 3;
+}
+
+/* 别的航次才去的灰点：默认只露灰点，鼠标/键盘聚焦时才浮出浅色地名 */
+.port.off .port-dot {
+  fill: #9fb6c2;
+  stroke: #6f8b9b;
+  stroke-width: 2;
+}
+
+.port.off .port-cap {
+  opacity: 0;
+  transform: translateY(4px) scale(0.92);
+}
+
+.port.off .port-name {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.port.off text {
+  fill: var(--ink-faint);
+}
+
+.port.off:hover .port-cap,
+.port.off:focus-visible .port-cap {
+  opacity: 1;
+  transform: none;
+}
+
+.port.off:hover .port-name,
+.port.off:focus-visible .port-name {
+  opacity: 1;
+}
+
+/* 键盘焦点：胶囊描边转蓝，和 base.css 的虚线焦点环一起给出双重提示 */
+.port:hover .port-cap,
+.port:focus-visible .port-cap {
+  stroke: var(--blue);
+}
+
+.port.active:hover .port-cap {
+  stroke: var(--coral-deep);
+}
+
+/* ---------- 「找一找」目标 ---------- */
+
+.seek-ring {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 4.5;
+  stroke-dasharray: 9 11;
+  stroke-linecap: round;
+  opacity: 0.95;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 9s linear infinite;
+}
+
+.seek-target {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 1.9s ease-in-out infinite;
+}
+
+/* 目标的焦点提示放在光环上，避免 base.css 的方形 outline 压住图形 */
+.seek-target:focus-visible {
+  outline: none;
+}
+
+.seek-target:focus-visible .seek-ring {
+  stroke: var(--blue);
+  opacity: 1;
+}
+
+/* ---------- 宝船与云 ---------- */
+
+/* 船本身不接收指针事件，免得盖住下面的站点 */
+.ship {
+  pointer-events: none;
+}
+
+.float {
+  animation: bob 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cloud {
+  animation: drift 24s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cloud.b {
+  animation-duration: 32s;
+  animation-delay: -6s;
+  animation-direction: alternate-reverse;
+}
+
+/* 装饰件一律不吃点击 */
+.deco {
+  pointer-events: none;
+}
+
+/* 海面上的「西洋」水印 */
+.sea-label {
+  opacity: 0.22;
+  user-select: none;
+}
+
+/* ---------- 关键帧 ---------- */
+
+/* 虚线往前流一格：15 + 13 = 28 */
+@keyframes sail {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(-5px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-15px);
+  }
+  to {
+    transform: translateX(17px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.075);
+  }
+}
+/* ============================================================
+   窄屏（手机）专用：地图可左右拖动查看
+   —— 1200×780 的 viewBox 在 340px 宽的容器里会让 13 单位的地名
+      缩到约 4px，孩子看不清。这里给地图一个最小宽度并允许横向拖动，
+      宽屏（>620px）完全不生效，行为与原来一致。
+   ============================================================ */
+.map-hint {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .map-wrap {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 用 min-width 而不是 width：按规范 min-width 优先于 base.css 里的 max-width:100%，
+     不会被压回容器宽度 */
+  .map-wrap svg {
+    min-width: 640px;
+    max-width: none;
+  }
+
+  .map-hint {
+    display: block;
+    margin: 0;
+    padding: 7px 12px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #8a6e50;
+    background: var(--paper-deep);
+    border-top: 3px dashed #e7cfa3;
+    line-height: 1.4;
+  }
+}

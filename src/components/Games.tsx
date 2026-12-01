@@ -1,0 +1,599 @@
+/**
+ * 游戏层组件：航海任务（装船 / 季风罗盘 / 配配对 / 找一找 / 抢收）+ 知识小问答。
+ *
+ * 状态约定：
+ * - 已通关与否由上层传入的 done 决定（进度保存在上层），组件内部只保存"这一次点了几件"之类的临时状态；
+ * - 每个小游戏都用 key=<航次-玩法> 挂载，切换航次时整体重新挂载，内部状态自然清空，
+ *   不会把上一程的进度串到下一程（CollectGame 里另外用 useEffect 兜了一层并负责清定时器）；
+ * - onDone() 每个小游戏只触发一次（fired ref 守门），避免重复加星。
+ */
+
+import { useEffect, useRef, useState } from 'react'
+import { CargoArt, GemArt } from '../lib/art'
+import type { Voyage } from '../data/voyages'
+
+/** 音效回调：ok 答对 / bad 答错 / gem 捡到小东西 / win 通关 */
+export type SoundFn = (kind: 'ok' | 'bad' | 'gem' | 'win') => void
+
+/** 五个小游戏共用的入参 */
+interface GameProps {
+  voyage: Voyage
+  done: boolean
+  sound: SoundFn
+  notify: (msg: string) => void
+  onDone: () => void
+}
+
+/* ============================================================
+   任务卡外壳
+   ============================================================ */
+
+export function TaskCard({
+  voyage,
+  done,
+  seekDone,
+  sound,
+  notify,
+  onDone,
+}: {
+  voyage: Voyage
+  done: boolean
+  seekDone: boolean
+  sound: SoundFn
+  notify: (msg: string) => void
+  onDone: () => void
+}): JSX.Element {
+  const task = voyage.task
+
+  return (
+    <section className="card">
+      <h3>
+        <span className="ico">✦</span>航海任务
+      </h3>
+
+      <div className="task-head">
+        <div className="task-title">{task.title}</div>
+        <div className={'task-state' + (done ? ' ok' : '')}>{done ? '已通关' : '待完成'}</div>
+      </div>
+
+      <p className="task-desc">{task.desc}</p>
+
+      <GameBody
+        voyage={voyage}
+        done={done}
+        seekDone={seekDone}
+        sound={sound}
+        notify={notify}
+        onDone={onDone}
+      />
+
+      {done && <div className="reward-strip">★ {task.praise}</div>}
+    </section>
+  )
+}
+
+/** 按 task.kind 分发小游戏；key 保证换航次就重挂载 */
+function GameBody({
+  voyage,
+  done,
+  seekDone,
+  sound,
+  notify,
+  onDone,
+}: GameProps & { seekDone: boolean }): JSX.Element {
+  const k = voyage.n + '-' + voyage.task.kind
+
+  switch (voyage.task.kind) {
+    case 'cargo':
+      return <CargoGame key={k} voyage={voyage} done={done} sound={sound} notify={notify} onDone={onDone} />
+    case 'compass':
+      return <CompassGame key={k} voyage={voyage} done={done} sound={sound} notify={notify} onDone={onDone} />
+    case 'match':
+      return <MatchGame key={k} voyage={voyage} done={done} sound={sound} notify={notify} onDone={onDone} />
+    case 'collect':
+      return <CollectGame key={k} voyage={voyage} done={done} sound={sound} notify={notify} onDone={onDone} />
+    case 'seek':
+      return <SeekGame seekDone={seekDone} />
+    default:
+      // 兜底：新增玩法还没实现时，至少别把卡片渲染成空白
+      return <SeekGame seekDone={seekDone} />
+  }
+}
+
+/* ============================================================
+   一、装船大挑战
+   ============================================================ */
+
+type CargoKind = 'porcelain' | 'silk' | 'tea' | 'iron' | 'phone' | 'burger' | 'car' | 'plane'
+
+interface CargoItem {
+  kind: CargoKind
+  name: string
+  ok: boolean
+}
+
+/** 正确 4 件（明代船队真会带的）+ 干扰 4 件（穿越来的） */
+const CARGO_ITEMS: CargoItem[] = [
+  { kind: 'porcelain', name: '青花瓷', ok: true },
+  { kind: 'silk', name: '丝绸', ok: true },
+  { kind: 'tea', name: '茶叶', ok: true },
+  { kind: 'iron', name: '铁器', ok: true },
+  { kind: 'phone', name: '手机', ok: false },
+  { kind: 'burger', name: '汉堡', ok: false },
+  { kind: 'car', name: '汽车', ok: false },
+  { kind: 'plane', name: '飞机', ok: false },
+]
+
+const CARGO_TARGET = CARGO_ITEMS.filter((it) => it.ok).length
+
+function CargoGame({ done, sound, notify, onDone }: GameProps): JSX.Element {
+  const [picked, setPicked] = useState<string[]>([])
+  const [bad, setBad] = useState<string | null>(null)
+  const fired = useRef(false)
+  const timers = useRef<number[]>([])
+
+  // 卸载时清掉"错误高亮"的延时器，避免对已卸载组件 setState
+  useEffect(
+    () => () => {
+      timers.current.forEach((t) => window.clearTimeout(t))
+      timers.current = []
+    },
+    [],
+  )
+
+  const pick = (item: CargoItem) => {
+    if (done || picked.includes(item.kind)) return
+
+    if (!item.ok) {
+      setBad(item.kind)
+      sound('bad')
+      notify('这个东西这个年代还没有哦，再想想')
+      const t = window.setTimeout(() => {
+        setBad((cur) => (cur === item.kind ? null : cur))
+      }, 300)
+      timers.current.push(t)
+      return
+    }
+
+    const next = [...picked, item.kind]
+    setPicked(next)
+    sound('gem')
+    if (next.length >= CARGO_TARGET && !fired.current) {
+      fired.current = true
+      sound('win')
+      onDone()
+    }
+  }
+
+  return (
+    <div className="cargo-grid">
+      {CARGO_ITEMS.map((item) => {
+        const good = item.ok && (done || picked.includes(item.kind))
+        const cls =
+          'cargo' + (good ? ' good' : '') + (bad === item.kind ? ' bad' : '') + (done ? ' done' : '')
+        return (
+          <button
+            key={item.kind}
+            type="button"
+            className={cls}
+            disabled={done}
+            onClick={() => pick(item)}
+            aria-label={item.name}
+          >
+            <CargoArt kind={item.kind} size={38} />
+            <span className="cn">{item.name}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/* ============================================================
+   二、季风罗盘
+   ============================================================ */
+
+const DIRS: { name: string; deg: number }[] = [
+  { name: '北', deg: 0 },
+  { name: '东北', deg: 45 },
+  { name: '东', deg: 90 },
+  { name: '东南', deg: 135 },
+  { name: '南', deg: 180 },
+  { name: '西南', deg: 225 },
+  { name: '西', deg: 270 },
+  { name: '西北', deg: 315 },
+]
+
+/** 冬天吹东北季风，正好把船送向西南的西洋 */
+const COMPASS_ANSWER = '东北'
+
+function CompassGame({ done, sound, notify, onDone }: GameProps): JSX.Element {
+  const [ok, setOk] = useState(false)
+  const fired = useRef(false)
+
+  const choose = (name: string) => {
+    if (done || ok) return
+    if (name === COMPASS_ANSWER) {
+      setOk(true)
+      sound('ok')
+      if (!fired.current) {
+        fired.current = true
+        onDone()
+      }
+      return
+    }
+    sound('bad')
+    notify('再想想：船要往南边、西边走，风得从哪边吹来？')
+  }
+
+  const solved = done || ok
+
+  return (
+    <div className="compass-wrap">
+      <svg className="compass-game" viewBox="0 0 200 200" role="group" aria-label="季风罗盘">
+        {/* 外圈纸色 + 内圈浅蓝 */}
+        <circle cx="100" cy="100" r="94" fill="#FFF6E2" stroke="#5A402C" strokeWidth="5" />
+        <circle cx="100" cy="100" r="76" fill="#9BE7F2" stroke="#5A402C" strokeWidth="3" />
+
+        {/* 四角星指针 */}
+        <path
+          d="M100 24 L108 92 L176 100 L108 108 L100 176 L92 108 L24 100 L92 92 Z"
+          fill="#FFC93C"
+          stroke="#5A402C"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <path d="M100 24 L108 92 L100 100 L92 92 Z" fill="#FF7457" stroke="#5A402C" strokeWidth="2" />
+        <path d="M100 176 L108 108 L100 100 L92 108 Z" fill="#FFFDF6" stroke="#5A402C" strokeWidth="2" />
+        <circle cx="100" cy="100" r="9" fill="#5A402C" />
+
+        {/* 八个方位按钮（用 g 画，键盘也能操作） */}
+        {DIRS.map((d) => {
+          const rad = ((d.deg - 90) * Math.PI) / 180
+          const x = 100 + 62 * Math.cos(rad)
+          const y = 100 + 62 * Math.sin(rad)
+          const cls = 'cw' + (solved && d.name === COMPASS_ANSWER ? ' ok' : '')
+          return (
+            <g
+              key={d.name}
+              className={cls}
+              data-d={d.name}
+              role="button"
+              tabIndex={0}
+              aria-label={d.name}
+              onClick={() => choose(d.name)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  choose(d.name)
+                }
+              }}
+            >
+              <circle cx={x} cy={y} r="15" fill="#FFFDF6" stroke="#5A402C" strokeWidth="2.5" />
+              <text x={x} y={y + 4} textAnchor="middle" fontSize="9" fontWeight="900" fill="#5A402C">
+                {d.name}
+              </text>
+            </g>
+          )
+        })}
+      </svg>
+    </div>
+  )
+}
+
+/* ============================================================
+   三、港口 / 贡品配配对
+   ============================================================ */
+
+function MatchGame({ voyage, done, sound, notify, onDone }: GameProps): JSX.Element {
+  const pairs = voyage.task.pairs ?? []
+  const [sel, setSel] = useState<number | null>(null)
+  const [matched, setMatched] = useState<number[]>([])
+  const fired = useRef(false)
+
+  // 右列固定错开一位：[1,2,0]，让左右两列在视觉上不是一一对齐
+  const order = pairs.length > 1 ? pairs.map((_, i) => (i + 1) % pairs.length) : pairs.map((_, i) => i)
+
+  const chooseLeft = (i: number) => {
+    if (done || matched.includes(i)) return
+    setSel(i)
+    sound('gem')
+  }
+
+  const chooseRight = (i: number) => {
+    if (done || matched.includes(i)) return
+    if (sel === null) {
+      notify('先点左边的地方选一个')
+      return
+    }
+    if (sel === i) {
+      const next = [...matched, i]
+      setMatched(next)
+      setSel(null)
+      sound('ok')
+      if (next.length >= pairs.length && !fired.current) {
+        fired.current = true
+        onDone()
+      }
+      return
+    }
+    sound('bad')
+    notify('不是这一对，再试试')
+  }
+
+  return (
+    <div className="match-row">
+      <div className="match-col">
+        {pairs.map((p, i) => {
+          const cls = 'mitem' + (sel === i ? ' sel' : '') + (done || matched.includes(i) ? ' ok' : '')
+          return (
+            <button key={'l-' + i} type="button" className={cls} onClick={() => chooseLeft(i)}>
+              {p[0]}
+              <small>点我</small>
+            </button>
+          )
+        })}
+      </div>
+      <div className="match-col">
+        {order.map((idx) => {
+          const cls = 'mitem' + (done || matched.includes(idx) ? ' ok' : '')
+          return (
+            <button key={'r-' + idx} type="button" className={cls} onClick={() => chooseRight(idx)}>
+              {pairs[idx][1]}
+              <small>点我配对</small>
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================
+   四、找一找（目标画在地图上，卡片里只放提示）
+   ============================================================ */
+
+function SeekGame({ seekDone }: { seekDone: boolean }): JSX.Element {
+  if (seekDone) {
+    return (
+      <div className="seek-hint">
+        <b>找到啦！</b>
+        <br />
+        去下面答题吧
+      </div>
+    )
+  }
+  return (
+    <div className="seek-hint">
+      <b>看地图！</b>
+      <br />
+      金色虚线光环圈住的就是目标，点它一下
+    </div>
+  )
+}
+
+/* ============================================================
+   五、抢收宝物
+   ============================================================ */
+
+/** 6 件宝物的落点（百分比错落摆放，不叠在一起） */
+const GEM_SPOTS: { left: string; top: string }[] = [
+  { left: '8%', top: '18%' },
+  { left: '23%', top: '44%' },
+  { left: '38%', top: '70%' },
+  { left: '53%', top: '18%' },
+  { left: '68%', top: '44%' },
+  { left: '83%', top: '70%' },
+]
+
+/** 10 秒 = 50 次 × 200ms，每次掉 2% */
+const TICK_MS = 200
+const TICK_PERCENT = 2
+
+function CollectGame({ voyage, done, sound, notify, onDone }: GameProps): JSX.Element {
+  const [playing, setPlaying] = useState(false)
+  const [got, setGot] = useState<number[]>([])
+  const [left, setLeft] = useState(100)
+  const timer = useRef<number | null>(null)
+  const fired = useRef(false)
+
+  const stop = () => {
+    if (timer.current !== null) {
+      window.clearInterval(timer.current)
+      timer.current = null
+    }
+  }
+
+  // 卸载时必须停表，否则 interval 会在后台一直跑（泄漏）
+  useEffect(() => stop, [])
+
+  // 切换航次：停表 + 清空本游戏状态
+  useEffect(() => {
+    stop()
+    setPlaying(false)
+    setGot([])
+    setLeft(100)
+  }, [voyage.n])
+
+  const start = () => {
+    if (timer.current !== null || done) return
+    setPlaying(true)
+    setGot([])
+    setLeft(100)
+
+    let remain = 100
+    timer.current = window.setInterval(() => {
+      remain -= TICK_PERCENT
+      if (remain <= 0) {
+        stop()
+        setLeft(0)
+        setPlaying(false)
+        sound('bad')
+        notify('浪头过去了，再来一次吧')
+        return
+      }
+      setLeft(remain)
+    }, TICK_MS)
+  }
+
+  const grab = (i: number) => {
+    if (!playing || got.includes(i)) return
+    const next = [...got, i]
+    setGot(next)
+    sound('gem')
+    if (next.length >= GEM_SPOTS.length) {
+      stop()
+      setPlaying(false)
+      setLeft(100)
+      if (!fired.current) {
+        fired.current = true
+        sound('win')
+        onDone()
+      }
+    }
+  }
+
+  const cleared = done || got.length >= GEM_SPOTS.length
+
+  return (
+    <>
+      <div className="collect-zone">
+        <div className="wave" />
+        {playing &&
+          GEM_SPOTS.map((spot, i) =>
+            got.includes(i) ? null : (
+              <button
+                key={i}
+                type="button"
+                className="gem"
+                aria-label={'第 ' + (i + 1) + ' 件宝物'}
+                style={{
+                  left: spot.left,
+                  top: spot.top,
+                  background: 'none',
+                  border: 0,
+                  padding: 0,
+                  animationDelay: i * 0.25 + 's',
+                }}
+                onClick={() => grab(i)}
+              >
+                <GemArt index={i} size={42} />
+              </button>
+            ),
+          )}
+        {cleared && <div className="collect-zone__done">宝物全部收进船舱！</div>}
+      </div>
+
+      <div className="timer">
+        <i style={{ width: left + '%' }} />
+      </div>
+
+      {!cleared && (
+        <button
+          type="button"
+          className="btn btn--go btn--block"
+          style={{ marginTop: 10 }}
+          disabled={playing}
+          onClick={start}
+        >
+          {playing ? '收集中…' : '开始抢收（10 秒）'}
+        </button>
+      )}
+    </>
+  )
+}
+
+/* ============================================================
+   六、知识小问答
+   ============================================================ */
+
+const LETTERS = ['A', 'B', 'C', 'D']
+
+export function QuizCard({
+  voyage,
+  done,
+  onDone,
+  sound,
+  notify,
+}: {
+  voyage: Voyage
+  done: boolean
+  onDone: () => void
+  sound: SoundFn
+  notify: (msg: string) => void
+}): JSX.Element {
+  const quiz = voyage.quiz
+  const [solved, setSolved] = useState(false)
+  const [bad, setBad] = useState<number | null>(null)
+  const fired = useRef(false)
+  const timers = useRef<number[]>([])
+
+  useEffect(
+    () => () => {
+      timers.current.forEach((t) => window.clearTimeout(t))
+      timers.current = []
+    },
+    [],
+  )
+
+  // 切到别的航次：清掉上一题的作答痕迹
+  useEffect(() => {
+    setSolved(false)
+    setBad(null)
+    fired.current = false
+  }, [voyage.n])
+
+  const answer = (i: number) => {
+    if (done || solved) return
+
+    if (i === quiz.ans) {
+      setSolved(true)
+      setBad(null)
+      sound('ok')
+      if (!fired.current) {
+        fired.current = true
+        onDone()
+      }
+      return
+    }
+
+    setBad(i)
+    sound('bad')
+    notify('再想想，答案就在上面的航海档案里')
+    const t = window.setTimeout(() => {
+      setBad((cur) => (cur === i ? null : cur))
+    }, 600)
+    timers.current.push(t)
+  }
+
+  const showExplain = solved || done
+
+  return (
+    <section className="card">
+      <h3>
+        <span className="ico">✦</span>知识小问答
+      </h3>
+
+      <div className="quiz-q">{quiz.q}</div>
+
+      <div className="opts">
+        {quiz.opts.map((opt, i) => {
+          const right = showExplain && i === quiz.ans
+          const cls = 'opt' + (right ? ' right' : '') + (bad === i ? ' wrong' : '')
+          return (
+            <button key={i} type="button" className={cls} disabled={showExplain} onClick={() => answer(i)}>
+              {LETTERS[i] ?? '?'}. {opt}
+            </button>
+          )
+        })}
+      </div>
+
+      {showExplain && (
+        <div className="explain show">
+          <b>{solved ? '答对啦！' : '已答对！'}</b>
+          {quiz.explain}
+        </div>
+      )}
+    </section>
+  )
+}

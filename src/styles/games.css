@@ -1,0 +1,356 @@
+/* ============================================================
+   小游戏层：装船 / 罗盘 / 配对 / 找一找 / 抢收 / 问答
+   ============================================================ */
+
+.task-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.task-title {
+  font-size: 14.5px;
+  font-weight: 900;
+}
+
+.task-state {
+  font-size: 11px;
+  font-weight: 900;
+  background: #ede0c6;
+  color: var(--ink-faint);
+  border-radius: var(--r-pill);
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.task-state.ok {
+  background: #d9f0be;
+  color: var(--green-deep);
+}
+
+.task-desc {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-weight: 700;
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.reward-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--green-deep);
+  background: #edf7e2;
+  border: 2px dashed #b6dd97;
+  border-radius: var(--r-sm);
+  padding: 7px 10px;
+  line-height: 1.5;
+}
+
+/* ---------- 装船大挑战 ---------- */
+.cargo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.cargo {
+  background: #fff;
+  border: 3px solid #e3c99f;
+  border-radius: 14px;
+  padding: 7px 3px 6px;
+  text-align: center;
+  transition: 0.15s;
+}
+
+.cargo:hover {
+  transform: translateY(-3px);
+  border-color: var(--coral);
+}
+
+.cargo svg {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto;
+}
+
+.cargo .cn {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  margin-top: 2px;
+}
+
+.cargo.good {
+  background: #dff3c9;
+  border-color: var(--green);
+}
+
+.cargo.bad {
+  background: #ffe0d8;
+  border-color: var(--coral);
+  animation: shake 0.3s;
+}
+
+.cargo.done {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- 季风罗盘 ---------- */
+.compass-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 10px;
+}
+
+.compass-game {
+  width: 200px;
+  height: 200px;
+  max-width: 100%;
+}
+
+.cw {
+  transition: 0.15s;
+  cursor: pointer;
+}
+
+.cw:hover {
+  opacity: 0.8;
+}
+
+.cw.sel circle {
+  fill: var(--yellow);
+}
+
+.cw.ok circle {
+  fill: var(--green);
+}
+
+/* ---------- 配对 ---------- */
+.match-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mitem {
+  background: #fff;
+  border: 3px solid #e3c99f;
+  border-radius: var(--r-sm);
+  padding: 9px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  transition: 0.15s;
+  line-height: 1.4;
+}
+
+.mitem:hover {
+  border-color: var(--coral);
+}
+
+.mitem.sel {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.mitem.ok {
+  border-color: var(--green);
+  background: #dff3c9;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.mitem small {
+  display: block;
+  font-size: 10px;
+  color: var(--ink-faint);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* ---------- 找一找 ---------- */
+.seek-hint {
+  background: #fff0c2;
+  border: 3px dashed #e0b85a;
+  border-radius: var(--r-md);
+  padding: 18px 14px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.8;
+  color: #7b5a20;
+}
+
+.seek-hint b {
+  color: var(--coral-deep);
+}
+
+/* ---------- 抢收宝物 ---------- */
+.collect-zone {
+  position: relative;
+  height: 186px;
+  background: linear-gradient(180deg, #dff5fa, #a6e3f0);
+  border: 3px solid #8fd0e0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.collect-zone .wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 34px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.6) 0 22px,
+    transparent 22px 44px
+  );
+  opacity: 0.6;
+}
+
+.collect-zone__done {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: var(--green-deep);
+  font-size: 15px;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.gem {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  transition: transform 0.12s ease;
+  animation: gemFloat 2.4s ease-in-out infinite;
+}
+
+.gem:hover {
+  transform: scale(1.1);
+}
+
+.gem svg {
+  width: 100%;
+  height: 100%;
+}
+
+.timer {
+  height: 10px;
+  background: #ede0c6;
+  border: var(--stroke-sm) solid var(--line);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.timer i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--yellow), var(--coral));
+  transition: width 0.2s linear;
+}
+
+/* ---------- 问答 ---------- */
+.quiz-q {
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.6;
+  margin-bottom: 11px;
+}
+
+.opts {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.opt {
+  text-align: left;
+  background: #fff;
+  border: 3px solid #e3c99f;
+  border-radius: var(--r-sm);
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #5a4534;
+  transition: 0.15s;
+  line-height: 1.5;
+}
+
+.opt:hover:not(:disabled) {
+  border-color: var(--coral);
+  transform: translateX(3px);
+}
+
+.opt.right {
+  background: #dff3c9;
+  border-color: var(--green);
+}
+
+.opt.wrong {
+  background: #ffe0d8;
+  border-color: var(--coral);
+}
+
+.explain {
+  margin-top: 10px;
+  background: #fff0c2;
+  border: 3px dashed #e0b85a;
+  border-radius: 14px;
+  padding: 11px 13px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  font-weight: 700;
+  color: #6b513b;
+}
+
+.explain b {
+  color: var(--coral-deep);
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes gemFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(8deg);
+  }
+}
+
+@media (max-width: 620px) {
+  .cargo-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .compass-game {
+    width: 168px;
+    height: 168px;
+  }
+}

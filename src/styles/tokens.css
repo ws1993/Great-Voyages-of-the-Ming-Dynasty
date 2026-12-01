@@ -1,0 +1,65 @@
+/* ============================================================
+   设计令牌（Design Tokens）
+   —— 沿用早期单文件设计稿 v2.0 的手绘卡通视觉语言：
+      暖纸底 + 粗棕描边 + 硬阴影 + 珊瑚/柠檬/草绿/海蓝四色
+   所有颜色、圆角、描边、阴影都集中在这里，便于整站统一调整。
+   ============================================================ */
+
+:root {
+  /* 纸质与墨色 */
+  --paper: #fff6e2;
+  --paper-deep: #fff9ea;
+  --paper-edge: #d9bc8e;
+  --ink: #4a3527;
+  --ink-soft: #7b614a;
+  --ink-faint: #9a8065;
+  --line: #5a402c;
+
+  /* 海与陆 */
+  --sea-1: #a6ebf5;
+  --sea-2: #6fcfe9;
+  --sea-3: #43a9d4;
+  --land-a: #b9e478;
+  --land-b: #f8d98d;
+
+  /* 四主色 */
+  --coral: #ff7457;
+  --coral-deep: #e9553b;
+  --yellow: #ffc93c;
+  --yellow-deep: #d9a521;
+  --green: #6cc24a;
+  --green-deep: #3e7a22;
+  --blue: #3b5ba9;
+  --blue-soft: #e3ebff;
+
+  /* 辅助 */
+  --white: #fffdf6;
+  --lock: #c9b79a;
+  --lock-soft: #ede6d6;
+
+  /* 描边与圆角 */
+  --stroke-xs: 2px;
+  --stroke-sm: 2.5px;
+  --stroke-md: 3.5px;
+  --stroke-lg: 5px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* 硬阴影（卡通立体感，非模糊阴影） */
+  --shadow-block: 0 8px 0 var(--paper-edge);
+  --shadow-block-sm: 0 4px 0 var(--paper-edge);
+  --shadow-float: 0 14px 26px rgba(90, 64, 44, 0.14);
+  --shadow-coral: 0 4px 0 var(--coral-deep);
+  --shadow-yellow: 0 4px 0 var(--yellow-deep);
+
+  /* 版面 */
+  --page-max: 1400px;
+  --gap: 20px;
+
+  /* 字体：不依赖网络字体，保证离线与 Vercel 静态部署零外链 */
+  --font-sans: 'HarmonyOS Sans SC', 'MiSans', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif;
+}
