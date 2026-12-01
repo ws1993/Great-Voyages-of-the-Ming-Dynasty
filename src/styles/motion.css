@@ -1,0 +1,151 @@
+/* ============================================================
+   动效层（Motion）
+   —— 只做「增强」不做「必需」：任何动效关掉后功能与信息完全不变。
+   三条原则：
+   1) 同一动作只用一个主 CTA 呼吸，避免整页都在闪；
+   2) 入场一次即止，不做无限循环的装饰动画干扰阅读；
+   3) 点击必须有压感反馈（位移 + 阴影收缩），让「点了」这件事看得见。
+   ============================================================ */
+
+:root {
+  --dur-1: 120ms; /* 即时反馈：hover / active */
+  --dur-2: 200ms; /* 小元素状态切换 */
+  --dur-3: 340ms; /* 卡片、弹层入场 */
+  --dur-4: 560ms; /* 大块布局入场 */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 1.25, 0.4, 1);
+  --stagger: 70ms; /* 入场级联间隔 */
+}
+
+/* ---------- 关键帧 ---------- */
+
+@keyframes m-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes m-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.32);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 下一站的声呐圈：向外扩散并淡出 */
+@keyframes m-sonar {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.55);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+/* 主 CTA 的呼吸光晕：只呼吸阴影，不动位置 */
+@keyframes m-breathe {
+  0%,
+  100% {
+    box-shadow: 0 6px 0 var(--cta-shadow, rgba(90, 64, 44, 0.42)), 0 0 0 0 var(--cta-glow, rgba(255, 116, 87, 0));
+  }
+  50% {
+    box-shadow: 0 6px 0 var(--cta-shadow, rgba(90, 64, 44, 0.42)), 0 0 0 7px var(--cta-glow, rgba(255, 116, 87, 0.22));
+  }
+}
+/* 点完一站后地图上的一次性涟漪 */
+@keyframes m-ripple {
+  from {
+    opacity: 0.7;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.1);
+  }
+}
+
+/* ---------- 首屏入场级联 ---------- */
+/* 用 animation 而非 transition：首帧不会闪出一堆静止元素 */
+
+.hero,
+.board,
+.panel > *,
+.below > * {
+  animation: m-rise var(--dur-4) var(--ease-out) both;
+}
+
+.hero {
+  animation-delay: 0ms;
+}
+
+.board {
+  animation-delay: var(--stagger);
+}
+
+.panel > :nth-child(1) {
+  animation-delay: calc(var(--stagger) * 2);
+}
+
+.panel > :nth-child(2) {
+  animation-delay: calc(var(--stagger) * 3);
+}
+
+.panel > :nth-child(n + 3) {
+  animation-delay: calc(var(--stagger) * 4);
+}
+
+.below > :nth-child(1) {
+  animation-delay: calc(var(--stagger) * 2);
+}
+
+.below > :nth-child(2) {
+  animation-delay: calc(var(--stagger) * 3);
+}
+/* ---------- 统一压感：所有可点按钮都有「按下去」的位移 ---------- */
+
+.btn:active:not(:disabled),
+.vbtn:active,
+.mini:active,
+.goal:active,
+.sound-btn:active,
+.ccard:active,
+.da-item:active,
+.stop:active {
+  transform: translateY(2px) scale(0.995);
+}
+
+/* ---------- 数值变化的一次性弹跳 ---------- */
+/* 数字节点用 key 变化重新挂载即可触发（见 Hero.tsx 的 stat） */
+
+.stat b.bump {
+  animation: m-pop var(--dur-3) var(--ease-spring);
+}
+
+/* ---------- 卡片类 hover 统一抬头 ---------- */
+
+.ccard,
+.da-item {
+  transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out);
+}
+
+.voyage-bar .vbtn {
+  transition: transform var(--dur-1) var(--ease-spring), border-color var(--dur-1) var(--ease-out),
+    background var(--dur-2) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
+}

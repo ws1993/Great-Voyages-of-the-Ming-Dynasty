@@ -64,7 +64,7 @@
   background: #fff;
   border: 3px solid #e3c99f;
   border-radius: 14px;
-  padding: 7px 3px 6px;
+  padding: 9px 4px 7px;
   text-align: center;
   transition: 0.15s;
 }
@@ -74,17 +74,19 @@
   border-color: var(--coral);
 }
 
-.cargo svg {
-  width: 38px;
-  height: 38px;
+.cargo svg,
+.cargo img {
+  width: 46px;
+  height: 46px;
   margin: 0 auto;
+  object-fit: contain;
 }
 
 .cargo .cn {
   display: block;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 900;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .cargo.good {
@@ -111,8 +113,8 @@
 }
 
 .compass-game {
-  width: 200px;
-  height: 200px;
+  width: 220px;
+  height: 220px;
   max-width: 100%;
 }
 
@@ -122,15 +124,15 @@
 }
 
 .cw:hover {
-  opacity: 0.8;
-}
-
-.cw.sel circle {
-  fill: var(--yellow);
+  opacity: 0.85;
 }
 
 .cw.ok circle {
   fill: var(--green);
+}
+
+.cw.ok text {
+  fill: #fff;
 }
 
 /* ---------- 配对 ---------- */
@@ -147,6 +149,11 @@
 }
 
 .mitem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   background: #fff;
   border: 3px solid #e3c99f;
   border-radius: var(--r-sm);
@@ -171,7 +178,7 @@
   border-color: var(--green);
   background: #dff3c9;
   pointer-events: none;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .mitem small {
@@ -179,7 +186,14 @@
   font-size: 10px;
   color: var(--ink-faint);
   font-weight: 700;
-  margin-top: 2px;
+}
+
+.mitem__vis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 1px;
 }
 
 /* ---------- 找一找 ---------- */
@@ -202,7 +216,7 @@
 /* ---------- 抢收宝物 ---------- */
 .collect-zone {
   position: relative;
-  height: 186px;
+  height: 192px;
   background: linear-gradient(180deg, #dff5fa, #a6e3f0);
   border: 3px solid #8fd0e0;
   border-radius: var(--r-md);
@@ -215,39 +229,68 @@
   left: 0;
   width: 200%;
   height: 34px;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.6) 0 22px,
-    transparent 22px 44px
-  );
+  background: repeating-linear-gradient(90deg,
+      rgba(255, 255, 255, 0.6) 0 22px,
+      transparent 22px 44px);
   opacity: 0.6;
 }
 
+.collect-zone__idle,
 .collect-zone__done {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   font-weight: 900;
+  text-align: center;
+  padding: 0 18px;
+}
+
+.collect-zone__idle {
+  color: var(--ink-soft);
+  font-size: 12.5px;
+}
+
+.collect-zone__done {
   color: var(--green-deep);
   font-size: 15px;
-  text-align: center;
-  padding: 0 16px;
+}
+
+.collect-zone__chest {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 253, 246, 0.92);
+  border: 2px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 2px 10px 2px 6px;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--ink);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .gem {
   position: absolute;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   transition: transform 0.12s ease;
   animation: gemFloat 2.4s ease-in-out infinite;
 }
 
 .gem:hover {
-  transform: scale(1.1);
+  transform: scale(1.12);
 }
 
-.gem svg {
+.gem svg,
+.gem img {
   width: 100%;
   height: 100%;
 }
@@ -330,16 +373,19 @@
   25% {
     transform: translateX(-4px);
   }
+
   75% {
     transform: translateX(4px);
   }
 }
 
 @keyframes gemFloat {
+
   0%,
   100% {
     transform: translateY(0) rotate(-8deg);
   }
+
   50% {
     transform: translateY(-12px) rotate(8deg);
   }
@@ -349,8 +395,9 @@
   .cargo-grid {
     grid-template-columns: repeat(4, 1fr);
   }
+
   .compass-game {
-    width: 168px;
-    height: 168px;
+    width: 192px;
+    height: 192px;
   }
 }

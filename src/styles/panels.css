@@ -1,5 +1,5 @@
 /* ============================================================
-   面板层：右侧航海档案、趣事卡、动物乘客、图鉴、年表、提示气泡
+   面板层：右侧航海档案、趣事卡、动物详情、图鉴、年表、航海日志、提示气泡
    ============================================================ */
 
 /* ---------- 通用卡片 ---------- */
@@ -237,6 +237,132 @@
   margin-top: 2px;
 }
 
+/* ---------- 档案内的本程动物与史料证据 ---------- */
+.dossier-animals {
+  background: var(--paper-deep);
+  border: 2.5px solid #e3c99f;
+  border-radius: var(--r-md);
+  padding: 9px 11px 10px;
+  margin-bottom: 12px;
+}
+
+.dossier-animals__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.dossier-animals__head b {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.dossier-animals__head span {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.dossier-animals__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.da-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 2px solid #e7cfa3;
+  border-radius: 12px;
+  padding: 6px 9px;
+  transition: 0.15s;
+}
+
+.da-item:hover {
+  border-color: var(--coral);
+  transform: translateX(2px);
+}
+
+.da-item__art {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #fff9ea;
+  border: 1.5px dashed #dfbf8a;
+  display: grid;
+  place-items: center;
+}
+
+.da-item.is-locked .da-item__art {
+  filter: grayscale(0.85);
+  opacity: 0.62;
+}
+
+.da-item__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.da-item__top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.da-item__top b {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.da-item__top em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--coral-deep);
+}
+
+.conf-tag {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 900;
+  border-radius: var(--r-pill);
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+
+.conf-tag--record {
+  background: #fff0b8;
+  color: #7b5514;
+  border: 1.5px solid #d9a521;
+}
+
+.conf-tag--period {
+  background: #f5efe3;
+  color: var(--ink-soft);
+  border: 1.5px dashed #c9b79a;
+}
+
+.da-item__note {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
 /* 详细档案折叠 */
 details.fact {
   background: #fff;
@@ -280,7 +406,7 @@ details.fact p {
   color: #6b513b;
 }
 
-/* ---------- 趣事卡 ---------- */
+/* ---------- 趣事卡（3:2 宽幅插画） ---------- */
 .story {
   position: relative;
   overflow: hidden;
@@ -290,7 +416,7 @@ details.fact p {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .story__badge {
@@ -316,9 +442,27 @@ details.fact p {
 }
 
 .story__title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 900;
   line-height: 1.3;
+}
+
+.story__art {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: var(--paper-deep);
+  border: var(--stroke-md) solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-block-sm);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.story__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .story__body {
@@ -332,91 +476,11 @@ details.fact p {
   color: #5a4534;
 }
 
-.story__art {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(160deg, #fff3d0, #ffe6c2);
-  border: var(--stroke-sm) dashed #dfbf8a;
-  border-radius: var(--r-md);
-  margin-bottom: 10px;
-  padding: 8px;
-  min-height: 96px;
-}
-
-/* ---------- 动物乘客 ---------- */
-.animals {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
-  gap: 9px;
-}
-
-.animal {
-  background: #fff;
-  border: var(--stroke-md) solid #e3c99f;
-  border-radius: var(--r-md);
-  padding: 8px 6px 9px;
-  text-align: center;
-  transition: 0.16s;
-}
-
-.animal:hover {
-  transform: translateY(-3px);
-  border-color: var(--coral);
-}
-
-.animal.is-locked {
-  background: #fdf8ec;
-  border-style: dashed;
-  border-color: #ddcfae;
-}
-
-.animal.is-locked .animal__art {
-  filter: grayscale(1);
-  opacity: 0.42;
-}
-
-.animal.is-locked .animal__name {
-  color: #a99880;
-}
-
-.animal__art {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 66px;
-  margin-bottom: 4px;
-}
-
-.animal__name {
-  display: block;
-  font-size: 12px;
-  font-weight: 900;
-  line-height: 1.2;
-}
-
-.animal__alias {
-  display: block;
-  font-size: 10px;
-  font-weight: 800;
-  color: var(--coral-deep);
-  margin-top: 2px;
-}
-
-.animal__note {
-  display: block;
-  font-size: 9.5px;
-  font-weight: 700;
-  color: #a1876a;
-  margin-top: 3px;
-  line-height: 1.35;
-}
-
-/* 动物详情弹层 */
+/* ---------- 动物详情弹层 ---------- */
 .animal-sheet {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 80;
   display: grid;
   place-items: center;
   padding: 20px;
@@ -441,7 +505,7 @@ details.fact p {
   background: linear-gradient(160deg, #fff3d0, #ffe6c2);
   border: var(--stroke-sm) dashed #dfbf8a;
   border-radius: var(--r-md);
-  padding: 10px;
+  padding: 12px;
   margin-bottom: 14px;
 }
 
@@ -509,7 +573,7 @@ details.fact p {
 }
 
 /* ---------- 图鉴 ---------- */
-.collection__group + .collection__group {
+.collection__group+.collection__group {
   margin-top: 18px;
   padding-top: 16px;
   border-top: 3px dashed #e7cfa3;
@@ -566,6 +630,7 @@ details.fact p {
 
 .ccard__art {
   display: flex;
+  align-items: center;
   justify-content: center;
   height: 54px;
   margin-bottom: 5px;
@@ -646,11 +711,29 @@ table.timeline-table tr.is-current td {
   background: #fff;
   border: 2px solid #e3c99f;
   border-radius: var(--r-pill);
-  padding: 1px 7px;
+  padding: 1px 8px;
   font-size: 10.5px;
   font-weight: 800;
   color: var(--ink-soft);
   white-space: nowrap;
+}
+
+.table-animal.is-record {
+  background: #fff4cf;
+  border-color: #d9a521;
+  color: #6b4a12;
+}
+
+.table-animal.is-period {
+  border-style: dashed;
+}
+
+.timeline__note {
+  margin-top: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-faint);
+  line-height: 1.5;
 }
 
 /* ---------- 地点知识条 ---------- */
@@ -699,7 +782,7 @@ table.timeline-table tr.is-current td {
   padding: 11px 22px;
   font-size: 14px;
   font-weight: 900;
-  z-index: 80;
+  z-index: 90;
   transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
   max-width: min(90vw, 520px);
@@ -714,6 +797,7 @@ table.timeline-table tr.is-current td {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -724,6 +808,7 @@ table.timeline-table tr.is-current td {
     opacity: 0;
     transform: scale(0.92) translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -741,25 +826,24 @@ table.timeline-table tr.is-current td {
   .badges {
     grid-template-columns: repeat(2, 1fr);
   }
-  .animals {
-    grid-template-columns: repeat(2, 1fr);
-  }
+
   .card {
     padding: 15px 14px;
     border-radius: 22px;
   }
+
   .dossier__title {
     font-size: 19px;
   }
 }
 
 /* ============================================================
-   顶栏（精简版）：作品标识 + 三个读数 + 三个入口
+   顶栏（精简版）：作品标识 + 三个读数 + 四个入口
    ============================================================ */
 
 .hero--bar {
   padding: 16px 22px 20px;
-  align-items: flex-end;
+  align-items: center;
 }
 
 .hero__id {
@@ -780,6 +864,8 @@ table.timeline-table tr.is-current td {
 }
 
 .hero__side {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -836,105 +922,273 @@ table.timeline-table tr.is-current td {
 }
 
 /* ============================================================
-   「本程目标」清单：每行都是一个入口
+   「本程目标」：一个主 CTA + 四个次级入口
+   —— 主 CTA 的配色 / 动效见 motion.css，这里负责版式与次级入口。
    ============================================================ */
 
 .goals {
   display: flex;
   flex-direction: column;
+  gap: 11px;
+}
+
+.goals__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.goals__head h3 {
+  margin: 0;
+}
+
+.goals__stars {
+  display: flex;
+  gap: 2px;
+  font-size: 15px;
+}
+
+.goals__stars i {
+  font-style: normal;
+  line-height: 1;
+  color: #dcc9a6;
+  transition: color var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-spring);
+}
+
+.goals__stars i.on {
+  color: var(--yellow);
+  text-shadow: 0 1px 0 var(--yellow-deep);
+  transform: scale(1.1);
+}
+
+/* 航线小进度条：替代原来那行「继续 / 开始 / 答题」并列的入口 */
+.goals__meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.goals__meter-bar {
+  flex: 1;
+  height: 9px;
+  background: #ede0c6;
+  border: var(--stroke-sm) solid var(--line);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.goals__meter-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--yellow));
+  transition: width 0.45s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+.goals__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
   gap: 8px;
 }
 
-.goal {
+.mini {
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: 100%;
+  gap: 8px;
+  min-width: 0;
   text-align: left;
   background: #fff;
-  border: 3px solid #e3c99f;
-  border-radius: 15px;
-  padding: 8px 10px;
-  transition: 0.15s;
+  border: 2.5px solid #e3c99f;
+  border-radius: 13px;
+  padding: 8px 9px;
+  transition: transform var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out),
+    background var(--dur-1) var(--ease-out);
 }
 
-button.goal:hover,
-.goal:hover {
+.mini:hover {
   border-color: var(--coral);
   transform: translateY(-2px);
 }
 
-.goal.is-done {
+.mini.is-done {
   background: #f4faea;
   border-color: #b6dd97;
 }
 
-.goal__mark {
+.mini__ico {
   flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 9px;
-  background: var(--yellow);
-  border: var(--stroke-sm) solid var(--line);
+  width: 25px;
+  height: 25px;
   display: grid;
   place-items: center;
   font-size: 12px;
   font-weight: 900;
-  color: var(--ink);
+  border-radius: 8px;
+  background: var(--paper-deep);
+  border: var(--stroke-sm) solid var(--line);
 }
 
-.goal.is-done .goal__mark {
+.mini.is-done .mini__ico {
   background: var(--green);
   color: #fff;
   border-color: var(--green-deep);
 }
 
-.goal__body {
+.mini__txt {
   min-width: 0;
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 1px;
 }
 
-.goal__body b {
-  font-size: 13px;
+.mini__txt b {
+  font-size: 12px;
   font-weight: 900;
-  line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.goal__body small {
+.mini__txt small {
   font-size: 10.5px;
   font-weight: 700;
   color: var(--ink-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.goal__btn {
-  flex: none;
-  padding: 6px 12px;
-  font-size: 12px;
-  border-width: var(--stroke-sm);
-  box-shadow: 0 3px 0 var(--paper-edge);
-}
-
-.goal--story {
+.mini--story {
   background: #fff8e6;
   border-style: dashed;
 }
 
-.goal__go {
-  flex: none;
-  font-size: 18px;
+/* ---------- 主 CTA：本程「下一步」的视觉 ---------- */
+
+.lead-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 12px;
+  text-align: left;
+  padding: 14px 16px;
+  border: var(--stroke-lg) solid var(--line);
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(150deg, var(--coral) 0%, var(--coral-deep) 100%);
+  --cta-shadow: var(--coral-deep);
+  --cta-glow: rgba(255, 116, 87, 0.24);
+  box-shadow: 0 6px 0 var(--coral-deep);
+  animation: m-breathe 3.6s var(--ease-out) infinite;
+  transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
+}
+
+/* 斜向扫光：hover 时从左掠过，给「可以点」的暗示 */
+.lead-cta::after {
+  content: '';
+  position: absolute;
+  inset: -20% -40%;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.42) 48%,
+    transparent 58%
+  );
+  transform: translateX(-130%);
+  transition: transform var(--dur-4) var(--ease-out);
+  pointer-events: none;
+}
+
+.lead-cta:hover::after {
+  transform: translateX(130%);
+}
+
+.lead-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 var(--cta-shadow);
+}
+
+.lead-cta:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--cta-shadow);
+  animation: none;
+}
+
+.lead-cta__kicker {
+  font-size: 11px;
   font-weight: 900;
-  color: var(--coral-deep);
+  letter-spacing: 1.2px;
+  opacity: 0.92;
+}
+
+.lead-cta__title {
+  grid-column: 1;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+}
+
+.lead-cta__hint {
+  grid-column: 1;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  opacity: 0.88;
+}
+
+.lead-cta__arrow {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  font-size: 26px;
+  font-weight: 900;
   line-height: 1;
+  transition: transform var(--dur-2) var(--ease-spring);
+}
+
+.lead-cta:hover .lead-cta__arrow {
+  transform: translateX(5px);
+}
+
+/* 三种阶段的配色：探索=珊瑚、任务=草绿、问答=海蓝、完结=柠檬 */
+.lead-cta--task {
+  background: linear-gradient(150deg, #7ad155 0%, var(--green) 55%, var(--green-deep) 100%);
+  --cta-shadow: var(--green-deep);
+  --cta-glow: rgba(108, 194, 74, 0.26);
+  box-shadow: 0 6px 0 var(--green-deep);
+}
+
+.lead-cta--quiz {
+  background: linear-gradient(150deg, #5c7fd0 0%, var(--blue) 60%, #2c4687 100%);
+  --cta-shadow: #2c4687;
+  --cta-glow: rgba(59, 91, 169, 0.26);
+  box-shadow: 0 6px 0 #2c4687;
+}
+
+.lead-cta--done {
+  background: linear-gradient(150deg, #ffd75e 0%, var(--yellow) 60%, var(--yellow-deep) 100%);
+  color: var(--ink);
+  --cta-shadow: var(--yellow-deep);
+  --cta-glow: rgba(255, 201, 60, 0.34);
+  box-shadow: 0 6px 0 var(--yellow-deep);
+  animation: none;
+}
+
+.lead-cta--done .lead-cta__title {
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.5);
 }
 
 /* ============================================================
-   弹层：任务 / 问答 / 趣事 / 图鉴 / 年表
+   弹层：任务 / 问答 / 趣事 / 图鉴 / 年表 / 日志
    ============================================================ */
 
 .modal {
@@ -950,8 +1204,8 @@ button.goal:hover,
 }
 
 .modal__card {
-  width: min(520px, 100%);
-  max-height: min(88vh, 780px);
+  width: min(560px, 100%);
+  max-height: min(88vh, 800px);
   display: flex;
   flex-direction: column;
   background: var(--paper);
@@ -966,12 +1220,12 @@ button.goal:hover,
   width: min(880px, 100%);
 }
 
-
 /* 容器只是接住 Tab 焦点，不该出现虚线焦点环 */
 .modal__card:focus,
 .modal__card:focus-visible {
   outline: none;
 }
+
 .modal__head {
   display: flex;
   align-items: center;
@@ -1008,7 +1262,6 @@ button.goal:hover,
   transform: translateY(-1px);
 }
 
-
 .modal__body {
   padding: 16px 20px 18px;
   overflow-y: auto;
@@ -1019,7 +1272,7 @@ button.goal:hover,
   padding: 0 20px 18px;
 }
 
-/* 弹层内不再重复卡片外壳与标题，避免"卡片套卡片" */
+/* 弹层内不再重复卡片外壳与标题，避免「卡片套卡片」 */
 .modal__body .card,
 .modal__body .section {
   background: transparent;
@@ -1030,9 +1283,8 @@ button.goal:hover,
   border-radius: 0;
 }
 
-/* 弹层头部已经有标题，正文里的卡片标题不再重复显示 */
-.modal__body .card > h3,
-.modal__body .section > .section__head {
+.modal__body .card>h3,
+.modal__body .section>.section__head {
   display: none;
 }
 
@@ -1077,31 +1329,68 @@ button.goal:hover,
 }
 
 /* ============================================================
-   舞台下方：本程目标 + 航次选择 并排一行
+   舞台下方：航次选择（本程目标已移到右侧栏首屏，这里只剩航次切换）
    ============================================================ */
 
 .below {
   display: grid;
-  grid-template-columns: minmax(300px, 1fr) minmax(0, 1.2fr);
+  grid-template-columns: 1fr;
   gap: var(--gap);
   align-items: start;
   margin-bottom: var(--gap);
-}
-
-.below .goals {
-  background: var(--paper-deep);
-  border: var(--stroke-lg) solid var(--line);
-  border-radius: 26px;
-  padding: 16px 18px 18px;
-  box-shadow: 0 7px 0 #d9bc8e;
 }
 
 .below .voyage-bar {
   margin: 0;
 }
 
-@media (max-width: 1080px) {
-  .below {
-    grid-template-columns: 1fr;
-  }
+/* ============================================================
+   航海日志（本地存档里的历史记录）
+   ============================================================ */
+
+.logbook__empty {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-faint);
+  line-height: 1.7;
+}
+
+.loglist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: min(58vh, 460px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.logitem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff;
+  border: var(--stroke-sm) solid #e3c99f;
+  border-radius: 12px;
+  padding: 7px 11px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #5a4534;
+}
+
+.logitem__icon {
+  flex: none;
+  width: 22px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.logitem__text {
+  flex: 1;
+}
+
+.logitem__time {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-faint);
 }
