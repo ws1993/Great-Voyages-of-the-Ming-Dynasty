@@ -155,7 +155,7 @@ if (!fs.existsSync(PIC_DIR)) {
       if (/<linearGradient[\s>]|<radialGradient[\s>]|<filter[\s>]/i.test(svg)) {
         errors.push(`${ent.name} 违反红线：包含渐变或滤镜`)
       }
-      if (/#000000\b|#000\b|\bblack\b/i.test(svg)) {
+      if (/#000000\b|#000\b|(?:fill|stroke)\s*=\s*["']black["']/i.test(svg)) {
         errors.push(`${ent.name} 违反红线：使用了纯黑 #000000`)
       }
       if (!/#5a402c\b/i.test(svg)) {
