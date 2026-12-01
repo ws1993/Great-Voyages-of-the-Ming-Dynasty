@@ -2,7 +2,7 @@
  * 进度存档 / 音效 / 提示气泡
  *
  * 说明：
- * - 本文件是 .ts 而不是 .tsx，所以 Toast 用 createElement 生成，不写 JSX 语法；
+ * - 本文件只放状态与副作用钩子（不含 JSX），视图组件统一放在 components/Panels.tsx；
  * - 进度存进 localStorage（key: zhenghe_v1），读坏了就用默认值，写失败（隐私模式）静默忽略；
  * - 音效用 Web Audio 现场合成，不加载任何外部音频文件。
  */
@@ -13,20 +13,47 @@ import { useCallback, useEffect, useRef, useState } from 'react'
    一、进度存档
    ============================================================ */
 
+/** 一条历史记录：什么时候，做成了什么 */
+export interface LogEntry {
+  /** 时间戳（毫秒） */
+  ts: number
+  /** 类型：航次走完 / 任务通关 / 问答答对 / 动物相遇 / 徽章点亮 */
+  kind: 'route' | 'task' | 'quiz' | 'animal' | 'badge'
+  /** 航次号（动物与徽章也会带） */
+  voyage?: number
+  /** 动物 id（kind === 'animal' 时有） */
+  animal?: string
+}
+
 export interface Progress {
   sound: boolean
+  /** 上次看到第几程，刷新后回到同一程 */
+  voyage: number
   /** 航次号 → 已探索到的站点 id 列表 */
   visited: Record<number, string[]>
   taskDone: Record<number, boolean>
   quizDone: Record<number, boolean>
   /** 已解锁的动物 id */
   animals: string[]
+  /** 历史记录（新的在前，最多保留 200 条） */
+  log: LogEntry[]
 }
 
 const STORAGE_KEY = 'zhenghe_v1'
 
+/** 历史记录上限，避免 localStorage 无限膨胀 */
+const LOG_LIMIT = 200
+
 function defaultProgress(): Progress {
-  return { sound: true, visited: {}, taskDone: {}, quizDone: {}, animals: [] }
+  return {
+    sound: true,
+    voyage: 1,
+    visited: {},
+    taskDone: {},
+    quizDone: {},
+    animals: [],
+    log: [],
+  }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -44,6 +71,11 @@ function readProgress(): Progress {
     if (!isRecord(data)) return base
 
     if (typeof data.sound === 'boolean') base.sound = data.sound
+
+    // 上次看到第几程：只接受 1..7 的整数，脏数据忽略
+    if (typeof data.voyage === 'number' && Number.isInteger(data.voyage) && data.voyage >= 1) {
+      base.voyage = data.voyage
+    }
 
     if (isRecord(data.visited)) {
       for (const [key, value] of Object.entries(data.visited)) {
@@ -77,6 +109,21 @@ function readProgress(): Progress {
         base.animals.push(item)
       }
     }
+
+    // 历史记录：逐条校验后保留，脏数据直接丢弃
+    if (Array.isArray(data.log)) {
+      const kinds = ['route', 'task', 'quiz', 'animal', 'badge']
+      for (const item of data.log) {
+        if (!isRecord(item)) continue
+        if (typeof item.ts !== 'number' || !Number.isFinite(item.ts)) continue
+        if (typeof item.kind !== 'string' || !kinds.includes(item.kind)) continue
+        const entry: LogEntry = { ts: item.ts, kind: item.kind as LogEntry['kind'] }
+        if (typeof item.voyage === 'number' && Number.isInteger(item.voyage)) entry.voyage = item.voyage
+        if (typeof item.animal === 'string') entry.animal = item.animal
+        base.log.push(entry)
+      }
+      base.log = base.log.slice(0, LOG_LIMIT)
+    }
   } catch {
     return defaultProgress()
   }
@@ -93,13 +140,20 @@ function saveProgress(progress: Progress): void {
   }
 }
 
+/** 往历史记录里追加一条（新的在前，超上限就截断） */
+function withLog(prev: Progress, entry: LogEntry): LogEntry[] {
+  return [entry, ...prev.log].slice(0, LOG_LIMIT)
+}
+
 export function useProgress(): {
   progress: Progress
   setSound(on: boolean): void
+  setVoyage(voyageN: number): void
   visitStop(voyageN: number, stopId: string): void
   completeTask(voyageN: number): void
   completeQuiz(voyageN: number): void
-  unlockAnimals(ids: string[]): void
+  unlockAnimals(ids: string[], voyageN?: number): void
+  addLog(entry: LogEntry): void
   reset(): void
 } {
   const [progress, setProgress] = useState<Progress>(() => readProgress())
@@ -118,6 +172,11 @@ export function useProgress(): {
     setProgress((prev) => (prev.sound === on ? prev : { ...prev, sound: on }))
   }, [])
 
+  /** 记住「看到第几程」，刷新后回到同一程 */
+  const setVoyage = useCallback((voyageN: number) => {
+    setProgress((prev) => (prev.voyage === voyageN ? prev : { ...prev, voyage: voyageN }))
+  }, [])
+
   const visitStop = useCallback((voyageN: number, stopId: string) => {
     setProgress((prev) => {
       const list = prev.visited[voyageN] ?? []
@@ -127,27 +186,48 @@ export function useProgress(): {
   }, [])
 
   const completeTask = useCallback((voyageN: number) => {
-    setProgress((prev) =>
-      prev.taskDone[voyageN] ? prev : { ...prev, taskDone: { ...prev.taskDone, [voyageN]: true } },
-    )
+    setProgress((prev) => {
+      if (prev.taskDone[voyageN]) return prev
+      return {
+        ...prev,
+        taskDone: { ...prev.taskDone, [voyageN]: true },
+        log: withLog(prev, { ts: Date.now(), kind: 'task', voyage: voyageN }),
+      }
+    })
   }, [])
 
   const completeQuiz = useCallback((voyageN: number) => {
-    setProgress((prev) =>
-      prev.quizDone[voyageN] ? prev : { ...prev, quizDone: { ...prev.quizDone, [voyageN]: true } },
-    )
+    setProgress((prev) => {
+      if (prev.quizDone[voyageN]) return prev
+      return {
+        ...prev,
+        quizDone: { ...prev.quizDone, [voyageN]: true },
+        log: withLog(prev, { ts: Date.now(), kind: 'quiz', voyage: voyageN }),
+      }
+    })
   }, [])
 
-  const unlockAnimals = useCallback((ids: string[]) => {
+  /** 手动补一条记录（走完航线、点亮徽章由 App 判断后调用） */
+  const addLog = useCallback((entry: LogEntry) => {
+    setProgress((prev) => ({ ...prev, log: withLog(prev, entry) }))
+  }, [])
+
+  const unlockAnimals = useCallback((ids: string[], voyageN?: number) => {
     setProgress((prev) => {
       const merged = [...prev.animals]
-      let changed = false
+      const fresh: string[] = []
       for (const id of ids) {
         if (merged.includes(id)) continue
         merged.push(id)
-        changed = true
+        fresh.push(id)
       }
-      return changed ? { ...prev, animals: merged } : prev
+      if (fresh.length === 0) return prev
+      // 每只新相遇的动物各记一条
+      let log = prev.log
+      for (const id of fresh) {
+        log = [{ ts: Date.now(), kind: 'animal', animal: id, voyage: voyageN }, ...log]
+      }
+      return { ...prev, animals: merged, log: log.slice(0, LOG_LIMIT) }
     })
   }, [])
 
@@ -157,7 +237,17 @@ export function useProgress(): {
     saveProgress(fresh)
   }, [])
 
-  return { progress, setSound, visitStop, completeTask, completeQuiz, unlockAnimals, reset }
+  return {
+    progress,
+    setSound,
+    setVoyage,
+    visitStop,
+    completeTask,
+    completeQuiz,
+    unlockAnimals,
+    addLog,
+    reset,
+  }
 }
 
 /* ============================================================

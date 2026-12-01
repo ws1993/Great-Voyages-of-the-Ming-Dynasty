@@ -1,15 +1,16 @@
 /**
- * 面板层组件：右侧航海档案、趣事卡、动物乘客、动物详情、我的图鉴、年表、地点小知识、提示气泡。
+ * 面板层组件：右侧航海档案、趣事卡、动物详情、我的图鉴、年表、航海日志、地点小知识、提示气泡。
  *
- * 这些组件只负责"把数据摆出来"，进度状态由上层（App）统一保存后传进来，
+ * 这些组件只负责「把数据摆出来」，进度状态由上层（App）统一保存后传进来，
  * 所以这里全部是纯展示组件，不读 localStorage、不做副作用。
  */
 
+import type { JSX } from 'react'
 import { ANIMALS, ANIMAL_MAP, VOYAGES, ANIMAL_FIRST_VOYAGE } from '../data/voyages'
 import type { Animal, Voyage } from '../data/voyages'
 import { port } from '../data/ports'
-import { Art, BadgeArt } from '../lib/art'
-import type { Progress } from '../lib/hooks'
+import { Art, BadgeArt, SceneArt } from '../lib/art'
+import type { LogEntry, Progress } from '../lib/hooks'
 
 /* ============================================================
    一、航海档案（右侧主卡）
@@ -19,14 +20,19 @@ export function Dossier({
   voyage,
   visited,
   focus,
+  unlockedAnimals,
   onSelectStop,
+  onSelectAnimal,
 }: {
   voyage: Voyage
   /** 本次航行已经点开过的港口 id */
   visited: string[]
   /** 当前在地图上选中的港口，列表里会高亮 */
   focus: string | null
+  /** 已解锁图鉴的动物 id 列表 */
+  unlockedAnimals: string[]
   onSelectStop: (id: string) => void
+  onSelectAnimal: (id: string, unlocked: boolean) => void
 }): JSX.Element {
   return (
     <section className="card">
@@ -87,6 +93,56 @@ export function Dossier({
         ))}
       </div>
 
+      {/* 本程动物与史料证据强度（如实区分史载本程 vs 同期来华） */}
+      {voyage.animals.length > 0 && (
+        <div className="dossier-animals" aria-label="本程动物与史料记载">
+          <div className="dossier-animals__head">
+            <b>远道动物</b>
+            <span>点完航线可收入图鉴</span>
+          </div>
+          <div className="dossier-animals__list">
+            {voyage.animals.map((va) => {
+              const info = ANIMAL_MAP[va.id]
+              if (!info) return null
+              const open = unlockedAnimals.includes(va.id)
+              const isRecord = va.confidence === 'record'
+              return (
+                <button
+                  key={va.id}
+                  type="button"
+                  className={'da-item' + (open ? ' is-unlocked' : ' is-locked')}
+                  onClick={() => onSelectAnimal(va.id, open)}
+                  aria-label={`${info.name}${info.alias ? `（明代称${info.alias}）` : ''}，${isRecord ? '史书明确记本程进贡' : '该时期来华方物'}：${va.note}`}
+                >
+                  <span className="da-item__art">
+                    <Art
+                      spec={{
+                        id: 'animal.' + info.id,
+                        figure: info.figure,
+                        tone: info.tone,
+                        accent: info.accent,
+                        label: info.name.slice(0, 2),
+                      }}
+                      size={38}
+                    />
+                  </span>
+                  <span className="da-item__body">
+                    <span className="da-item__top">
+                      <b>{info.name}</b>
+                      {info.alias && <em>「{info.alias}」</em>}
+                      <i className={'conf-tag ' + (isRecord ? 'conf-tag--record' : 'conf-tag--period')}>
+                        {isRecord ? '史载本程' : '同期来华'}
+                      </i>
+                    </span>
+                    <small className="da-item__note">{va.note}</small>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
       <details className="fact">
         <summary>史实档案</summary>
         <p>{voyage.fact}</p>
@@ -96,7 +152,7 @@ export function Dossier({
 }
 
 /* ============================================================
-   二、趣事卡
+   二、趣事卡（顶部 3:2 宽幅场景插画）
    ============================================================ */
 
 export function StoryCard({ voyage }: { voyage: Voyage }): JSX.Element {
@@ -110,9 +166,8 @@ export function StoryCard({ voyage }: { voyage: Voyage }): JSX.Element {
         </div>
       </div>
 
-      {/* 占位插图：正式插画就绪后只换这里的 spec.id */}
       <div className="story__art">
-        <Art spec={{ id: 'scene.voyage' + voyage.n, label: '故事图' }} size={72} />
+        <SceneArt voyageN={voyage.n} title={voyage.story.title} className="story__img" />
       </div>
 
       <div className="story__body">{voyage.story.text}</div>
@@ -121,7 +176,7 @@ export function StoryCard({ voyage }: { voyage: Voyage }): JSX.Element {
 }
 
 /* ============================================================
-   四、动物详情弹层
+   三、动物详情弹层
    ============================================================ */
 
 export function AnimalSheet({
@@ -155,7 +210,7 @@ export function AnimalSheet({
               accent: animal.accent,
               label: animal.name.slice(0, 2),
             }}
-            size={120}
+            size={132}
           />
         </div>
 
@@ -184,7 +239,7 @@ export function AnimalSheet({
 }
 
 /* ============================================================
-   五、我的航海图鉴（徽章 + 动物）
+   四、我的航海图鉴（徽章 + 动物）
    ============================================================ */
 
 /** 一枚徽章的三个条件：任务完成、问答答对、这一程的站点全部点过 */
@@ -227,7 +282,7 @@ export function Collection({
                 aria-label={`第 ${v.n} 次远航徽章 · ${v.badge.name}：${v.badge.desc}`}
               >
                 <span className="ccard__art">
-                  <BadgeArt icon={v.badge.icon} size={48} />
+                  <BadgeArt icon={v.badge.icon} size={50} />
                 </span>
                 <span className="ccard__name">{v.badge.name}</span>
                 <span className="ccard__desc">{v.badge.desc}</span>
@@ -264,7 +319,7 @@ export function Collection({
                       accent: a.accent,
                       label: a.name.slice(0, 2),
                     }}
-                    size={44}
+                    size={48}
                   />
                 </span>
                 <span className="ccard__name">{open ? a.name : '？？？'}</span>
@@ -281,7 +336,7 @@ export function Collection({
 }
 
 /* ============================================================
-   六、七次远航年表
+   五、七次远航年表
    ============================================================ */
 
 /** 长句截断，表格里只放最前面一小段 */
@@ -304,7 +359,7 @@ export function Timeline({ current }: { current: number }): JSX.Element {
               <th>年号 · 公元</th>
               <th>主要到达地区</th>
               <th>关键事件</th>
-              <th>带回的动物</th>
+              <th>相关动物记载</th>
             </tr>
           </thead>
           <tbody>
@@ -322,11 +377,18 @@ export function Timeline({ current }: { current: number }): JSX.Element {
                 <td>{brief(v.events[0] ?? '')}</td>
                 <td>
                   <span className="table-animals">
-                    {v.animals.map((a) => (
-                      <span className="table-animal" key={a.id}>
-                        {ANIMAL_MAP[a.id].name}
-                      </span>
-                    ))}
+                    {v.animals.map((a) => {
+                      const isRecord = a.confidence === 'record'
+                      return (
+                        <span
+                          className={'table-animal' + (isRecord ? ' is-record' : ' is-period')}
+                          key={a.id}
+                          title={isRecord ? '史书明确记载本程进贡或带回' : '史书载该时期来华，未单列航次'}
+                        >
+                          {ANIMAL_MAP[a.id].name}
+                        </span>
+                      )
+                    })}
                   </span>
                 </td>
               </tr>
@@ -334,12 +396,15 @@ export function Timeline({ current }: { current: number }): JSX.Element {
           </tbody>
         </table>
       </div>
+      <p className="timeline__note">
+        注：实线黄底标签为史书明确记载该次进贡/带回；虚线白底标签为永乐、宣德年间来华方物（未单列航次）。
+      </p>
     </section>
   )
 }
 
 /* ============================================================
-   七、地点小知识条
+   六、地点小知识条
    ============================================================ */
 
 export function PortNote({ text }: { text: string }): JSX.Element {
@@ -355,7 +420,7 @@ export function PortNote({ text }: { text: string }): JSX.Element {
 }
 
 /* ============================================================
-   八、提示气泡
+   七、提示气泡
    ============================================================ */
 
 export function Toast({ message }: { message: string | null }): JSX.Element {
@@ -363,5 +428,76 @@ export function Toast({ message }: { message: string | null }): JSX.Element {
     <div className={'toast' + (message ? ' show' : '')} role="status" aria-live="polite">
       {message}
     </div>
+  )
+}
+
+/* ============================================================
+   八、航海日志：本地存下来的历史记录
+   ============================================================ */
+
+/** 把时间戳格式化成「6月1日 15:04」，给孩子看的短格式 */
+function formatTime(ts: number): string {
+  const d = new Date(ts)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getMonth() + 1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
+
+/** 一条记录翻译成孩子能读懂的一句话 */
+function describe(entry: LogEntry): { icon: string; text: string } {
+  const n = entry.voyage
+  const cn = n ? ['一', '二', '三', '四', '五', '六', '七'][n - 1] ?? String(n) : ''
+  switch (entry.kind) {
+    case 'route':
+      return { icon: '⛵', text: `第${cn}次航行 · 航线走完` }
+    case 'task':
+      return { icon: '🎯', text: `第${cn}次航行 · 任务通关` }
+    case 'quiz':
+      return { icon: '❓', text: `第${cn}次航行 · 问答答对` }
+    case 'badge':
+      return { icon: '🏅', text: `第${cn}次航行 · 点亮徽章` }
+    case 'animal': {
+      const animal = entry.animal ? ANIMAL_MAP[entry.animal] : undefined
+      return { icon: '🐾', text: `${animal ? animal.name : '动物'} 加入图鉴` }
+    }
+    default:
+      return { icon: '·', text: '记录' }
+  }
+}
+
+export function LogList({ log }: { log: LogEntry[] }): JSX.Element {
+  if (log.length === 0) {
+    return (
+      <section className="section logbook">
+        <div className="section__head">
+          <h2>航海日志</h2>
+        </div>
+        <p className="logbook__empty">还没有记录。走完一段航线、通关一个任务，这里就会留下脚印。</p>
+      </section>
+    )
+  }
+
+  return (
+    <section className="section logbook">
+      <div className="section__head">
+        <h2>航海日志</h2>
+        <span className="collection__count">共 {log.length} 条</span>
+      </div>
+      <ol className="loglist">
+        {log.map((entry, i) => {
+          const d = describe(entry)
+          return (
+            <li className="logitem" key={`${entry.ts}-${entry.kind}-${i}`}>
+              <span className="logitem__icon" aria-hidden="true">
+                {d.icon}
+              </span>
+              <span className="logitem__text">{d.text}</span>
+              <time className="logitem__time" dateTime={new Date(entry.ts).toISOString()}>
+                {formatTime(entry.ts)}
+              </time>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
   )
 }

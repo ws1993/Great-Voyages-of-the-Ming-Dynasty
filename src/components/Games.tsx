@@ -2,15 +2,18 @@
  * 游戏层组件：航海任务（装船 / 季风罗盘 / 配配对 / 找一找 / 抢收）+ 知识小问答。
  *
  * 状态约定：
- * - 已通关与否由上层传入的 done 决定（进度保存在上层），组件内部只保存"这一次点了几件"之类的临时状态；
+ * - 已通关与否由上层传入的 done 决定（进度保存在上层），组件内部只保存「这一次点了几件」之类的临时状态；
  * - 每个小游戏都用 key=<航次-玩法> 挂载，切换航次时整体重新挂载，内部状态自然清空，
  *   不会把上一程的进度串到下一程（CollectGame 里另外用 useEffect 兜了一层并负责清定时器）；
  * - onDone() 每个小游戏只触发一次（fired ref 守门），避免重复加星。
  */
 
 import { useEffect, useRef, useState } from 'react'
-import { CargoArt, GemArt } from '../lib/art'
+import type { JSX } from 'react'
+import { ANIMAL_MAP } from '../data/voyages'
 import type { Voyage } from '../data/voyages'
+import { Art, CargoArt, GemArt, IconArt, assetUrl } from '../lib/art'
+import type { CargoKind, NauticalIconKind } from '../lib/art'
 
 /** 音效回调：ok 答对 / bad 答错 / gem 捡到小东西 / win 通关 */
 export type SoundFn = (kind: 'ok' | 'bad' | 'gem' | 'win') => void
@@ -95,7 +98,6 @@ function GameBody({
     case 'seek':
       return <SeekGame seekDone={seekDone} />
     default:
-      // 兜底：新增玩法还没实现时，至少别把卡片渲染成空白
       return <SeekGame seekDone={seekDone} />
   }
 }
@@ -103,8 +105,6 @@ function GameBody({
 /* ============================================================
    一、装船大挑战
    ============================================================ */
-
-type CargoKind = 'porcelain' | 'silk' | 'tea' | 'iron' | 'phone' | 'burger' | 'car' | 'plane'
 
 interface CargoItem {
   kind: CargoKind
@@ -132,7 +132,7 @@ function CargoGame({ done, sound, notify, onDone }: GameProps): JSX.Element {
   const fired = useRef(false)
   const timers = useRef<number[]>([])
 
-  // 卸载时清掉"错误高亮"的延时器，避免对已卸载组件 setState
+  // 卸载时清掉「错误高亮」的延时器，避免对已卸载组件 setState
   useEffect(
     () => () => {
       timers.current.forEach((t) => window.clearTimeout(t))
@@ -180,7 +180,7 @@ function CargoGame({ done, sound, notify, onDone }: GameProps): JSX.Element {
             onClick={() => pick(item)}
             aria-label={item.name}
           >
-            <CargoArt kind={item.kind} size={38} />
+            <CargoArt kind={item.kind} size={46} />
             <span className="cn">{item.name}</span>
           </button>
         )
@@ -190,7 +190,7 @@ function CargoGame({ done, sound, notify, onDone }: GameProps): JSX.Element {
 }
 
 /* ============================================================
-   二、季风罗盘
+   二、季风罗盘（中心盘优先采用 icon.compass）
    ============================================================ */
 
 const DIRS: { name: string; deg: number }[] = [
@@ -210,6 +210,7 @@ const COMPASS_ANSWER = '东北'
 function CompassGame({ done, sound, notify, onDone }: GameProps): JSX.Element {
   const [ok, setOk] = useState(false)
   const fired = useRef(false)
+  const compassUrl = assetUrl('icon.compass')
 
   const choose = (name: string) => {
     if (done || ok) return
@@ -230,28 +231,40 @@ function CompassGame({ done, sound, notify, onDone }: GameProps): JSX.Element {
 
   return (
     <div className="compass-wrap">
-      <svg className="compass-game" viewBox="0 0 200 200" role="group" aria-label="季风罗盘">
-        {/* 外圈纸色 + 内圈浅蓝 */}
-        <circle cx="100" cy="100" r="94" fill="#FFF6E2" stroke="#5A402C" strokeWidth="5" />
-        <circle cx="100" cy="100" r="76" fill="#9BE7F2" stroke="#5A402C" strokeWidth="3" />
+      <svg className="compass-game" viewBox="0 0 220 220" role="group" aria-label="季风罗盘">
+        {/* 外圈纸色 + 内圈浅海蓝 */}
+        <circle cx="110" cy="110" r="103" fill="#FFF6E2" stroke="#5A402C" strokeWidth="5" />
+        <circle cx="110" cy="110" r="84" fill="#A6EBF5" stroke="#5A402C" strokeWidth="3" />
 
-        {/* 四角星指针 */}
-        <path
-          d="M100 24 L108 92 L176 100 L108 108 L100 176 L92 108 L24 100 L92 92 Z"
-          fill="#FFC93C"
-          stroke="#5A402C"
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-        />
-        <path d="M100 24 L108 92 L100 100 L92 92 Z" fill="#FF7457" stroke="#5A402C" strokeWidth="2" />
-        <path d="M100 176 L108 108 L100 100 L92 108 Z" fill="#FFFDF6" stroke="#5A402C" strokeWidth="2" />
-        <circle cx="100" cy="100" r="9" fill="#5A402C" />
+        {compassUrl ? (
+          <image
+            href={compassUrl}
+            x="48"
+            y="48"
+            width="124"
+            height="124"
+            preserveAspectRatio="xMidYMid meet"
+          />
+        ) : (
+          <g>
+            <path
+              d="M110 34 L118 102 L186 110 L118 118 L110 186 L102 118 L34 110 L102 102 Z"
+              fill="#FFC93C"
+              stroke="#5A402C"
+              strokeWidth="2.5"
+              strokeLinejoin="round"
+            />
+            <path d="M110 34 L118 102 L110 110 L102 102 Z" fill="#FF7457" stroke="#5A402C" strokeWidth="2" />
+            <path d="M110 186 L118 118 L110 110 L102 118 Z" fill="#FFFDF6" stroke="#5A402C" strokeWidth="2" />
+            <circle cx="110" cy="110" r="9" fill="#5A402C" />
+          </g>
+        )}
 
-        {/* 八个方位按钮（用 g 画，键盘也能操作） */}
+        {/* 八个方位按钮（围绕中心罗盘外圈摆放，键盘也能操作） */}
         {DIRS.map((d) => {
           const rad = ((d.deg - 90) * Math.PI) / 180
-          const x = 100 + 62 * Math.cos(rad)
-          const y = 100 + 62 * Math.sin(rad)
+          const x = 110 + 78 * Math.cos(rad)
+          const y = 110 + 78 * Math.sin(rad)
           const cls = 'cw' + (solved && d.name === COMPASS_ANSWER ? ' ok' : '')
           return (
             <g
@@ -269,8 +282,8 @@ function CompassGame({ done, sound, notify, onDone }: GameProps): JSX.Element {
                 }
               }}
             >
-              <circle cx={x} cy={y} r="15" fill="#FFFDF6" stroke="#5A402C" strokeWidth="2.5" />
-              <text x={x} y={y + 4} textAnchor="middle" fontSize="9" fontWeight="900" fill="#5A402C">
+              <circle cx={x} cy={y} r="16" fill="#FFFDF6" stroke="#5A402C" strokeWidth="2.5" />
+              <text x={x} y={y + 3.5} textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#5A402C">
                 {d.name}
               </text>
             </g>
@@ -282,8 +295,56 @@ function CompassGame({ done, sound, notify, onDone }: GameProps): JSX.Element {
 }
 
 /* ============================================================
-   三、港口 / 贡品配配对
+   三、港口 / 贡品配配对（匹配对应的航海物件或动物立绘）
    ============================================================ */
+
+/** 根据配对文案匹配关联的小插图，帮助低龄儿童识图配对 */
+function MatchVisual({ text }: { text: string }): JSX.Element | null {
+  let nautical: NauticalIconKind | null = null
+  if (text.includes('官厂')) nautical = 'depot'
+  else if (text.includes('佛寺')) nautical = 'temple'
+  else if (text.includes('立碑')) nautical = 'stele'
+
+  if (nautical) {
+    return (
+      <span className="mitem__vis" aria-hidden="true">
+        <IconArt kind={nautical} size={30} decorative />
+      </span>
+    )
+  }
+
+  const animalIds: string[] = []
+  if (text.includes('狮子')) animalIds.push('lion')
+  if (text.includes('金钱豹')) animalIds.push('leopard')
+  if (text.includes('鸵鸟') || text.includes('鸵鸡')) animalIds.push('ostrich')
+  if (text.includes('长颈鹿') || text.includes('麒麟')) animalIds.push('giraffe')
+  if (text.includes('斑马') || text.includes('花福鹿')) animalIds.push('zebra')
+  if (text.includes('骆驼')) animalIds.push('camel')
+
+  if (animalIds.length === 0) return null
+
+  return (
+    <span className="mitem__vis" aria-hidden="true">
+      {animalIds.map((id) => {
+        const a = ANIMAL_MAP[id]
+        if (!a) return null
+        return (
+          <Art
+            key={id}
+            spec={{
+              id: 'animal.' + a.id,
+              figure: a.figure,
+              tone: a.tone,
+              accent: a.accent,
+              label: a.name.slice(0, 2),
+            }}
+            size={30}
+          />
+        )
+      })}
+    </span>
+  )
+}
 
 function MatchGame({ voyage, done, sound, notify, onDone }: GameProps): JSX.Element {
   const pairs = voyage.task.pairs ?? []
@@ -328,7 +389,7 @@ function MatchGame({ voyage, done, sound, notify, onDone }: GameProps): JSX.Elem
           const cls = 'mitem' + (sel === i ? ' sel' : '') + (done || matched.includes(i) ? ' ok' : '')
           return (
             <button key={'l-' + i} type="button" className={cls} onClick={() => chooseLeft(i)}>
-              {p[0]}
+              <span>{p[0]}</span>
               <small>点我</small>
             </button>
           )
@@ -336,10 +397,11 @@ function MatchGame({ voyage, done, sound, notify, onDone }: GameProps): JSX.Elem
       </div>
       <div className="match-col">
         {order.map((idx) => {
-          const cls = 'mitem' + (done || matched.includes(idx) ? ' ok' : '')
+          const cls = 'mitem mitem--right' + (done || matched.includes(idx) ? ' ok' : '')
           return (
             <button key={'r-' + idx} type="button" className={cls} onClick={() => chooseRight(idx)}>
-              {pairs[idx][1]}
+              <MatchVisual text={pairs[idx][1]} />
+              <span>{pairs[idx][1]}</span>
               <small>点我配对</small>
             </button>
           )
@@ -373,17 +435,17 @@ function SeekGame({ seekDone }: { seekDone: boolean }): JSX.Element {
 }
 
 /* ============================================================
-   五、抢收宝物
+   五、抢收宝物（6 色着色 icon.gem + 船舱 icon.treasure）
    ============================================================ */
 
 /** 6 件宝物的落点（百分比错落摆放，不叠在一起） */
 const GEM_SPOTS: { left: string; top: string }[] = [
   { left: '8%', top: '18%' },
   { left: '23%', top: '44%' },
-  { left: '38%', top: '70%' },
+  { left: '38%', top: '68%' },
   { left: '53%', top: '18%' },
   { left: '68%', top: '44%' },
-  { left: '83%', top: '70%' },
+  { left: '83%', top: '66%' },
 ]
 
 /** 10 秒 = 50 次 × 200ms，每次掉 2% */
@@ -459,6 +521,18 @@ function CollectGame({ voyage, done, sound, notify, onDone }: GameProps): JSX.El
     <>
       <div className="collect-zone">
         <div className="wave" />
+        {!cleared && !playing && (
+          <div className="collect-zone__idle">
+            <IconArt kind="treasure" size={56} decorative />
+            <span>点击下方按钮，把海面漂来的 6 颗宝石收进宝箱</span>
+          </div>
+        )}
+        {playing && (
+          <div className="collect-zone__chest" aria-hidden="true">
+            <IconArt kind="treasure" size={30} decorative />
+            <span>{got.length}/{GEM_SPOTS.length}</span>
+          </div>
+        )}
         {playing &&
           GEM_SPOTS.map((spot, i) =>
             got.includes(i) ? null : (
@@ -477,11 +551,16 @@ function CollectGame({ voyage, done, sound, notify, onDone }: GameProps): JSX.El
                 }}
                 onClick={() => grab(i)}
               >
-                <GemArt index={i} size={42} />
+                <GemArt index={i} size={44} />
               </button>
             ),
           )}
-        {cleared && <div className="collect-zone__done">宝物全部收进船舱！</div>}
+        {cleared && (
+          <div className="collect-zone__done">
+            <IconArt kind="treasure" size={54} decorative />
+            <span>宝物全部收进船舱！</span>
+          </div>
+        )}
       </div>
 
       <div className="timer">

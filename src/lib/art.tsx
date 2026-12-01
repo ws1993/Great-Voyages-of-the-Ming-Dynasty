@@ -1,12 +1,11 @@
 /**
- * 手绘卡通素材层
+ * 手绘卡通素材层（唯一槽位事实源）
  *
  * 原则：
- * 1. 有正式美术素材（src/assets/pictures/ 里的同名文件）就直接用 <img>；
- * 2. 没有素材就画「有意为之的简易图形」——粗棕描边、圆角、纯色填充，
- *    绝不出现浏览器默认的破图图标；
- * 3. 美术交付只要把文件丢进 src/assets/pictures/，文件名 = 素材位 id，
- *    构建时自动生效，本文件一行都不用改。
+ * 1. 全项目 48 个素材位全部登记在 ART_SLOTS 中，与 docs/ART-ASSETS.md 一一对应；
+ * 2. 有正式美术素材（src/assets/pictures/ 里的同名 .svg/.png/.webp 文件）就直接采用；
+ * 3. 缺图时自动回退到内置手绘风 SVG 占位图形（粗棕描边、圆角、纯色填充），绝不出现破图；
+ * 4. 美术交付只需按「素材位 id」命名丢进 src/assets/pictures/，前端零改代码自动生效。
  */
 
 import type { JSX } from 'react'
@@ -14,10 +13,82 @@ import { useId } from 'react'
 import type { AnimalFigure } from '../data/voyages'
 
 /* ============================================================
-   一、素材自动发现
+   一、48 个标准素材槽位表（代码侧唯一事实源）
    ============================================================ */
 
-// 文件名（不含扩展名）即素材位 id：animal.giraffe.png → 'animal.giraffe'
+export type ArtGroup = 'animal' | 'icon' | 'badge' | 'scene' | 'hero' | 'deco'
+
+export interface ArtSlotMeta {
+  id: string
+  group: ArtGroup
+  width: number
+  height: number
+  label: string
+}
+
+export const ART_SLOTS = [
+  // 1) 动物立绘（11 · 512×512）
+  { id: 'animal.giraffe', group: 'animal', width: 512, height: 512, label: '长颈鹿' },
+  { id: 'animal.lion', group: 'animal', width: 512, height: 512, label: '狮子' },
+  { id: 'animal.leopard', group: 'animal', width: 512, height: 512, label: '金钱豹' },
+  { id: 'animal.ostrich', group: 'animal', width: 512, height: 512, label: '鸵鸟' },
+  { id: 'animal.zebra', group: 'animal', width: 512, height: 512, label: '斑马' },
+  { id: 'animal.camel', group: 'animal', width: 512, height: 512, label: '骆驼' },
+  { id: 'animal.oryx', group: 'animal', width: 512, height: 512, label: '长角羚' },
+  { id: 'animal.elephant', group: 'animal', width: 512, height: 512, label: '大象' },
+  { id: 'animal.peacock', group: 'animal', width: 512, height: 512, label: '孔雀' },
+  { id: 'animal.parrot', group: 'animal', width: 512, height: 512, label: '鹦鹉' },
+  { id: 'animal.turtle', group: 'animal', width: 512, height: 512, label: '玳瑁' },
+
+  // 2) 航海物件与图标（15 · 256×256）
+  { id: 'icon.ship', group: 'icon', width: 256, height: 256, label: '宝船' },
+  { id: 'icon.compass', group: 'icon', width: 256, height: 256, label: '罗盘' },
+  { id: 'icon.stele', group: 'icon', width: 256, height: 256, label: '石碑' },
+  { id: 'icon.depot', group: 'icon', width: 256, height: 256, label: '仓库' },
+  { id: 'icon.temple', group: 'icon', width: 256, height: 256, label: '牌坊' },
+  { id: 'icon.treasure', group: 'icon', width: 256, height: 256, label: '宝箱' },
+  { id: 'icon.gem', group: 'icon', width: 256, height: 256, label: '宝石' },
+  { id: 'icon.cargo.porcelain', group: 'icon', width: 256, height: 256, label: '青花瓷瓶' },
+  { id: 'icon.cargo.silk', group: 'icon', width: 256, height: 256, label: '绸缎' },
+  { id: 'icon.cargo.tea', group: 'icon', width: 256, height: 256, label: '茶叶' },
+  { id: 'icon.cargo.iron', group: 'icon', width: 256, height: 256, label: '铁锅' },
+  { id: 'icon.cargo.phone', group: 'icon', width: 256, height: 256, label: '手机' },
+  { id: 'icon.cargo.burger', group: 'icon', width: 256, height: 256, label: '汉堡' },
+  { id: 'icon.cargo.car', group: 'icon', width: 256, height: 256, label: '汽车' },
+  { id: 'icon.cargo.plane', group: 'icon', width: 256, height: 256, label: '飞机' },
+
+  // 3) 徽章（7 · 256×256）
+  { id: 'badge.ship', group: 'badge', width: 256, height: 256, label: '宝船徽章' },
+  { id: 'badge.stele', group: 'badge', width: 256, height: 256, label: '三语石碑徽章' },
+  { id: 'badge.depot', group: 'badge', width: 256, height: 256, label: '官厂徽章' },
+  { id: 'badge.giraffe', group: 'badge', width: 256, height: 256, label: '麒麟徽章' },
+  { id: 'badge.lion', group: 'badge', width: 256, height: 256, label: '狮子徽章' },
+  { id: 'badge.compass', group: 'badge', width: 256, height: 256, label: '罗盘与季风徽章' },
+  { id: 'badge.temple', group: 'badge', width: 256, height: 256, label: '天妃碑徽章' },
+
+  // 4) 场景插画（7 · 1200×800）
+  { id: 'scene.voyage1', group: 'scene', width: 1200, height: 800, label: '第一次远航趣事插画' },
+  { id: 'scene.voyage2', group: 'scene', width: 1200, height: 800, label: '第二次远航趣事插画' },
+  { id: 'scene.voyage3', group: 'scene', width: 1200, height: 800, label: '第三次远航趣事插画' },
+  { id: 'scene.voyage4', group: 'scene', width: 1200, height: 800, label: '第四次远航趣事插画' },
+  { id: 'scene.voyage5', group: 'scene', width: 1200, height: 800, label: '第五次远航趣事插画' },
+  { id: 'scene.voyage6', group: 'scene', width: 1200, height: 800, label: '第六次远航趣事插画' },
+  { id: 'scene.voyage7', group: 'scene', width: 1200, height: 800, label: '第七次远航趣事插画' },
+
+  // 5) 页头与地图装饰（8：横幅 1600×400 + 装饰 256×256 × 7）
+  { id: 'hero.banner', group: 'hero', width: 1600, height: 400, label: '页头横幅' },
+  { id: 'map.deco.cloud', group: 'deco', width: 256, height: 256, label: '云朵' },
+  { id: 'map.deco.gull', group: 'deco', width: 256, height: 256, label: '海鸥' },
+  { id: 'map.deco.palm', group: 'deco', width: 256, height: 256, label: '椰树' },
+  { id: 'map.deco.coral', group: 'deco', width: 256, height: 256, label: '珊瑚' },
+  { id: 'map.deco.star', group: 'deco', width: 256, height: 256, label: '海星' },
+  { id: 'map.deco.whale', group: 'deco', width: 256, height: 256, label: '鲸鱼' },
+  { id: 'map.deco.dolphin', group: 'deco', width: 256, height: 256, label: '海豚' },
+] as const satisfies readonly ArtSlotMeta[]
+
+export type ArtSlotId = (typeof ART_SLOTS)[number]['id']
+
+// 文件名（不含扩展名）即素材位 id：animal.giraffe.svg → 'animal.giraffe'
 const FILES = import.meta.glob('../assets/pictures/*.{png,svg,webp}', {
   eager: true,
   query: '?url',
@@ -34,12 +105,17 @@ const ASSETS: Record<string, string> = (() => {
   return map
 })()
 
+/** 按素材位 id 取已打包的资源 URL；目录中未投放对应文件时返回 undefined */
+export function assetUrl(id: ArtSlotId | string): string | undefined {
+  return ASSETS[id]
+}
+
 /* ============================================================
    二、配色与通用小零件
    ============================================================ */
 
 const LINE = '#5A402C' // 描边棕
-const INK = '#4A3527' // 墨色（文字）
+const INK = '#4A3527' // 墨色（文字/眼睛）
 const PAPER_LIGHT = '#FFF9EA' // 浅纸色（底板）
 const WHITE = '#FFFDF6' // 象牙白
 const TONE_DEFAULT = '#FFC93C'
@@ -104,6 +180,14 @@ function hexPoints(cx: number, cy: number, r: number): string {
   return pts.join(' ')
 }
 
+/** #RRGGBB → 0..1 的归一化 RGB，用于 feColorMatrix 正片叠底着色 */
+function hexToUnitRgb(hex: string): [number, number, number] {
+  const raw = hex.replace('#', '')
+  const n = Number.parseInt(raw, 16)
+  if (!Number.isFinite(n) || raw.length !== 6) return [1, 1, 1]
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]
+}
+
 /* ============================================================
    三、11 种动物占位造型
    ============================================================ */
@@ -122,7 +206,6 @@ function FigureShape({
 
   switch (figure) {
     case 'longneck':
-      /* 长颈鹿：小身体 + 长脖子 + 头 + 斑块 */
       return (
         <g>
           <path
@@ -135,7 +218,6 @@ function FigureShape({
           <Tube d="M33 44 C32 33 40 30 42 21" width={7} tone={tone} />
           <ellipse cx={26} cy={46} rx={13} ry={7.5} fill={tone} stroke={LINE} strokeWidth={3} />
           <Legs xs={[18, 30]} y={50} h={10} tone={tone} />
-          {/* 斑块 */}
           <g fill={accent}>
             <circle cx={20} cy={45} r={2.2} />
             <circle cx={28} cy={47} r={2} />
@@ -157,7 +239,6 @@ function FigureShape({
       )
 
     case 'mane':
-      /* 狮子：身体 + 圆头 + 一圈齿轮状鬃毛 */
       return (
         <g>
           <path
@@ -186,13 +267,11 @@ function FigureShape({
       )
 
     case 'cat':
-      /* 金钱豹：猫形 + 尾巴 + 圆斑 */
       return (
         <g>
           <Tube d="M13 44 C6 44 6 32 13 28" width={4} tone={tone} />
           <ellipse cx={26} cy={43} rx={13} ry={7.5} fill={tone} stroke={LINE} strokeWidth={3} />
           <Legs xs={[19, 32]} y={47} h={11} tone={tone} />
-          {/* 圆斑（像铜钱） */}
           <g fill="none" stroke={accent} strokeWidth={2}>
             <circle cx={21} cy={41} r={2.2} />
             <circle cx={27} cy={45} r={2} />
@@ -209,7 +288,6 @@ function FigureShape({
       )
 
     case 'birdLong':
-      /* 鸵鸟：胖身体 + 长腿 + 长脖子 + 小头 */
       return (
         <g>
           <g stroke={LINE} strokeWidth={2.6} strokeLinecap="round">
@@ -234,7 +312,6 @@ function FigureShape({
       )
 
     case 'stripes':
-      /* 斑马：马形 + 斜条纹 */
       return (
         <g>
           <defs>
@@ -258,13 +335,7 @@ function FigureShape({
             <line x1={35} y1={31} x2={39} y2={49} />
             <line x1={41} y1={31} x2={45} y2={49} />
           </g>
-          <path
-            d="M40 36 L47 24"
-            fill="none"
-            stroke={LINE}
-            strokeWidth={11}
-            strokeLinecap="round"
-          />
+          <path d="M40 36 L47 24" fill="none" stroke={LINE} strokeWidth={11} strokeLinecap="round" />
           <path d="M40 36 L47 24" fill="none" stroke={tone} strokeWidth={8} strokeLinecap="round" />
           <g stroke={accent} strokeWidth={2.4} strokeLinecap="round">
             <path d="M42 33 L45 33.6" />
@@ -286,7 +357,6 @@ function FigureShape({
       )
 
     case 'hump':
-      /* 骆驼：身体 + 单驼峰 + 长脖子 */
       return (
         <g>
           <path
@@ -309,7 +379,6 @@ function FigureShape({
       )
 
     case 'horned':
-      /* 长角羚：身体 + 两只长直角 */
       return (
         <g>
           <path
@@ -321,13 +390,7 @@ function FigureShape({
           />
           <ellipse cx={27} cy={44} rx={13} ry={7} fill={tone} stroke={LINE} strokeWidth={3} />
           <Legs xs={[19, 33]} y={48} h={10} tone={tone} />
-          <path
-            d="M36 41 L45 31"
-            fill="none"
-            stroke={LINE}
-            strokeWidth={11}
-            strokeLinecap="round"
-          />
+          <path d="M36 41 L45 31" fill="none" stroke={LINE} strokeWidth={11} strokeLinecap="round" />
           <path d="M36 41 L45 31" fill="none" stroke={tone} strokeWidth={8} strokeLinecap="round" />
           <ellipse
             cx={47}
@@ -339,7 +402,6 @@ function FigureShape({
             strokeWidth={2.6}
             transform="rotate(-16 47 29)"
           />
-          {/* 两只长直角 */}
           <g stroke={LINE} strokeWidth={3} strokeLinecap="round" fill="none">
             <path d="M44 25 C42 18 41 13 40 7" />
             <path d="M49 25 C48 18 47.5 13 47 7" />
@@ -350,7 +412,6 @@ function FigureShape({
       )
 
     case 'tusker':
-      /* 大象：身体 + 大耳 + 长鼻 + 象牙 */
       return (
         <g>
           <path
@@ -365,26 +426,13 @@ function FigureShape({
           <ellipse cx={43} cy={32} rx={9} ry={10} fill={accent} stroke={LINE} strokeWidth={3} />
           <circle cx={42} cy={33} r={9} fill={tone} stroke={LINE} strokeWidth={3} />
           <Tube d="M47 38 C53 41 52 49 47 55" width={6} tone={tone} />
-          <path
-            d="M51 41 C56 43 55 48 51 49"
-            fill="none"
-            stroke={LINE}
-            strokeWidth={4.6}
-            strokeLinecap="round"
-          />
-          <path
-            d="M51 41 C56 43 55 48 51 49"
-            fill="none"
-            stroke={WHITE}
-            strokeWidth={2.6}
-            strokeLinecap="round"
-          />
+          <path d="M51 41 C56 43 55 48 51 49" fill="none" stroke={LINE} strokeWidth={4.6} strokeLinecap="round" />
+          <path d="M51 41 C56 43 55 48 51 49" fill="none" stroke={WHITE} strokeWidth={2.6} strokeLinecap="round" />
           <Eye x={44} y={29} />
         </g>
       )
 
     case 'plume':
-      /* 孔雀：身体 + 扇形尾巴 + 尾羽眼斑 */
       return (
         <g>
           <g stroke={LINE} strokeWidth={2.6} strokeLinecap="round">
@@ -408,7 +456,6 @@ function FigureShape({
       )
 
     case 'perch':
-      /* 鹦鹉：圆身体 + 弯喙 + 长尾 */
       return (
         <g>
           <Tube d="M23 40 L13 59" width={5} tone={tone} />
@@ -430,7 +477,6 @@ function FigureShape({
       )
 
     case 'shell':
-      /* 玳瑁：龟壳 + 头 + 四鳍 */
       return (
         <g>
           <g fill={tone} stroke={LINE} strokeWidth={2.4} strokeLinejoin="round">
@@ -458,11 +504,10 @@ function FigureShape({
 }
 
 /* ============================================================
-   四、占位药丸（icon / badge / scene 类素材位）
+   四、占位药丸与对外组件：Art / SceneArt
    ============================================================ */
 
 function PillPlaceholder({ tone, label }: { tone: string; label: string }): JSX.Element {
-  // label 为空时不要拿英文 id 顶替，给一个看得出是「待补图」的中文兜底
   const text = label.trim().slice(0, 2) || '待绘'
   return (
     <g>
@@ -485,12 +530,8 @@ function PillPlaceholder({ tone, label }: { tone: string; label: string }): JSX.
   )
 }
 
-/* ============================================================
-   五、对外组件：Art
-   ============================================================ */
-
 export interface ArtSpec {
-  /** 素材位 id，例如 'animal.giraffe'、'scene.pirate'、'icon.compass' */
+  /** 素材位 id，例如 'animal.giraffe'、'scene.voyage1'、'icon.compass' */
   id: string
   /** 无图片时用来选占位造型 */
   figure?: AnimalFigure
@@ -522,6 +563,7 @@ export function Art({
         alt={alt}
         width={size}
         height={size}
+        style={{ objectFit: 'contain' }}
         draggable={false}
       />
     )
@@ -546,11 +588,73 @@ export function Art({
   )
 }
 
+/** 航次趣事 3:2 宽幅场景插画（对应 scene.voyage1..7 · 1200×800） */
+export function SceneArt({
+  voyageN,
+  title,
+  className,
+}: {
+  voyageN: number
+  title: string
+  className?: string
+}): JSX.Element {
+  const url = ASSETS[`scene.voyage${voyageN}`]
+
+  if (url) {
+    return (
+      <img
+        className={className}
+        src={url}
+        alt={title}
+        width={600}
+        height={400}
+        draggable={false}
+      />
+    )
+  }
+
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 300 200"
+      role="img"
+      aria-label={title}
+    >
+      <title>{title}</title>
+      <rect x={0} y={0} width={300} height={126} fill="#FFF6E2" />
+      <circle cx={244} cy={52} r={22} fill="#FFC93C" stroke={LINE} strokeWidth={3} />
+      <rect x={0} y={126} width={300} height={34} fill="#A6EBF5" stroke={LINE} strokeWidth={3} />
+      <rect x={0} y={156} width={300} height={44} fill="#43A9D4" stroke={LINE} strokeWidth={3} />
+      <g transform="translate(136 122)">
+        <path d="M-44 0 H44 L34 18 H-34 Z" fill="#B9702A" stroke={LINE} strokeWidth={3} strokeLinejoin="round" />
+        <path d="M0 -52 V0" stroke={LINE} strokeWidth={3.5} strokeLinecap="round" />
+        <path d="M4 -48 L36 -38 L38 -12 L4 -14 Z" fill="#FF7457" stroke={LINE} strokeWidth={3} strokeLinejoin="round" />
+        <path d="M-4 -44 L-30 -36 L-32 -14 L-4 -16 Z" fill={WHITE} stroke={LINE} strokeWidth={3} strokeLinejoin="round" />
+      </g>
+    </svg>
+  )
+}
+
 /* ============================================================
-   六、徽章图标（7 种）
+   五、航海物件图标（icon.ship / compass / stele / depot / temple / treasure）
    ============================================================ */
 
-type BadgeIcon = 'ship' | 'stele' | 'depot' | 'giraffe' | 'lion' | 'compass' | 'temple'
+export type NauticalIconKind = 'ship' | 'compass' | 'stele' | 'depot' | 'temple' | 'treasure'
+
+const NAUTICAL_NAMES: Record<NauticalIconKind, string> = {
+  ship: '宝船',
+  compass: '罗盘',
+  stele: '石碑',
+  depot: '官厂仓库',
+  temple: '牌坊',
+  treasure: '宝箱',
+}
+
+/* ============================================================
+   六、徽章图标（7 种）与通用航海物件渲染
+   ============================================================ */
+
+export type BadgeIcon = 'ship' | 'stele' | 'depot' | 'giraffe' | 'lion' | 'compass' | 'temple'
 
 const BADGE_NAMES: Record<BadgeIcon, string> = {
   ship: '宝船',
@@ -562,7 +666,7 @@ const BADGE_NAMES: Record<BadgeIcon, string> = {
   temple: '牌坊',
 }
 
-function BadgeGlyph({ icon }: { icon: BadgeIcon }): JSX.Element {
+function BadgeGlyph({ icon }: { icon: BadgeIcon | 'treasure' }): JSX.Element {
   switch (icon) {
     case 'ship':
       return (
@@ -644,7 +748,7 @@ function BadgeGlyph({ icon }: { icon: BadgeIcon }): JSX.Element {
             <path d="M36 24 H39" />
           </g>
           <path d="M24 12 L28 24 L20 24 Z" fill={ACCENT_DEFAULT} stroke={LINE} strokeWidth={1.8} strokeLinejoin="round" />
-          <path d="M24 36 L20 24 L28 24 Z" fill="#3B5BA9" stroke={LINE} strokeWidth={1.8} strokeLinejoin="round" />
+          <path d="M24 36 L20 24 L28 24 Z" fill="#43A9D4" stroke={LINE} strokeWidth={1.8} strokeLinejoin="round" />
           <circle cx={24} cy={24} r={2.2} fill={LINE} />
         </g>
       )
@@ -662,9 +766,63 @@ function BadgeGlyph({ icon }: { icon: BadgeIcon }): JSX.Element {
           <rect x={8} y={40} width={32} height={4} rx={1.8} fill="#E3B472" stroke={LINE} strokeWidth={2} />
         </g>
       )
+    case 'treasure':
+      return (
+        <g>
+          <rect x={9} y={21} width={30} height={17} rx={3} fill="#B9702A" stroke={LINE} strokeWidth={2.5} />
+          <path d="M9 21 C9 11 39 11 39 21 Z" fill="#E3B472" stroke={LINE} strokeWidth={2.5} strokeLinejoin="round" />
+          <ellipse cx={24} cy={21} rx={12} ry={3.5} fill="#FFC93C" stroke={LINE} strokeWidth={2} />
+          <rect x={20.5} y={19} width={7} height={8} rx={1.8} fill="#FFC93C" stroke={LINE} strokeWidth={2} />
+        </g>
+      )
     default:
       return <g />
   }
+}
+
+export function IconArt({
+  kind,
+  size = 36,
+  className,
+  decorative = false,
+}: {
+  kind: NauticalIconKind
+  size?: number
+  className?: string
+  decorative?: boolean
+}): JSX.Element {
+  const url = ASSETS[`icon.${kind}`]
+  const name = NAUTICAL_NAMES[kind]
+
+  if (url) {
+    return (
+      <img
+        className={className}
+        src={url}
+        alt={decorative ? '' : name}
+        aria-hidden={decorative || undefined}
+        width={size}
+        height={size}
+        style={{ objectFit: 'contain' }}
+        draggable={false}
+      />
+    )
+  }
+
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 48 48"
+      role={decorative ? undefined : 'img'}
+      aria-label={decorative ? undefined : name}
+      aria-hidden={decorative || undefined}
+    >
+      {!decorative && <title>{name}</title>}
+      <BadgeGlyph icon={kind} />
+    </svg>
+  )
 }
 
 export function BadgeArt({
@@ -678,7 +836,16 @@ export function BadgeArt({
   const name = BADGE_NAMES[icon]
 
   if (url) {
-    return <img src={url} alt={name} width={size} height={size} draggable={false} />
+    return (
+      <img
+        src={url}
+        alt={name}
+        width={size}
+        height={size}
+        style={{ objectFit: 'contain' }}
+        draggable={false}
+      />
+    )
   }
 
   return (
@@ -694,13 +861,13 @@ export function BadgeArt({
 }
 
 /* ============================================================
-   七、货物图标（装船小游戏）
+   七、货物图标（装船小游戏 · icon.cargo.*）
    ============================================================ */
 
-type CargoKind = 'porcelain' | 'silk' | 'tea' | 'iron' | 'phone' | 'burger' | 'car' | 'plane'
+export type CargoKind = 'porcelain' | 'silk' | 'tea' | 'iron' | 'phone' | 'burger' | 'car' | 'plane'
 
 const CARGO_NAMES: Record<CargoKind, string> = {
-  porcelain: '瓷瓶',
+  porcelain: '青花瓷瓶',
   silk: '绸缎',
   tea: '茶叶',
   iron: '铁锅',
@@ -723,8 +890,8 @@ function CargoGlyph({ kind }: { kind: CargoKind }): JSX.Element {
             strokeLinejoin="round"
           />
           <rect x={17} y={6} width={6} height={8} rx={2} fill={WHITE} stroke={LINE} strokeWidth={2.4} />
-          <path d="M13 22 C18 25 22 25 27 22" stroke="#3B5BA9" strokeWidth={2} fill="none" strokeLinecap="round" />
-          <path d="M14 27 H26" stroke="#3B5BA9" strokeWidth={1.6} strokeLinecap="round" />
+          <path d="M13 22 C18 25 22 25 27 22" stroke="#43A9D4" strokeWidth={2} fill="none" strokeLinecap="round" />
+          <path d="M14 27 H26" stroke="#43A9D4" strokeWidth={1.6} strokeLinecap="round" />
         </g>
       )
     case 'silk':
@@ -766,7 +933,7 @@ function CargoGlyph({ kind }: { kind: CargoKind }): JSX.Element {
         <g>
           <path
             d="M8 18 H32 C32 27 27 33 20 33 C13 33 8 27 8 18 Z"
-            fill="#7B614A"
+            fill="#7C7580"
             stroke={LINE}
             strokeWidth={2.6}
             strokeLinejoin="round"
@@ -776,14 +943,14 @@ function CargoGlyph({ kind }: { kind: CargoKind }): JSX.Element {
             <path d="M8 16 C4 16 3 20 6 21" />
             <path d="M32 16 C36 16 37 20 34 21" />
           </g>
-          <ellipse cx={20} cy={17} rx={11} ry={2.4} fill="#C9B79A" stroke={LINE} strokeWidth={1.8} />
+          <ellipse cx={20} cy={17} rx={11} ry={2.4} fill="#B9C9DA" stroke={LINE} strokeWidth={1.8} />
         </g>
       )
     case 'phone':
       return (
         <g>
-          <rect x={12} y={5} width={16} height={30} rx={4} fill="#3B5BA9" stroke={LINE} strokeWidth={2.6} />
-          <rect x={15} y={9} width={10} height={18} rx={1.8} fill={WHITE} stroke={LINE} strokeWidth={1.8} />
+          <rect x={12} y={5} width={16} height={30} rx={4} fill={INK} stroke={LINE} strokeWidth={2.6} />
+          <rect x={15} y={9} width={10} height={18} rx={1.8} fill="#A6EBF5" stroke={LINE} strokeWidth={1.8} />
           <circle cx={20} cy={31} r={1.8} fill={WHITE} stroke={LINE} strokeWidth={1.4} />
           <path d="M12 7.5 H28" stroke={LINE} strokeWidth={1.6} strokeLinecap="round" />
         </g>
@@ -793,7 +960,7 @@ function CargoGlyph({ kind }: { kind: CargoKind }): JSX.Element {
         <g>
           <path
             d="M7 18 C7 9 33 9 33 18 Z"
-            fill="#F0B95B"
+            fill="#F6CE79"
             stroke={LINE}
             strokeWidth={2.6}
             strokeLinejoin="round"
@@ -808,7 +975,7 @@ function CargoGlyph({ kind }: { kind: CargoKind }): JSX.Element {
           <rect x={8} y={23} width={24} height={5} rx={2} fill="#B9702A" stroke={LINE} strokeWidth={2.2} />
           <path
             d="M8 29 H32 C32 34 28 36 20 36 C12 36 8 34 8 29 Z"
-            fill="#F0B95B"
+            fill="#F6CE79"
             stroke={LINE}
             strokeWidth={2.6}
             strokeLinejoin="round"
@@ -830,7 +997,7 @@ function CargoGlyph({ kind }: { kind: CargoKind }): JSX.Element {
             strokeWidth={2.6}
             strokeLinejoin="round"
           />
-          <path d="M18 14 H25 L27 18 H18 Z" fill={WHITE} stroke={LINE} strokeWidth={2} strokeLinejoin="round" />
+          <path d="M18 14 H25 L27 18 H18 Z" fill="#A6EBF5" stroke={LINE} strokeWidth={2} strokeLinejoin="round" />
           <circle cx={12.5} cy={27} r={4.2} fill={INK} stroke={LINE} strokeWidth={2} />
           <circle cx={27.5} cy={27} r={4.2} fill={INK} stroke={LINE} strokeWidth={2} />
           <circle cx={12.5} cy={27} r={1.5} fill={WHITE} />
@@ -840,10 +1007,10 @@ function CargoGlyph({ kind }: { kind: CargoKind }): JSX.Element {
     case 'plane':
       return (
         <g>
-          <path d="M17 20 L24 7 H28 L22 20 Z" fill="#3B5BA9" stroke={LINE} strokeWidth={2.4} strokeLinejoin="round" />
-          <path d="M18 20 L25 33 H21 L14 20 Z" fill="#3B5BA9" stroke={LINE} strokeWidth={2.4} strokeLinejoin="round" />
+          <path d="M17 20 L24 7 H28 L22 20 Z" fill="#43A9D4" stroke={LINE} strokeWidth={2.4} strokeLinejoin="round" />
+          <path d="M18 20 L25 33 H21 L14 20 Z" fill="#43A9D4" stroke={LINE} strokeWidth={2.4} strokeLinejoin="round" />
           <ellipse cx={20} cy={20} rx={15} ry={4.5} fill={WHITE} stroke={LINE} strokeWidth={2.6} />
-          <path d="M32 15 L35 15 L35 20 H31 Z" fill="#3B5BA9" stroke={LINE} strokeWidth={2.2} strokeLinejoin="round" />
+          <path d="M32 15 L35 15 L35 20 H31 Z" fill="#43A9D4" stroke={LINE} strokeWidth={2.2} strokeLinejoin="round" />
           <circle cx={12} cy={20} r={1.6} fill={LINE} />
         </g>
       )
@@ -854,17 +1021,24 @@ function CargoGlyph({ kind }: { kind: CargoKind }): JSX.Element {
 
 export function CargoArt({
   kind,
-  size = 40,
+  size = 44,
 }: {
   kind: CargoKind
   size?: number
 }): JSX.Element {
   const name = CARGO_NAMES[kind]
-  const url = ASSETS[`cargo.${kind}`]
+  const url = ASSETS[`icon.cargo.${kind}`]
 
   if (url) {
     return (
-      <img src={url} alt={name} width={size} height={size} draggable={false} />
+      <img
+        src={url}
+        alt={name}
+        width={size}
+        height={size}
+        style={{ objectFit: 'contain' }}
+        draggable={false}
+      />
     )
   }
 
@@ -877,13 +1051,40 @@ export function CargoArt({
 }
 
 /* ============================================================
-   八、六边形宝石（抢宝小游戏）
+   八、六色循环着色宝石（抢宝小游戏 · icon.gem）
    ============================================================ */
 
-const GEM_COLORS = ['#FF7457', '#FFC93C', '#6CC24A', '#3B5BA9', '#E9553B', '#9BE7F2']
+const GEM_COLORS = ['#FF7457', '#FFC93C', '#6CC24A', '#43A9D4', '#E9553B', '#A6EBF5']
 
 export function GemArt({ index, size = 44 }: { index: number; size?: number }): JSX.Element {
+  const uid = `g${useId().replace(/:/g, '') || 'x'}`
   const color = GEM_COLORS[((index % GEM_COLORS.length) + GEM_COLORS.length) % GEM_COLORS.length]
+  const url = ASSETS['icon.gem']
+
+  if (url) {
+    const [r, g, b] = hexToUnitRgb(color)
+    const matrix = `${r.toFixed(4)} 0 0 0 0  0 ${g.toFixed(4)} 0 0 0  0 0 ${b.toFixed(4)} 0 0  0 0 0 1 0`
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="宝物">
+        <title>宝物</title>
+        <defs>
+          <filter id={uid} colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values={matrix} />
+          </filter>
+        </defs>
+        <image
+          href={url}
+          x={2}
+          y={2}
+          width={60}
+          height={60}
+          preserveAspectRatio="xMidYMid meet"
+          filter={`url(#${uid})`}
+        />
+      </svg>
+    )
+  }
+
   const outer = hexPoints(32, 32, 27)
   const inner = hexPoints(32, 32, 14)
 

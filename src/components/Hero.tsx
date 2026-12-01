@@ -1,8 +1,9 @@
 import type { JSX } from 'react'
 import { VOYAGES } from '../data/voyages'
+import { IconArt, assetUrl } from '../lib/art'
 
 /* ============================================================
-   一、顶栏：作品标识 + 进度读数 + 三个入口（图鉴 / 年表 / 音效）
+   一、顶栏：作品标识 + 页头横幅/宝船 HUD + 进度读数 + 四个入口
    ============================================================ */
 
 export function TopBar({
@@ -16,6 +17,7 @@ export function TopBar({
   onToggleSound,
   onOpenCodex,
   onOpenTimeline,
+  onOpenLog,
 }: {
   stars: number
   starTotal: number
@@ -27,31 +29,56 @@ export function TopBar({
   onToggleSound: () => void
   onOpenCodex: () => void
   onOpenTimeline: () => void
+  onOpenLog: () => void
 }): JSX.Element {
+  const bannerUrl = assetUrl('hero.banner')
+
   return (
     <header className="hero hero--bar">
-      <div className="hero__id">
-        <span className="hero__kicker">小小航海家</span>
-        <h1>
-          郑和下西洋 <span>七次远航</span>
-        </h1>
-        <p className="hero__meta">1405—1433 · 二十八年 · 七下西洋</p>
+      {bannerUrl && (
+        <img
+          className="hero__banner"
+          src={bannerUrl}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+        />
+      )}
+
+      <div className="hero__brand">
+        <span className="hero__ship" aria-hidden="true">
+          <IconArt kind="ship" size={54} decorative />
+        </span>
+        <div className="hero__id">
+          <span className="hero__kicker">小小航海家</span>
+          <h1>
+            郑和下西洋 <span>七次远航</span>
+          </h1>
+          <p className="hero__meta">1405—1433 · 二十八年 · 七下西洋</p>
+        </div>
       </div>
 
       <div className="hero__side">
         <ul className="stats">
+          {/* key 变化 = 重新挂载 = 数值弹跳动画重播一次，让「拿到了」看得见 */}
           <li className="stat">
-            <b>{stars}</b>
+            <b key={`s${stars}`} className="bump">
+              {stars}
+            </b>
             <span>/{starTotal}</span>
             <small>星星</small>
           </li>
           <li className="stat">
-            <b>{badges}</b>
+            <b key={`b${badges}`} className="bump">
+              {badges}
+            </b>
             <span>/{badgeTotal}</span>
             <small>徽章</small>
           </li>
           <li className="stat">
-            <b>{animals}</b>
+            <b key={`a${animals}`} className="bump">
+              {animals}
+            </b>
             <span>/{animalTotal}</span>
             <small>动物</small>
           </li>
@@ -62,6 +89,9 @@ export function TopBar({
           </button>
           <button type="button" className="btn btn--soft" onClick={onOpenTimeline}>
             年表
+          </button>
+          <button type="button" className="btn btn--soft" onClick={onOpenLog}>
+            日志
           </button>
           <button
             type="button"

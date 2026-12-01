@@ -8,6 +8,7 @@ import { port } from './data/ports'
 import { MapBoard } from './components/MapBoard'
 import { SiteFooter, TopBar, VoyageTabs } from './components/Hero'
 import { GoalsCard } from './components/GoalsCard'
+import type { NextStep } from './components/GoalsCard'
 import { Modal } from './components/Modal'
 import {
   AnimalSheet,
@@ -16,6 +17,7 @@ import {
   PortNote,
   StoryCard,
   Timeline,
+  LogList,
   Toast,
 } from './components/Panels'
 import { QuizCard, TaskCard } from './components/Games'
@@ -23,16 +25,20 @@ import { QuizCard, TaskCard } from './components/Games'
 import { useProgress, useSound, useToast } from './lib/hooks'
 
 /** 可以用弹层打开的内容种类；null 表示没有弹层 */
-type ModalKind = 'task' | 'quiz' | 'story' | 'codex' | 'timeline' | null
+type ModalKind = 'task' | 'quiz' | 'story' | 'codex' | 'timeline' | 'log' | null
 
 export default function App(): JSX.Element {
-  const { progress, setSound, visitStop, completeTask, completeQuiz, unlockAnimals } =
+  const { progress, setSound, setVoyage, visitStop, completeTask, completeQuiz, unlockAnimals, addLog } =
     useProgress()
   const { play: sound } = useSound(progress.sound)
   const { message, notify } = useToast()
 
   /* ---------- 界面状态 ---------- */
-  const [voyageN, setVoyageN] = useState(1)
+  // 初始航次取自存档：刷新后回到上次看到的那一程
+  const [voyageN, setVoyageN] = useState(() => {
+    const saved = progress.voyage
+    return saved >= 1 && saved <= VOYAGES.length ? saved : 1
+  })
   const [focus, setFocus] = useState<string | null>(null)
   /** 点过地名之后才出现的知识条；null = 不占版面 */
   const [note, setNote] = useState<string | null>(null)
@@ -106,12 +112,63 @@ export default function App(): JSX.Element {
     notify('想重新走，就从头再点一遍吧')
   }, [notify])
 
-  const selectVoyage = useCallback((n: number) => {
-    setVoyageN(n)
-    setFocus(null)
-    setNote(null)
-    setModal(null)
-  }, [])
+  const selectVoyage = useCallback(
+    (n: number) => {
+      setVoyageN(n)
+      setVoyage(n) // 存进存档：刷新后回到这一程
+      setFocus(null)
+      setNote(null)
+      setModal(null)
+    },
+    [setVoyage],
+  )
+
+  /* ---------- 「下一步」：全页唯一的主动作，由进度自动推导 ---------- */
+  // 下一个还没去过的站点：地图上的声呐引导与主按钮都指向它
+  const nextStopId = useMemo(
+    () => voyage.stops.find((s) => !visited.includes(s)) ?? null,
+    [voyage.stops, visited],
+  )
+
+  const nextStep = useMemo<NextStep>(() => {
+    const total = voyage.stops.length
+    if (explored < total) {
+      const p = nextStopId ? port(nextStopId) : null
+      return {
+        kind: 'explore',
+        kicker: explored === 0 ? '第一步 · 出发' : `第 ${explored + 1} 站 / 共 ${total} 站`,
+        label: p ? `开往 ${p.name}` : '继续航行',
+        hint: p ? `今${p.modern} · 也可以直接点地图上闪动的港口` : '点地图上的港口继续探索',
+        onGo: nextPort,
+      }
+    }
+    if (!taskDone) {
+      return {
+        kind: 'task',
+        kicker: '航线已走完 · 还剩任务',
+        label: voyage.task.title,
+        hint: '玩一个小游戏，通关就拿一颗星',
+        onGo: () => setModal('task'),
+      }
+    }
+    if (!quizDone) {
+      return {
+        kind: 'quiz',
+        kicker: '只差最后一步',
+        label: '回答这一程的小问答',
+        hint: '答对后本程三星齐，徽章进图鉴',
+        onGo: () => setModal('quiz'),
+      }
+    }
+    const nextVoyage = voyageN < VOYAGES.length ? voyageN + 1 : null
+    return {
+      kind: 'done',
+      kicker: '本程三星已齐',
+      label: nextVoyage ? `去第 ${nextVoyage} 次远航` : '七程全部完成，去翻图鉴',
+      hint: nextVoyage ? '这段航线的故事已经收好，接着下一程' : '所有航次都走完了，看看收齐的徽章',
+      onGo: () => (nextVoyage ? selectVoyage(nextVoyage) : setModal('codex')),
+    }
+  }, [voyage, explored, nextStopId, taskDone, quizDone, nextPort, voyageN, selectVoyage])
 
   /* ---------- 走完航线 → 这一程的动物进图鉴 ---------- */
   const unlockKeyRef = useRef('')
@@ -123,9 +180,28 @@ export default function App(): JSX.Element {
     const key = `${voyageN}:${ids.join(',')}`
     if (unlockKeyRef.current === key) return
     unlockKeyRef.current = key
-    unlockAnimals(ids)
+    // 先记一条「航线走完」，再让每只新动物各自入册（unlockAnimals 内部逐只写日志）
+    addLog({ ts: Date.now(), kind: 'route', voyage: voyageN })
+    unlockAnimals(ids, voyageN)
     notify('航线走完，这一程的动物朋友加入图鉴了')
-  }, [voyageN, voyage, visited.length, unlockedAnimals, unlockAnimals, notify])
+  }, [voyageN, voyage, visited.length, unlockedAnimals, unlockAnimals, addLog, notify])
+
+  /* ---------- 三项齐备 → 点亮徽章，记一条史册 ---------- */
+  const badgeKeyRef = useRef('')
+  useEffect(() => {
+    const routeDone = visited.length >= voyage.stops.length
+    const allDone = routeDone && taskDone && quizDone
+    if (!allDone) return
+    const key = String(voyageN)
+    if (badgeKeyRef.current === key) return
+    // 已存过的徽章不再重复记（刷新后重进同一程也不会刷日志）
+    if (progress.log.some((e) => e.kind === 'badge' && e.voyage === voyageN)) {
+      badgeKeyRef.current = key
+      return
+    }
+    badgeKeyRef.current = key
+    addLog({ ts: Date.now(), kind: 'badge', voyage: voyageN })
+  }, [voyageN, voyage.stops.length, visited.length, taskDone, quizDone, progress.log, addLog])
 
   /* ---------- 动物详情：Esc 关闭 ---------- */
   useEffect(() => {
@@ -141,19 +217,32 @@ export default function App(): JSX.Element {
   const seekTask =
     voyage.task.kind === 'seek' && !taskDone
       ? {
-          kind: (voyage.task.target ?? 'giraffe') as 'giraffe' | 'stele',
-          done: false,
-          onHit: () => {
-            completeTask(voyageN)
-            sound('win')
-            notify(voyage.task.praise)
-          },
-        }
+        kind: (voyage.task.target ?? 'giraffe') as 'giraffe' | 'stele',
+        done: false,
+        onHit: () => {
+          completeTask(voyageN)
+          sound('win')
+          notify(voyage.task.praise)
+        },
+      }
       : null
 
   const animalUnlockedCount = voyage.animals.filter((a) =>
     progress.animals.includes(a.id),
   ).length
+
+  const handleDossierAnimal = useCallback(
+    (id: string, unlocked: boolean) => {
+      const info = ANIMAL_MAP[id]
+      if (!info) return
+      if (unlocked) {
+        setSheetAnimal(info)
+      } else {
+        notify(`走完这一程全部站点，就能解锁${info.name}的图鉴卡片`)
+      }
+    },
+    [notify],
+  )
 
   /* ---------- 弹层文案 ---------- */
   const backToMap = (
@@ -175,6 +264,7 @@ export default function App(): JSX.Element {
         onToggleSound={() => setSound(!progress.sound)}
         onOpenCodex={() => setModal('codex')}
         onOpenTimeline={() => setModal('timeline')}
+        onOpenLog={() => setModal('log')}
       />
 
       <div className="stage">
@@ -188,35 +278,37 @@ export default function App(): JSX.Element {
             onPrev={prevPort}
             onReset={resetRoute}
             seek={seekTask}
-            tabs={null}
+            nextTarget={nextStopId}
           />
           {note ? <PortNote text={note} /> : null}
         </div>
 
         <aside className="panel">
+          <GoalsCard
+            voyage={voyage}
+            next={nextStep}
+            explored={explored}
+            taskDone={taskDone}
+            quizDone={quizDone}
+            animalUnlocked={animalUnlockedCount}
+            animalTotal={voyage.animals.length}
+            onTask={() => setModal('task')}
+            onQuiz={() => setModal('quiz')}
+            onStory={() => setModal('story')}
+            onCodex={() => setModal('codex')}
+          />
           <Dossier
             voyage={voyage}
             visited={visited}
             focus={focus}
+            unlockedAnimals={progress.animals}
             onSelectStop={visitPort}
+            onSelectAnimal={handleDossierAnimal}
           />
         </aside>
       </div>
 
       <div className="below">
-        <GoalsCard
-          voyage={voyage}
-          explored={explored}
-          taskDone={taskDone}
-          quizDone={quizDone}
-          animalUnlocked={animalUnlockedCount}
-          animalTotal={voyage.animals.length}
-          onExplore={nextPort}
-          onTask={() => setModal('task')}
-          onQuiz={() => setModal('quiz')}
-          onStory={() => setModal('story')}
-          onCodex={() => setModal('codex')}
-        />
         <VoyageTabs current={voyageN} onSelect={selectVoyage} done={doneByVoyage} />
       </div>
       <SiteFooter />
@@ -268,6 +360,11 @@ export default function App(): JSX.Element {
       {/* ---------- 弹层：年表 ---------- */}
       <Modal open={modal === 'timeline'} title="七次远航年表" size="lg" onClose={closeModal}>
         <Timeline current={voyageN} />
+      </Modal>
+
+      {/* ---------- 弹层：航海日志（存在本地，刷新不丢） ---------- */}
+      <Modal open={modal === 'log'} title="航海日志" onClose={closeModal}>
+        <LogList log={progress.log} />
       </Modal>
 
       <AnimalSheet animal={sheetAnimal} onClose={() => setSheetAnimal(null)} />

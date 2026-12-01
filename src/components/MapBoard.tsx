@@ -9,11 +9,12 @@
  * 首帧渲染不读任何需要布局的 API，因此首次绘制就是正确的。
  */
 import { useEffect, useRef } from 'react'
-import type { ReactNode } from 'react'
+import type { JSX } from 'react'
 import { VOYAGES } from '../data/voyages'
 import type { Voyage } from '../data/voyages'
 import { PORT_LIST, fullRoutePath, legPaths, port } from '../data/ports'
 import type { Port } from '../data/ports'
+import { assetUrl } from '../lib/art'
 import '../styles/map.css'
 
 /* ------------------------------------------------------------
@@ -363,11 +364,24 @@ export interface MapBoardProps {
   onPrev: () => void
   onReset: () => void
   seek: SeekState | null
-  tabs: ReactNode
+  /** 下一个该去的站点 id：地图上给它加声呐引导（null = 本程已走完） */
+  nextTarget?: string | null
 }
 
 export function MapBoard(props: MapBoardProps): JSX.Element {
-  const { voyage, visited, focus, onPortClick, onNext, onPrev, onReset, seek, tabs } = props
+  const { voyage, visited, focus, onPortClick, onNext, onPrev, onReset, seek, nextTarget } = props
+  const cloudUrl = assetUrl('map.deco.cloud')
+  const gullUrl = assetUrl('map.deco.gull')
+  const palmUrl = assetUrl('map.deco.palm')
+  const coralUrl = assetUrl('map.deco.coral')
+  const starUrl = assetUrl('map.deco.star')
+  const whaleUrl = assetUrl('map.deco.whale')
+  const dolphinUrl = assetUrl('map.deco.dolphin')
+  const depotUrl = assetUrl('icon.depot')
+  const treasureUrl = assetUrl('icon.treasure')
+  const compassUrl = assetUrl('icon.compass')
+  const giraffeUrl = assetUrl('animal.giraffe')
+  const steleUrl = assetUrl('icon.stele')
 
   /* ---------- 航线与站点派生数据 ---------- */
   const stops = voyage.stops
@@ -378,6 +392,8 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
   const focusIdx = focus ? stops.indexOf(focus) : -1
   // 已走到的最远一站（按 stops 顺序），用来决定哪几段航线「已经走过」
   const reachedIdx = stops.reduce((acc, id, i) => (visitedSet.has(id) ? i : acc), 0)
+  // 下一站：地图上的声呐引导与「航线流动」都指向它（-1 = 本程已走完）
+  const nextIdx = stops.findIndex((id) => !visitedSet.has(id))
   const explored = stops.filter((id) => visitedSet.has(id)).length
   const progressPct = stops.length ? Math.round((explored / stops.length) * 100) : 0
   const startPort = port(stops[0])
@@ -475,26 +491,56 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
     const capY = p.label === 'top' ? -30 : 22
     const isFocus = p.id === focus
     const isVisited = visitedSet.has(p.id)
-    const cls = ['port', on ? 'active' : 'off', isFocus ? 'is-focus' : ''].join(' ').trim()
+    const isNext = p.id === nextTarget
+    // 非本航次的港口只作背景信息：不可点、不进 Tab 顺序，
+    // 否则首屏会多出十来个「点了什么也不会发生」的灰点，把人绕晕。
+    const interactive = on
+    const cls = [
+      'port',
+      on ? 'active' : 'off',
+      isFocus ? 'is-focus' : '',
+      isNext ? 'is-next' : '',
+      interactive ? '' : 'is-deco',
+    ]
+      .join(' ')
+      .trim()
 
     return (
       <g
         key={p.id}
         className={cls}
         transform={`translate(${p.x} ${p.y})`}
-        role="button"
-        tabIndex={0}
-        aria-label={`${p.name}，今${p.modern}${on ? '，本航次到过' : '，以后的航次才去'}${isVisited ? '，已探索' : ''}`}
-        aria-pressed={isFocus}
-        onClick={() => onPortClick(p.id)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            onPortClick(p.id)
-          }
-        }}
+        role={interactive ? 'button' : undefined}
+        tabIndex={interactive ? 0 : undefined}
+        aria-hidden={interactive ? undefined : true}
+        aria-pressed={interactive ? isFocus : undefined}
+        aria-label={
+          interactive
+            ? `${p.name}，今${p.modern}${isVisited ? '，已探索' : isNext ? '，下一站' : ''}`
+            : undefined
+        }
+        onClick={interactive ? () => onPortClick(p.id) : undefined}
+        onKeyDown={
+          interactive
+            ? (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  onPortClick(p.id)
+                }
+              }
+            : undefined
+        }
       >
+        {!interactive && <title>{`${p.name}（今${p.modern}）· 以后的航次才去`}</title>}
+        {/* 下一站：两圈声呐波，一深一浅错开，视线最先落在这里 */}
+        {isNext && (
+          <>
+            <circle className="port-next-ring" r={19} />
+            <circle className="port-next-ring alt" r={19} />
+          </>
+        )}
         {isFocus && <circle className="port-halo" r={17} />}
+        {isFocus && <circle className="port-burst" r={7} />}
         <circle className="port-dot" r={on ? 6 : 5} />
         <g className="port-label" transform={`translate(${p.dx ?? 0} 0)`}>
           <rect className="port-cap" x={-w / 2} y={capY - 12} width={w} height={24} rx={12} />
@@ -536,6 +582,13 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
           <div className="board-title">
             <b>航海图</b> <span>第{CN_NUM[voyage.n - 1] ?? voyage.n}次 · {voyage.short}</span>
           </div>
+          <span className="board-note">
+            {explored === 0
+              ? '先点地图上闪动的港口出发'
+              : explored >= stops.length
+                ? '本程航线已走完，去右侧做任务'
+                : '接着点闪动的下一站'}
+          </span>
         </div>
 
         <div className="map-wrap">
@@ -696,25 +749,37 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
 
             {/* ---------- 陆上小景：宝船厂、椰子树 ---------- */}
             <g className="deco" aria-hidden="true">
-              {/* 宝船厂：红黄小塔 + 船台 */}
+              {/* 宝船厂/仓库（优先使用 icon.depot） */}
               <g transform="translate(142 302)" filter="url(#tiny)">
-                <rect x={-26} y={20} width={52} height={9} rx={4} fill="#D9A15E" stroke="#5A402C" strokeWidth={3} />
-                <rect x={-16} y={4} width={32} height={18} rx={4} fill="#F4694C" stroke="#5A402C" strokeWidth={3} />
-                <path d="M-22 4 L22 4 L14 -6 L-14 -6 Z" fill="#FFC93C" stroke="#5A402C" strokeWidth={3} strokeLinejoin="round" />
-                <rect x={-9} y={-20} width={18} height={15} rx={3} fill="#FFFDF0" stroke="#5A402C" strokeWidth={3} />
-                <path d="M-13 -20 L13 -20 L7 -29 L-7 -29 Z" fill="#F4694C" stroke="#5A402C" strokeWidth={3} strokeLinejoin="round" />
-                <path d="M0 -29 L0 -38" stroke="#5A402C" strokeWidth={2.5} />
-                <path d="M0 -38 L11 -35 L0 -31 Z" fill="#FF7457" stroke="#5A402C" strokeWidth={2} strokeLinejoin="round" />
+                {depotUrl ? (
+                  <image href={depotUrl} x={-30} y={-34} width={60} height={60} preserveAspectRatio="xMidYMid meet" />
+                ) : (
+                  <>
+                    <rect x={-26} y={20} width={52} height={9} rx={4} fill="#D9A15E" stroke="#5A402C" strokeWidth={3} />
+                    <rect x={-16} y={4} width={32} height={18} rx={4} fill="#F4694C" stroke="#5A402C" strokeWidth={3} />
+                    <path d="M-22 4 L22 4 L14 -6 L-14 -6 Z" fill="#FFC93C" stroke="#5A402C" strokeWidth={3} strokeLinejoin="round" />
+                    <rect x={-9} y={-20} width={18} height={15} rx={3} fill="#FFFDF0" stroke="#5A402C" strokeWidth={3} />
+                    <path d="M-13 -20 L13 -20 L7 -29 L-7 -29 Z" fill="#F4694C" stroke="#5A402C" strokeWidth={3} strokeLinejoin="round" />
+                    <path d="M0 -29 L0 -38" stroke="#5A402C" strokeWidth={2.5} />
+                    <path d="M0 -38 L11 -35 L0 -31 Z" fill="#FF7457" stroke="#5A402C" strokeWidth={2} strokeLinejoin="round" />
+                  </>
+                )}
               </g>
-              {/* 椰子树 */}
+              {/* 椰子树（优先使用 map.deco.palm） */}
               <g transform="translate(198 356)" filter="url(#tiny)">
-                <path d="M0 26 C2 12 3 0 2 -14" fill="none" stroke="#B87C3E" strokeWidth={7} strokeLinecap="round" />
-                <path d="M2 -14 C-10 -22 -20 -20 -26 -12" fill="none" stroke="#3E7A22" strokeWidth={5} strokeLinecap="round" />
-                <path d="M2 -14 C12 -24 22 -22 28 -13" fill="none" stroke="#3E7A22" strokeWidth={5} strokeLinecap="round" />
-                <path d="M2 -14 C-4 -26 -2 -34 6 -38" fill="none" stroke="#6CC24A" strokeWidth={5} strokeLinecap="round" />
-                <path d="M2 -14 C10 -26 18 -30 24 -27" fill="none" stroke="#6CC24A" strokeWidth={5} strokeLinecap="round" />
-                <circle cx={-2} cy={-10} r={4} fill="#B87C3E" stroke="#5A402C" strokeWidth={2} />
-                <circle cx={7} cy={-9} r={3.5} fill="#B87C3E" stroke="#5A402C" strokeWidth={2} />
+                {palmUrl ? (
+                  <image href={palmUrl} x={-32} y={-42} width={64} height={64} preserveAspectRatio="xMidYMid meet" />
+                ) : (
+                  <>
+                    <path d="M0 26 C2 12 3 0 2 -14" fill="none" stroke="#B87C3E" strokeWidth={7} strokeLinecap="round" />
+                    <path d="M2 -14 C-10 -22 -20 -20 -26 -12" fill="none" stroke="#3E7A22" strokeWidth={5} strokeLinecap="round" />
+                    <path d="M2 -14 C12 -24 22 -22 28 -13" fill="none" stroke="#3E7A22" strokeWidth={5} strokeLinecap="round" />
+                    <path d="M2 -14 C-4 -26 -2 -34 6 -38" fill="none" stroke="#6CC24A" strokeWidth={5} strokeLinecap="round" />
+                    <path d="M2 -14 C10 -26 18 -30 24 -27" fill="none" stroke="#6CC24A" strokeWidth={5} strokeLinecap="round" />
+                    <circle cx={-2} cy={-10} r={4} fill="#B87C3E" stroke="#5A402C" strokeWidth={2} />
+                    <circle cx={7} cy={-9} r={3.5} fill="#B87C3E" stroke="#5A402C" strokeWidth={2} />
+                  </>
+                )}
               </g>
             </g>
 
@@ -722,66 +787,103 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
             <g className="deco" aria-hidden="true">
               {/* 鲸鱼（左下空海面） */}
               <g transform="translate(168 708)" filter="url(#tiny)">
-                <ellipse cx={0} cy={0} rx={48} ry={24} fill="#5E93AC" stroke="#2E5A70" strokeWidth={4} />
-                <path d="M-40 -8 L-66 -24 L-58 0 L-66 22 L-40 8 Z" fill="#5E93AC" stroke="#2E5A70" strokeWidth={4} strokeLinejoin="round" />
-                <path d="M-30 10 C-6 22 26 20 42 8 C30 22 2 30 -30 10 Z" fill="#FFFDF6" opacity={0.85} />
-                <circle cx={26} cy={-6} r={3.4} fill="#2E5A70" />
-                <path d="M10 -24 q 6 -12 0 -20 M20 -22 q 8 -10 4 -20" fill="none" stroke="#FFFDF6" strokeWidth={4} strokeLinecap="round" opacity={0.9} />
+                {whaleUrl ? (
+                  <image href={whaleUrl} x={-56} y={-48} width={112} height={96} preserveAspectRatio="xMidYMid meet" />
+                ) : (
+                  <>
+                    <ellipse cx={0} cy={0} rx={48} ry={24} fill="#5E93AC" stroke="#2E5A70" strokeWidth={4} />
+                    <path d="M-40 -8 L-66 -24 L-58 0 L-66 22 L-40 8 Z" fill="#5E93AC" stroke="#2E5A70" strokeWidth={4} strokeLinejoin="round" />
+                    <path d="M-30 10 C-6 22 26 20 42 8 C30 22 2 30 -30 10 Z" fill="#FFFDF6" opacity={0.85} />
+                    <circle cx={26} cy={-6} r={3.4} fill="#2E5A70" />
+                    <path d="M10 -24 q 6 -12 0 -20 M20 -22 q 8 -10 4 -20" fill="none" stroke="#FFFDF6" strokeWidth={4} strokeLinecap="round" opacity={0.9} />
+                  </>
+                )}
               </g>
               {/* 海豚（阿拉伯海上方） */}
               <g transform="translate(596 236) rotate(-12)" filter="url(#tiny)">
-                <path
-                  d="M-30 8 C-18 -10 6 -18 26 -8 C16 -2 2 4 -8 12 C-16 18 -24 16 -30 8 Z"
-                  fill="#6FA9C4"
-                  stroke="#2E5A70"
-                  strokeWidth={4}
-                  strokeLinejoin="round"
-                />
-                <path d="M-6 -12 L-2 -24 L6 -14 Z" fill="#6FA9C4" stroke="#2E5A70" strokeWidth={3} strokeLinejoin="round" />
-                <circle cx={14} cy={-4} r={2.6} fill="#2E5A70" />
-                <path d="M-34 12 q 8 8 18 6" fill="none" stroke="#FFFDF6" strokeWidth={4} strokeLinecap="round" />
+                {dolphinUrl ? (
+                  <image href={dolphinUrl} x={-42} y={-36} width={84} height={72} preserveAspectRatio="xMidYMid meet" />
+                ) : (
+                  <>
+                    <path
+                      d="M-30 8 C-18 -10 6 -18 26 -8 C16 -2 2 4 -8 12 C-16 18 -24 16 -30 8 Z"
+                      fill="#6FA9C4"
+                      stroke="#2E5A70"
+                      strokeWidth={4}
+                      strokeLinejoin="round"
+                    />
+                    <path d="M-6 -12 L-2 -24 L6 -14 Z" fill="#6FA9C4" stroke="#2E5A70" strokeWidth={3} strokeLinejoin="round" />
+                    <circle cx={14} cy={-4} r={2.6} fill="#2E5A70" />
+                    <path d="M-34 12 q 8 8 18 6" fill="none" stroke="#FFFDF6" strokeWidth={4} strokeLinecap="round" />
+                  </>
+                )}
               </g>
               {/* 珊瑚 */}
-              <g transform="translate(126 646)" fill="none" stroke="#FF9E7A" strokeWidth={8} strokeLinecap="round">
-                <path d="M0 20 L0 0" />
-                <path d="M0 6 C-10 2 -12 -8 -8 -16" />
-                <path d="M0 2 C10 -2 14 -10 12 -18" />
-                <path d="M0 12 C-8 10 -12 4 -12 0" />
+              <g transform="translate(126 646)">
+                {coralUrl ? (
+                  <image href={coralUrl} x={-26} y={-26} width={52} height={52} preserveAspectRatio="xMidYMid meet" />
+                ) : (
+                  <g fill="none" stroke="#FF9E7A" strokeWidth={8} strokeLinecap="round">
+                    <path d="M0 20 L0 0" />
+                    <path d="M0 6 C-10 2 -12 -8 -8 -16" />
+                    <path d="M0 2 C10 -2 14 -10 12 -18" />
+                    <path d="M0 12 C-8 10 -12 4 -12 0" />
+                  </g>
+                )}
               </g>
               {/* 海星 */}
-              <path
-                transform="translate(300 726) scale(1.5)"
-                d="M0 -13 L4 -4 L13 -3 L6 3 L8 12 L0 7 L-8 12 L-6 3 L-13 -3 L-4 -4 Z"
-                fill="#FFC93C"
-                stroke="#D9A521"
-                strokeWidth={2.5}
-                strokeLinejoin="round"
-              />
+              {starUrl ? (
+                <image href={starUrl} x={278} y={704} width={44} height={44} preserveAspectRatio="xMidYMid meet" />
+              ) : (
+                <path
+                  transform="translate(300 726) scale(1.5)"
+                  d="M0 -13 L4 -4 L13 -3 L6 3 L8 12 L0 7 L-8 12 L-6 3 L-13 -3 L-4 -4 Z"
+                  fill="#FFC93C"
+                  stroke="#D9A521"
+                  strokeWidth={2.5}
+                  strokeLinejoin="round"
+                />
+              )}
               {/* 小宝箱 */}
               <g transform="translate(772 708)" filter="url(#tiny)">
-                <rect x={-24} y={-8} width={48} height={24} rx={5} fill="#B87C3E" stroke="#5A402C" strokeWidth={3.5} />
-                <path d="M-24 -8 C-24 -20 24 -20 24 -8 Z" fill="#D9A15E" stroke="#5A402C" strokeWidth={3.5} strokeLinejoin="round" />
-                <rect x={-5} y={-16} width={10} height={12} rx={2} fill="#FFC93C" stroke="#5A402C" strokeWidth={2.5} />
-                <circle cx={0} cy={4} r={3} fill="#FFC93C" stroke="#5A402C" strokeWidth={2} />
+                {treasureUrl ? (
+                  <image href={treasureUrl} x={-30} y={-28} width={60} height={56} preserveAspectRatio="xMidYMid meet" />
+                ) : (
+                  <>
+                    <rect x={-24} y={-8} width={48} height={24} rx={5} fill="#B87C3E" stroke="#5A402C" strokeWidth={3.5} />
+                    <path d="M-24 -8 C-24 -20 24 -20 24 -8 Z" fill="#D9A15E" stroke="#5A402C" strokeWidth={3.5} strokeLinejoin="round" />
+                    <rect x={-5} y={-16} width={10} height={12} rx={2} fill="#FFC93C" stroke="#5A402C" strokeWidth={2.5} />
+                    <circle cx={0} cy={4} r={3} fill="#FFC93C" stroke="#5A402C" strokeWidth={2} />
+                  </>
+                )}
               </g>
               {/* 海鸥 */}
-              <g fill="none" stroke="#FFFDF6" strokeWidth={4.5} strokeLinecap="round" filter="url(#tiny)">
-                <path d="M496 142 q 10 -9 20 0 q 10 -9 20 0" />
-                <path d="M536 120 q 8 -7 16 0 q 8 -7 16 0" />
-                <path d="M458 172 q 7 -6 14 0 q 7 -6 14 0" />
-              </g>
+              {gullUrl ? (
+                <image href={gullUrl} x={456} y={108} width={96} height={72} preserveAspectRatio="xMidYMid meet" filter="url(#tiny)" />
+              ) : (
+                <g fill="none" stroke="#FFFDF6" strokeWidth={4.5} strokeLinecap="round" filter="url(#tiny)">
+                  <path d="M496 142 q 10 -9 20 0 q 10 -9 20 0" />
+                  <path d="M536 120 q 8 -7 16 0 q 8 -7 16 0" />
+                  <path d="M458 172 q 7 -6 14 0 q 7 -6 14 0" />
+                </g>
+              )}
             </g>
 
             {/* ---------- 补充点缀：罗盘、小岛、水母（填满空白海域，别太抢眼） ---------- */}
             <g className="deco" aria-hidden="true">
-              {/* 指北罗盘 */}
+              {/* 指北罗盘（优先使用 icon.compass） */}
               <g transform="translate(1058 212) rotate(-8)" filter="url(#tiny)">
-                <circle r={42} fill="#FFFDF6" fillOpacity={0.92} stroke="#5A402C" strokeWidth={4} />
-                <circle r={32} fill="#A6EBF5" stroke="#5A402C" strokeWidth={2.5} />
-                <path d="M0 -28 L8 -6 L0 0 L-8 -6 Z" fill="#FF7457" stroke="#5A402C" strokeWidth={2.5} strokeLinejoin="round" />
-                <path d="M0 28 L8 6 L0 0 L-8 6 Z" fill="#FFFDF6" stroke="#5A402C" strokeWidth={2.5} strokeLinejoin="round" />
-                <circle r={4} fill="#5A402C" />
-                <text y={-48} fontSize={13} fontWeight={900} fill="#5A402C" textAnchor="middle">北</text>
+                {compassUrl ? (
+                  <image href={compassUrl} x={-44} y={-44} width={88} height={88} preserveAspectRatio="xMidYMid meet" />
+                ) : (
+                  <>
+                    <circle r={42} fill="#FFFDF6" fillOpacity={0.92} stroke="#5A402C" strokeWidth={4} />
+                    <circle r={32} fill="#A6EBF5" stroke="#5A402C" strokeWidth={2.5} />
+                    <path d="M0 -28 L8 -6 L0 0 L-8 -6 Z" fill="#FF7457" stroke="#5A402C" strokeWidth={2.5} strokeLinejoin="round" />
+                    <path d="M0 28 L8 6 L0 0 L-8 6 Z" fill="#FFFDF6" stroke="#5A402C" strokeWidth={2.5} strokeLinejoin="round" />
+                    <circle r={4} fill="#5A402C" />
+                  </>
+                )}
               </g>
               {/* 小岛 + 椰影 */}
               <g transform="translate(902 194)" filter="url(#tiny)">
@@ -813,7 +915,9 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
                   ref={(el) => {
                     legRefs.current[i] = el
                   }}
-                  className={`route-active ${i < reachedIdx ? 'route-done' : 'route-todo'}`}
+                  className={`route-active ${i < reachedIdx ? 'route-done' : 'route-todo'}${
+                    i === nextIdx - 1 ? ' route-next' : ''
+                  }`}
                   d={d}
                 />
               ))}
@@ -839,7 +943,7 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
                   className="seek-target"
                   role="button"
                   tabIndex={0}
-                  aria-label={seek.kind === 'giraffe' ? '找一找：非洲东岸的长颈鹿' : '找一找：锡兰山的三语石碑'}
+                  aria-label={seek.kind === 'giraffe' ? '找一找：非洲东岸的长颈鹿' : '找一找：福建长乐的天妃灵应之记碑'}
                   onClick={seek.onHit}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -852,9 +956,15 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
                   {/* 放大点击热区（透明，但能收到指针事件） */}
                   <circle r={78} fill="#FFFFFF" fillOpacity={0} pointerEvents="all" />
                   {seek.kind === 'giraffe' ? (
-                    <g transform="translate(2 6) scale(0.72)">
-                      <GiraffeFigure />
-                    </g>
+                    giraffeUrl ? (
+                      <image href={giraffeUrl} x={-46} y={-46} width={92} height={92} preserveAspectRatio="xMidYMid meet" />
+                    ) : (
+                      <g transform="translate(2 6) scale(0.72)">
+                        <GiraffeFigure />
+                      </g>
+                    )
+                  ) : steleUrl ? (
+                    <image href={steleUrl} x={-44} y={-44} width={88} height={88} preserveAspectRatio="xMidYMid meet" />
                   ) : (
                     <g transform="translate(0 6) scale(0.9)">
                       <SteleFigure />
@@ -918,12 +1028,20 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
             {/* ---------- 云（最上层，缓缓漂） ---------- */}
             <g transform="translate(170 92)">
               <g className="cloud" aria-hidden="true">
-                <CloudShape />
+                {cloudUrl ? (
+                  <image href={cloudUrl} x={-60} y={-42} width={120} height={84} preserveAspectRatio="xMidYMid meet" />
+                ) : (
+                  <CloudShape />
+                )}
               </g>
             </g>
             <g transform="translate(852 196)">
               <g className="cloud b" aria-hidden="true">
-                <CloudShape />
+                {cloudUrl ? (
+                  <image href={cloudUrl} x={-60} y={-42} width={120} height={84} preserveAspectRatio="xMidYMid meet" />
+                ) : (
+                  <CloudShape />
+                )}
               </g>
             </g>
           </svg>
@@ -956,7 +1074,7 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
             上一站
           </button>
           <button
-            className="btn btn--go"
+            className="btn btn--soft"
             type="button"
             onClick={onNext}
             disabled={focusIdx === stops.length - 1}
@@ -993,7 +1111,6 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
           </div>
         </div>
       </div>
-      {tabs}
     </>
   )
 }
