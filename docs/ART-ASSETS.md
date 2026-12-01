@@ -312,54 +312,54 @@ Get-ChildItem src\assets\pictures -File |
 
 | # | 分组 | 素材位 id | 尺寸 | ☑ | 实际文件名 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | 动物 | `animal.giraffe` | 512×512 | ☐ | |
-| 2 | 动物 | `animal.lion` | 512×512 | ☐ | |
-| 3 | 动物 | `animal.leopard` | 512×512 | ☐ | |
-| 4 | 动物 | `animal.ostrich` | 512×512 | ☐ | |
-| 5 | 动物 | `animal.zebra` | 512×512 | ☐ | |
-| 6 | 动物 | `animal.camel` | 512×512 | ☐ | |
-| 7 | 动物 | `animal.oryx` | 512×512 | ☐ | |
-| 8 | 动物 | `animal.elephant` | 512×512 | ☐ | |
-| 9 | 动物 | `animal.peacock` | 512×512 | ☐ | |
-| 10 | 动物 | `animal.parrot` | 512×512 | ☐ | |
-| 11 | 动物 | `animal.turtle` | 512×512 | ☐ | |
-| 12 | 图标 | `icon.ship` | 256×256 | ☐ | |
-| 13 | 图标 | `icon.compass` | 256×256 | ☐ | |
-| 14 | 图标 | `icon.stele` | 256×256 | ☐ | |
-| 15 | 图标 | `icon.depot` | 256×256 | ☐ | |
-| 16 | 图标 | `icon.temple` | 256×256 | ☐ | |
-| 17 | 图标 | `icon.treasure` | 256×256 | ☐ | |
-| 18 | 图标 | `icon.gem`（单色可着色） | 256×256 | ☐ | |
-| 19 | 图标 | `icon.cargo.porcelain` | 256×256 | ☐ | |
-| 20 | 图标 | `icon.cargo.silk` | 256×256 | ☐ | |
-| 21 | 图标 | `icon.cargo.tea` | 256×256 | ☐ | |
-| 22 | 图标 | `icon.cargo.iron` | 256×256 | ☐ | |
-| 23 | 图标 | `icon.cargo.phone` | 256×256 | ☐ | |
-| 24 | 图标 | `icon.cargo.burger` | 256×256 | ☐ | |
-| 25 | 图标 | `icon.cargo.car` | 256×256 | ☐ | |
-| 26 | 图标 | `icon.cargo.plane` | 256×256 | ☐ | |
-| 27 | 徽章 | `badge.ship` | 256×256 | ☐ | |
-| 28 | 徽章 | `badge.stele` | 256×256 | ☐ | |
-| 29 | 徽章 | `badge.depot` | 256×256 | ☐ | |
-| 30 | 徽章 | `badge.giraffe` | 256×256 | ☐ | |
-| 31 | 徽章 | `badge.lion` | 256×256 | ☐ | |
-| 32 | 徽章 | `badge.compass` | 256×256 | ☐ | |
-| 33 | 徽章 | `badge.temple` | 256×256 | ☐ | |
-| 34 | 场景 | `scene.voyage1` | 1200×800 | ☐ | |
-| 35 | 场景 | `scene.voyage2` | 1200×800 | ☐ | |
-| 36 | 场景 | `scene.voyage3` | 1200×800 | ☐ | |
-| 37 | 场景 | `scene.voyage4` | 1200×800 | ☐ | |
-| 38 | 场景 | `scene.voyage5` | 1200×800 | ☐ | |
-| 39 | 场景 | `scene.voyage6` | 1200×800 | ☐ | |
-| 40 | 场景 | `scene.voyage7` | 1200×800 | ☐ | |
-| 41 | 横幅 | `hero.banner` | 1600×400 | ☐ | |
-| 42 | 装饰 | `map.deco.cloud` | 256×256 | ☐ | |
-| 43 | 装饰 | `map.deco.gull` | 256×256 | ☐ | |
-| 44 | 装饰 | `map.deco.palm` | 256×256 | ☐ | |
-| 45 | 装饰 | `map.deco.coral` | 256×256 | ☐ | |
-| 46 | 装饰 | `map.deco.star` | 256×256 | ☐ | |
-| 47 | 装饰 | `map.deco.whale` | 256×256 | ☐ | |
-| 48 | 装饰 | `map.deco.dolphin` | 256×256 | ☐ | |
+| 1 | 动物 | `animal.giraffe` | 512×512 | ☑ | `animal.giraffe.svg` |
+| 2 | 动物 | `animal.lion` | 512×512 | ☑ | `animal.lion.svg` |
+| 3 | 动物 | `animal.leopard` | 512×512 | ☑ | `animal.leopard.svg` |
+| 4 | 动物 | `animal.ostrich` | 512×512 | ☑ | `animal.ostrich.svg` |
+| 5 | 动物 | `animal.zebra` | 512×512 | ☑ | `animal.zebra.svg` |
+| 6 | 动物 | `animal.camel` | 512×512 | ☑ | `animal.camel.svg` |
+| 7 | 动物 | `animal.oryx` | 512×512 | ☑ | `animal.oryx.svg` |
+| 8 | 动物 | `animal.elephant` | 512×512 | ☑ | `animal.elephant.svg` |
+| 9 | 动物 | `animal.peacock` | 512×512 | ☑ | `animal.peacock.svg` |
+| 10 | 动物 | `animal.parrot` | 512×512 | ☑ | `animal.parrot.svg` |
+| 11 | 动物 | `animal.turtle` | 512×512 | ☑ | `animal.turtle.svg` |
+| 12 | 图标 | `icon.ship` | 256×256 | ☑ | `icon.ship.svg` |
+| 13 | 图标 | `icon.compass` | 256×256 | ☑ | `icon.compass.svg` |
+| 14 | 图标 | `icon.stele` | 256×256 | ☑ | `icon.stele.svg` |
+| 15 | 图标 | `icon.depot` | 256×256 | ☑ | `icon.depot.svg` |
+| 16 | 图标 | `icon.temple` | 256×256 | ☑ | `icon.temple.svg` |
+| 17 | 图标 | `icon.treasure` | 256×256 | ☑ | `icon.treasure.svg` |
+| 18 | 图标 | `icon.gem`（单色可着色） | 256×256 | ☑ | `icon.gem.svg` |
+| 19 | 图标 | `icon.cargo.porcelain` | 256×256 | ☑ | `icon.cargo.porcelain.svg` |
+| 20 | 图标 | `icon.cargo.silk` | 256×256 | ☑ | `icon.cargo.silk.svg` |
+| 21 | 图标 | `icon.cargo.tea` | 256×256 | ☑ | `icon.cargo.tea.svg` |
+| 22 | 图标 | `icon.cargo.iron` | 256×256 | ☑ | `icon.cargo.iron.svg` |
+| 23 | 图标 | `icon.cargo.phone` | 256×256 | ☑ | `icon.cargo.phone.svg` |
+| 24 | 图标 | `icon.cargo.burger` | 256×256 | ☑ | `icon.cargo.burger.svg` |
+| 25 | 图标 | `icon.cargo.car` | 256×256 | ☑ | `icon.cargo.car.svg` |
+| 26 | 图标 | `icon.cargo.plane` | 256×256 | ☑ | `icon.cargo.plane.svg` |
+| 27 | 徽章 | `badge.ship` | 256×256 | ☑ | `badge.ship.svg` |
+| 28 | 徽章 | `badge.stele` | 256×256 | ☑ | `badge.stele.svg` |
+| 29 | 徽章 | `badge.depot` | 256×256 | ☑ | `badge.depot.svg` |
+| 30 | 徽章 | `badge.giraffe` | 256×256 | ☑ | `badge.giraffe.svg` |
+| 31 | 徽章 | `badge.lion` | 256×256 | ☑ | `badge.lion.svg` |
+| 32 | 徽章 | `badge.compass` | 256×256 | ☑ | `badge.compass.svg` |
+| 33 | 徽章 | `badge.temple` | 256×256 | ☑ | `badge.temple.svg` |
+| 34 | 场景 | `scene.voyage1` | 1200×800 | ☑ | `scene.voyage1.svg` |
+| 35 | 场景 | `scene.voyage2` | 1200×800 | ☑ | `scene.voyage2.svg` |
+| 36 | 场景 | `scene.voyage3` | 1200×800 | ☑ | `scene.voyage3.svg` |
+| 37 | 场景 | `scene.voyage4` | 1200×800 | ☑ | `scene.voyage4.svg` |
+| 38 | 场景 | `scene.voyage5` | 1200×800 | ☑ | `scene.voyage5.svg` |
+| 39 | 场景 | `scene.voyage6` | 1200×800 | ☑ | `scene.voyage6.svg` |
+| 40 | 场景 | `scene.voyage7` | 1200×800 | ☑ | `scene.voyage7.svg` |
+| 41 | 横幅 | `hero.banner` | 1600×400 | ☑ | `hero.banner.svg` |
+| 42 | 装饰 | `map.deco.cloud` | 256×256 | ☑ | `map.deco.cloud.svg` |
+| 43 | 装饰 | `map.deco.gull` | 256×256 | ☑ | `map.deco.gull.svg` |
+| 44 | 装饰 | `map.deco.palm` | 256×256 | ☑ | `map.deco.palm.svg` |
+| 45 | 装饰 | `map.deco.coral` | 256×256 | ☑ | `map.deco.coral.svg` |
+| 46 | 装饰 | `map.deco.star` | 256×256 | ☑ | `map.deco.star.svg` |
+| 47 | 装饰 | `map.deco.whale` | 256×256 | ☑ | `map.deco.whale.svg` |
+| 48 | 装饰 | `map.deco.dolphin` | 256×256 | ☑ | `map.deco.dolphin.svg` |
 
 ---
 
