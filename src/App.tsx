@@ -13,13 +13,13 @@ import { Modal } from './components/Modal'
 import {
   AnimalSheet,
   Collection,
-  Dossier,
   PortNote,
   StoryCard,
   Timeline,
   LogList,
   Toast,
 } from './components/Panels'
+import { Handbook } from './components/Handbook'
 import { QuizCard, TaskCard } from './components/Games'
 
 import { useProgress, useSound, useToast } from './lib/hooks'
@@ -297,7 +297,7 @@ export default function App(): JSX.Element {
             onStory={() => setModal('story')}
             onCodex={() => setModal('codex')}
           />
-          <Dossier
+          <Handbook
             voyage={voyage}
             visited={visited}
             focus={focus}

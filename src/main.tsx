@@ -15,6 +15,7 @@ import './styles/layout.css'
 import './styles/panels.css'
 import './styles/games.css'
 import './styles/map.css'
+import './styles/handbook.css'
 import './styles/motion.css'
 
 createRoot(document.getElementById('root')!).render(

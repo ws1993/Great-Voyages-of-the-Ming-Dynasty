@@ -13,9 +13,9 @@
   position: relative;
   overflow: hidden;
   background: linear-gradient(135deg, #fff9ea, #ffebc6);
-  border: var(--stroke-lg) solid var(--line);
-  border-radius: 30px;
-  box-shadow: 0 9px 0 #d9bc8e, 0 16px 30px rgba(90, 64, 44, 0.18);
+  border: 4px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--elev-3);
   padding: 22px 28px;
   margin-bottom: var(--gap);
   display: flex;
@@ -145,9 +145,9 @@
 .board {
   background: var(--paper);
   border: var(--stroke-lg) solid var(--line);
-  border-radius: 30px;
+  border-radius: var(--r-map);
   overflow: hidden;
-  box-shadow: 0 9px 0 #d9bc8e, 0 16px 30px rgba(90, 64, 44, 0.18);
+  box-shadow: var(--elev-4);
 }
 
 .board-top {
@@ -158,7 +158,7 @@
   flex-wrap: wrap;
   padding: 12px 20px;
   background: var(--paper-deep);
-  border-bottom: 4px dashed #e7cfa3;
+  border-bottom: 4px dashed var(--paper-rule);
 }
 
 .board-title {
@@ -198,7 +198,7 @@
   flex-wrap: wrap;
   padding: 12px 20px;
   background: var(--paper-deep);
-  border-top: 4px dashed #e7cfa3;
+  border-top: 4px dashed var(--paper-rule);
 }
 
 .explorer__progress {
@@ -289,7 +289,7 @@
   flex-wrap: wrap;
   padding: 12px 20px;
   background: var(--paper-deep);
-  border-top: 4px dashed #e7cfa3;
+  border-top: 4px dashed var(--paper-rule);
 }
 
 .lg {
@@ -309,9 +309,9 @@
 .voyage-bar {
   background: var(--paper-deep);
   border: var(--stroke-lg) solid var(--line);
-  border-radius: 26px;
+  border-radius: var(--r-strip);
   padding: 14px 16px;
-  box-shadow: 0 7px 0 #d9bc8e;
+  box-shadow: var(--elev-3);
 }
 
 .voyage-bar h2 {
@@ -333,7 +333,7 @@
 
 .vbtn {
   background: #fff;
-  border: 3px solid #e3c99f;
+  border: var(--stroke-md) solid var(--chip-line);
   border-radius: 14px;
   padding: 9px 4px 8px;
   text-align: center;
@@ -432,16 +432,23 @@
 /* ---------- 响应式 ---------- */
 @media (max-width: 1080px) {
   .stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.68fr);
   }
   .vbtns {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
+/* 900 以下单列：右栏再窄就会把「本程目标」挤成高方块，反而高过地图 */
+@media (max-width: 900px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 620px) {
   .page {
-    padding: 16px 12px 40px;
+    padding: 16px 16px 40px;
   }
   .hero {
     padding: 18px 18px 24px;

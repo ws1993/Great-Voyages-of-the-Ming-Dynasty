@@ -3,6 +3,14 @@
    —— 沿用早期单文件设计稿 v2.0 的手绘卡通视觉语言：
       暖纸底 + 粗棕描边 + 硬阴影 + 珊瑚/柠檬/草绿/海蓝四色
    所有颜色、圆角、描边、阴影都集中在这里，便于整站统一调整。
+
+   度量基线（本次改造新增，规则见 docs/VISUAL-UX-PLAN.md §6.1）：
+   1) 4px 栅格：padding / margin / gap / 圆角 取 4 的倍数；
+   2) 圆角四档：--r-sm 12 零件 / --r-md 18 辅助卡 / --r-lg 26 条带 / --r-map 30 地图板；
+   3) 硬阴影四档：--elev-1 零件 / --elev-2 小按钮 / --elev-3 辅助卡 / --elev-4 主体；
+   4) 视觉层级：L1 主体（地图板）= 5px 描边 + 30px 圆角 + --elev-4；
+                L2 辅助（顶栏、手册）= 4px 描边 + 18px 圆角 + --elev-3；
+                L3 零件（按钮、chip）= 2–3.5px 描边 + 12px 圆角 + --elev-1/2。
    ============================================================ */
 
 :root {
@@ -42,6 +50,7 @@
   --stroke-sm: 2.5px;
   --stroke-md: 3.5px;
   --stroke-lg: 5px;
+  --r-xs: 8px;
   --r-sm: 12px;
   --r-md: 16px;
   --r-lg: 22px;
@@ -55,9 +64,61 @@
   --shadow-coral: 0 4px 0 var(--coral-deep);
   --shadow-yellow: 0 4px 0 var(--yellow-deep);
 
-  /* 版面 */
+  /* 版面：4px 栅格 */
   --page-max: 1400px;
+  --gap-xs: 8px;
+  --gap-sm: 12px;
   --gap: 20px;
+  --gap-lg: 28px;
+
+  /* ---------- 度量基线（新增） ---------- */
+
+  /* 圆角：辅助卡 18、条带 26、地图板 30；旧的 16/22/28 逐步退役 */
+  --r-card: 18px;
+  --r-strip: 26px;
+  --r-map: 30px;
+
+  /* 硬阴影四档：主体 --elev-4，辅助 --elev-3，零件 --elev-1/2 */
+  --elev-1: 0 2px 0 var(--paper-edge);
+  --elev-2: 0 3px 0 var(--paper-edge);
+  --elev-3: 0 4px 0 var(--paper-edge);
+  --elev-4: 0 9px 0 var(--paper-edge), 0 16px 30px rgba(90, 64, 44, 0.18);
+
+  /* 虚线规（地图板三条带的横线、档案卡虚线框） */
+  --paper-rule: #e7cfa3;
+  --rule-warm: #e0b85a;
+
+  /* 复用 ≥3 次的色值：其余仍可写字面量，但这八个优先取变量 */
+  --white-warm: #fffdf0;
+  --chip-warm: #ffe9a8;
+  --chip-line: #e3c99f;
+  --card-line: #cdb68f;
+  --ink-mute: #8a6e50;
+  --blue-deep: #2c4687;
+  --gold-deep: #c9a271;
+  --sky: #5bb6e0;
+
+  /* 层级：只在需要跨容器叠放时使用 */
+  --z-deco: 0;
+  --z-content: 1;
+  --z-sticky: 20;
+  --z-modal: 40;
+
+  /* 地图动效时长（与天气系统共用同一组） */
+  --dur-sail: 2.2s;
+  --dur-bob: 3.4s;
+  --dur-spin: 9s;
+  --dur-drift: 24s;
+
+  /* 字号阶梯：11 / 12 / 13 / 14 / 16 / 19 / 22 / 26，半像素字号不再新增 */
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 19px;
+  --fs-2xl: 22px;
+  --fs-3xl: 26px;
 
   /* 字体：不依赖网络字体，保证离线与 Vercel 静态部署零外链 */
   --font-sans: 'HarmonyOS Sans SC', 'MiSans', 'PingFang SC', 'Hiragino Sans GB',

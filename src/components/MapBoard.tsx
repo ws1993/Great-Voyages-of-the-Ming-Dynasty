@@ -404,6 +404,24 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
   ).filter((i) => i >= 0)
   const arrows = arrowLegs.map((i) => pointOnLeg(legGeom(port(stops[i]), port(stops[i + 1])), 0.55))
 
+  /* ---------- 海况：只有史料写到的那一段才起风浪 ---------- */
+  // 当前所在站落在这一段（含两端）之间，就等于「正行驶在这片海上」
+  const seaHere = (() => {
+    const w = voyage.weather
+    if (!w) return null
+    const here = focus ?? nextTarget
+    if (!here) return null
+    const [a, b] = w.leg
+    const idx = stops.indexOf(here)
+    const ai = stops.indexOf(a)
+    const bi = stops.indexOf(b)
+    if (idx < 0 || ai < 0 || bi < 0) return null
+    const lo = Math.min(ai, bi)
+    const hi = Math.max(ai, bi)
+    return idx >= lo && idx <= hi ? w : null
+  })()
+  const sea: 'calm' | 'monsoon' | 'squall' = seaHere ? seaHere.state : 'calm'
+
   /* ---------- 宝船动画用到的引用 ---------- */
   const shipRef = useRef<SVGGElement | null>(null)
   const trackRef = useRef<SVGPathElement | null>(null)
@@ -591,7 +609,7 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
           </span>
         </div>
 
-        <div className="map-wrap">
+        <div className="map-wrap" data-sea={sea}>
           <svg
             className="map-svg"
             viewBox="0 0 1200 780"
@@ -673,11 +691,49 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
                   strokeLinecap="round"
                 />
               </pattern>
+
+              {/* 天气用：海面压暗的薄雾，以及风浪时的雨丝 */}
+              <linearGradient id="sea-veil" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#2E5A70" stopOpacity="0.55" />
+                <stop offset="0.45" stopColor="#2E5A70" stopOpacity="0" />
+              </linearGradient>
+              <pattern id="rain" width="26" height="40" patternUnits="userSpaceOnUse">
+                <path
+                  d="M6 0 L2 20"
+                  stroke="#FFFDF6"
+                  strokeOpacity="0.5"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M20 8 L16 28"
+                  stroke="#FFFDF6"
+                  strokeOpacity="0.35"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </pattern>
             </defs>
 
             {/* ---------- 底板：海、浪、太阳、内框 ---------- */}
             <rect x={0} y={0} width={1200} height={780} fill="url(#sea)" />
             <rect x={0} y={0} width={1200} height={780} fill="url(#waves)" />
+
+            {/* ---------- 会动的浪 ----------
+                静态 pattern 保留作底；这一层整体平移一个 pattern 周期（96px），
+                循环时正好接回原处，所以看不到接缝。
+                速度由 --wave-speed 控制：天气系统只改这个变量，不加元素。 */}
+            <g className="waves-drift" aria-hidden="true">
+              <rect x={-96} y={0} width={1392} height={780} fill="url(#waves)" />
+            </g>
+
+            {/* ---------- 天气氛围（史料里写到的海况才开） ----------
+                必须在陆地之前、航线与地名之后渲染，才压不住文字。
+                有效不透明度 = 本层 opacity × 渐变 stopOpacity，实测量级约 0.11。 */}
+            <g className="sea-weather" aria-hidden="true">
+              <rect x={0} y={0} width={1200} height={780} fill="url(#sea-veil)" />
+              <rect className="sea-rain" x={-96} y={0} width={1392} height={780} fill="url(#rain)" />
+            </g>
             <g aria-hidden="true">
               <circle cx={1076} cy={126} r={104} fill="url(#sun)" />
               <circle cx={1076} cy={126} r={54} fill="#FFE887" stroke="#E8AE2C" strokeWidth={5} />
@@ -788,7 +844,15 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
               {/* 鲸鱼（左下空海面） */}
               <g transform="translate(168 708)" filter="url(#tiny)">
                 {whaleUrl ? (
-                  <image href={whaleUrl} x={-56} y={-48} width={112} height={96} preserveAspectRatio="xMidYMid meet" />
+                  <image
+                    className="swim-whale"
+                    href={whaleUrl}
+                    x={-56}
+                    y={-48}
+                    width={112}
+                    height={96}
+                    preserveAspectRatio="xMidYMid meet"
+                  />
                 ) : (
                   <>
                     <ellipse cx={0} cy={0} rx={48} ry={24} fill="#5E93AC" stroke="#2E5A70" strokeWidth={4} />
@@ -802,7 +866,15 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
               {/* 海豚（阿拉伯海上方） */}
               <g transform="translate(596 236) rotate(-12)" filter="url(#tiny)">
                 {dolphinUrl ? (
-                  <image href={dolphinUrl} x={-42} y={-36} width={84} height={72} preserveAspectRatio="xMidYMid meet" />
+                  <image
+                    className="jump-dolphin"
+                    href={dolphinUrl}
+                    x={-42}
+                    y={-36}
+                    width={84}
+                    height={72}
+                    preserveAspectRatio="xMidYMid meet"
+                  />
                 ) : (
                   <>
                     <path
@@ -859,7 +931,16 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
               </g>
               {/* 海鸥 */}
               {gullUrl ? (
-                <image href={gullUrl} x={456} y={108} width={96} height={72} preserveAspectRatio="xMidYMid meet" filter="url(#tiny)" />
+                <image
+                  className="fly-gull"
+                  href={gullUrl}
+                  x={456}
+                  y={108}
+                  width={96}
+                  height={72}
+                  preserveAspectRatio="xMidYMid meet"
+                  filter="url(#tiny)"
+                />
               ) : (
                 <g fill="none" stroke="#FFFDF6" strokeWidth={4.5} strokeLinecap="round" filter="url(#tiny)">
                   <path d="M496 142 q 10 -9 20 0 q 10 -9 20 0" />
@@ -1054,6 +1135,11 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
 
         {/* ---------- 探索控制条 ---------- */}
         <div className="explorer">
+          {seaHere && (
+            <span className="sea-chip" data-sea={seaHere.state} title={seaHere.note}>
+              {seaHere.label}
+            </span>
+          )}
           <div className="explorer__progress">
             已探索 {explored}/{stops.length} 站
             <span
