@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <g id="body">
+    <circle cx="128" cy="128" r="98" fill="#F8D98D" />
+    <path d="M197 59 A98 98 0 0 1 59 197 A91 91 0 0 0 197 59 Z" fill="#E3B472" />
+    <circle cx="128" cy="128" r="78" fill="#FFF6E2" />
+    <path d="M128 68 L108 128 H128 Z" fill="#FF7457" />
+    <path d="M128 68 L148 128 H128 Z" fill="#E9553B" />
+    <path d="M128 188 L108 128 H128 Z" fill="#FFFDF6" />
+    <path d="M128 188 L148 128 H128 Z" fill="#F8D98D" />
+    <circle cx="128" cy="128" r="11" fill="#FFC93C" />
+    <path d="M136 120 A11 11 0 0 1 120 136 A9 9 0 0 0 136 120 Z" fill="#D9A521" />
+  </g>
+  <g id="outline" fill="none" stroke="#5A402C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="128" cy="128" r="98" />
+    <circle cx="128" cy="128" r="78" />
+    <circle cx="128" cy="128" r="61" stroke-width="2" />
+    <path d="M128 53 V64 M192 128 H203 M128 192 V203 M53 128 H64" />
+    <path d="M145.1 64.2 L147.2 56.5 M161 70.8 L165 63.9 M174.7 81.3 L180.3 75.7 M185.2 95 L192.1 91 M191.8 110.9 L199.5 108.8 M191.8 145.1 L199.5 147.2 M185.2 161 L192.1 165 M174.7 174.7 L180.3 180.3 M161 185.2 L165 192.1 M145.1 191.8 L147.2 199.5 M110.9 191.8 L108.8 199.5 M95 185.2 L91 192.1 M81.3 174.7 L75.7 180.3 M70.8 161 L63.9 165 M64.2 145.1 L56.5 147.2 M64.2 110.9 L56.5 108.8 M70.8 95 L63.9 91 M81.3 81.3 L75.7 75.7 M95 70.8 L91 63.9 M110.9 64.2 L108.8 56.5" stroke-width="2" />
+    <path d="M128 68 L148 128 L128 188 L108 128 Z" />
+    <path d="M108 128 H117 M139 128 H148" stroke-width="2.2" />
+    <circle cx="128" cy="128" r="11" />
+  </g>
+</svg>

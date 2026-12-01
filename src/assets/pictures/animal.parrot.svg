@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <g id="back" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Long Layered Red-Yellow-Blue Tail Feathers -->
+    <path d="M 206 312 L 106 424 C 98 432 108 444 120 436 L 222 326 Z" fill="#43A9D4" />
+    <path d="M 222 318 L 154 440 C 148 450 164 456 172 444 L 238 326 Z" fill="#FFC93C" />
+    <path d="M 214 316 L 122 442 C 114 452 132 458 142 446 L 232 324 Z" fill="#FF7457" />
+
+    <!-- Standalone Horizontal Branch (#B9702A) + Two Little Green Leaves -->
+    <path d="M 78 342 C 166 330 318 328 432 338 C 444 340 444 356 430 356 C 318 346 168 348 80 358 C 66 360 66 344 78 342 Z" fill="#B9702A" />
+    <!-- Two Green Leaves Sprouting from Branch -->
+    <path d="M 384 334 C 392 304 422 292 440 304 C 430 326 408 338 384 334 Z" fill="#6CC24A" stroke-width="3.5" />
+    <path d="M 404 348 C 420 354 442 370 438 388 C 418 386 404 370 404 348 Z" fill="#3E7A22" stroke-width="3.5" />
+  </g>
+
+  <g id="body" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Emerald-Green Parrot Body & Round Head (#6CC24A) + Playful Top Crest -->
+    <path d="M 248 86 C 234 68 250 58 268 74 C 262 60 282 56 292 78 C 324 84 346 110 344 146 C 342 172 332 192 338 224 C 344 268 322 318 278 328 C 232 338 190 314 184 268 C 178 224 196 184 218 160 C 214 124 226 98 248 86 Z" fill="#6CC24A" />
+
+    <!-- Light Green Breast Highlight (#B9E478) & Belly Shadow (#3E7A22) -->
+    <path d="M 318 188 C 338 220 334 274 304 306 C 286 298 278 268 284 232 C 290 206 304 192 318 188 Z" fill="#B9E478" stroke="none" />
+    <path d="M 204 298 C 228 324 274 328 308 308 C 286 330 242 336 212 316 Z" fill="#3E7A22" stroke="none" />
+    <path d="M 248 86 C 234 68 250 58 268 74 C 262 60 282 56 292 78 C 324 84 346 110 344 146 C 342 172 332 192 338 224 C 344 268 322 318 278 328 C 232 338 190 314 184 268 C 178 224 196 184 218 160 C 214 124 226 98 248 86 Z" fill="none" />
+
+    <!-- White Macaw Cheek Patch (#FFFDF6) -->
+    <path d="M 280 124 C 280 102 312 96 334 110 C 344 124 342 150 326 160 C 304 166 280 150 280 124 Z" fill="#FFFDF6" stroke-width="3.5" />
+
+    <!-- Big Downward-Curving Coral-Red Hooked Beak (#FF7457 + #E9553B lower mandible) -->
+    <path d="M 332 142 C 344 166 368 172 374 156 C 368 144 350 138 332 142 Z" fill="#E9553B" />
+    <path d="M 334 108 C 378 106 410 128 402 164 C 398 178 386 184 382 174 C 384 156 372 144 334 142 Z" fill="#FF7457" />
+
+    <!-- Red-Yellow-Blue Layered Wing -->
+    <!-- Layer 3 (Bottom Primaries): Ocean Blue #43A9D4 -->
+    <path d="M 218 232 C 194 256 176 294 180 318 C 196 322 222 306 244 282 L 266 250 Z" fill="#43A9D4" />
+    <!-- Layer 2 (Middle Coverts): Lemon Yellow #FFC93C -->
+    <path d="M 228 202 C 198 220 184 254 192 278 C 210 282 238 268 260 244 C 268 228 254 206 228 202 Z" fill="#FFC93C" />
+    <!-- Layer 1 (Upper Shoulder Coverts): Coral Red #FF7457 -->
+    <path d="M 244 180 C 212 182 190 208 198 238 C 214 246 244 238 264 218 C 274 202 266 180 244 180 Z" fill="#FF7457" />
+
+    <!-- Two Sets of Claws Firmly Gripping the Branch (ZERO floating!) -->
+    <!-- Left Foot Claws Wrapping Branch -->
+    <path d="M 244 324 C 238 324 234 348 242 354 C 248 356 252 346 250 326 Z" fill="#FFC93C" stroke-width="3.5" />
+    <path d="M 256 324 C 252 324 250 350 258 356 C 264 356 268 346 264 326 Z" fill="#FFC93C" stroke-width="3.5" />
+    <!-- Right Foot Claws Wrapping Branch -->
+    <path d="M 290 322 C 284 322 282 348 290 354 C 296 356 300 346 298 324 Z" fill="#FFC93C" stroke-width="3.5" />
+    <path d="M 304 322 C 300 322 298 348 306 354 C 312 356 316 346 312 324 Z" fill="#FFC93C" stroke-width="3.5" />
+  </g>
+
+  <g id="details">
+    <!-- Friendly Bright Eye -->
+    <circle cx="310" cy="128" r="10" fill="#4A3527" />
+    <circle cx="314" cy="124" r="3.5" fill="#FFFDF6" />
+    <!-- Beak Nostril -->
+    <circle cx="352" cy="120" r="3" fill="#5A402C" />
+  </g>
+
+  <g id="outline" fill="none" stroke="#5A402C" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Leaf Veins & Branch Bark Texture -->
+    <path d="M 392 328 L 426 308" stroke-width="2.5" />
+    <path d="M 410 354 L 430 378" stroke-width="2.5" />
+    <path d="M 122 348 L 164 344" stroke-width="2.5" />
+    <path d="M 336 340 L 368 342" stroke-width="2.5" />
+    <!-- Wing Feather Notches -->
+    <path d="M 218 220 L 234 210" stroke-width="2.5" />
+    <path d="M 212 258 L 232 244" stroke-width="2.5" />
+  </g>
+</svg>

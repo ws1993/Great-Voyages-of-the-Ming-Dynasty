@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <g id="body">
+    <circle cx="128" cy="128" r="110" fill="#FF7457" />
+    <path d="M90 88 C108 70 148 70 166 88 C148 80 108 80 90 88 Z" fill="#A6EBF5" />
+    <path d="M90 168 C108 186 148 186 166 168 C148 176 108 176 90 168 Z" fill="#A6EBF5" />
+    <circle cx="128" cy="128" r="42" fill="#F8D98D" />
+    <circle cx="128" cy="128" r="34" fill="#FFF6E2" />
+    <path d="M128 102 L117 128 H139 Z" fill="#FFC93C" />
+    <path d="M128 154 L117 128 H139 Z" fill="#D9A521" />
+    <circle cx="128" cy="128" r="5" fill="#4A3527" />
+  </g>
+  <g id="outline" fill="none" stroke="#5A402C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="128" cy="128" r="110" stroke-width="9" />
+    <path d="M90 88 C108 70 148 70 166 88 C148 80 108 80 90 88 Z" stroke-width="2.5" />
+    <path d="M90 168 C108 186 148 186 166 168 C148 176 108 176 90 168 Z" stroke-width="2.5" />
+    <circle cx="128" cy="128" r="42" />
+    <circle cx="128" cy="128" r="34" stroke-width="2.5" />
+    <path d="M128 94 V99 M162 128 H157 M128 162 V157 M94 128 H99" stroke-width="2.4" />
+    <path d="M128 102 L139 128 L128 154 L117 128 Z" stroke-width="2.5" />
+    <path d="M117 128 H123 M133 128 H139" stroke-width="2.2" />
+  </g>
+</svg>

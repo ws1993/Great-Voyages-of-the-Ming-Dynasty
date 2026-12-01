@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <g id="body">
+    <path d="M46 92 C50 56 78 40 114 42 L198 52 C216 55 224 72 220 98 L180 116 L44 108 Z" fill="#B9702A" />
+    <path d="M46 92 C50 56 78 40 114 42 L128 44 C94 44 68 60 64 94 Z" fill="#D9A521" />
+    <path d="M114 42 L130 44 C102 48 84 64 80 96 L64 94 C68 60 88 44 114 42 Z" fill="#E3B472" />
+    <path d="M178 50 L194 52 C172 56 158 72 156 104 L140 102 C142 70 156 54 178 50 Z" fill="#D9A521" />
+    <path d="M38 128 L86 106 L220 114 L178 138 Z" fill="#4A3527" />
+    <path d="M58 130 C60 98 90 84 122 90 C146 80 178 90 186 118 L176 138 L58 130 Z" fill="#FFC93C" />
+    <polygon points="94,104 114,90 136,98 128,122 96,120" fill="#FFFDF6" />
+    <circle cx="78" cy="118" r="11" fill="#FFFDF6" />
+    <circle cx="152" cy="114" r="13" fill="#FFFDF6" />
+    <circle cx="122" cy="118" r="12" fill="#FFC93C" />
+    <circle cx="170" cy="122" r="10" fill="#FFC93C" />
+    <circle cx="98" cy="124" r="11" fill="#FFC93C" />
+    <path d="M38 128 L178 138 V220 L38 208 Z" fill="#B9702A" />
+    <path d="M178 138 L220 114 V194 L178 220 Z" fill="#B58748" />
+    <path d="M38 128 L54 129 V209 L38 208 Z" fill="#D9A521" />
+    <path d="M162 137 L178 138 V220 L162 219 Z" fill="#D9A521" />
+    <path d="M38 196 L178 208 V220 L38 208 Z" fill="#D9A521" />
+    <path d="M178 208 L220 182 V194 L178 220 Z" fill="#D9A521" />
+    <rect x="92" y="132" width="32" height="38" rx="8" fill="#FFC93C" />
+    <circle cx="108" cy="147" r="5" fill="#4A3527" />
+    <rect x="105" y="149" width="6" height="12" rx="2" fill="#4A3527" />
+  </g>
+  <g id="outline" fill="none" stroke="#5A402C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 108 L46 92 C50 56 78 40 114 42 L198 52 C216 55 224 72 220 98 L188 112" />
+    <path d="M64 94 C68 60 94 44 128 44 M140 100 C143 70 156 54 178 50 M156 102 C159 72 172 56 194 52" stroke-width="2.3" />
+    <path d="M46 92 L182 102 L220 86" stroke-width="2.3" />
+    <path d="M58 128 C61 98 90 84 122 90 C146 80 178 90 186 118" stroke-width="2.5" />
+    <circle cx="78" cy="118" r="11" stroke-width="2.3" />
+    <circle cx="152" cy="114" r="13" stroke-width="2.3" />
+    <path d="M110 118 C110 111 116 106 122 106 C129 106 134 111 134 118" stroke-width="2.3" />
+    <path d="M38 128 L60 118 M186 115 L220 114" />
+    <path d="M38 128 L92 132 M124 134 L178 138 L220 114 V194 L178 220 L38 208 V128" />
+    <path d="M178 138 V220" />
+    <path d="M54 129 V197 M162 137 V206 M38 196 L178 208 L220 182" stroke-width="2.3" />
+    <path d="M54 168 L92 171 M124 173 L162 176 M178 176 L220 152" stroke-width="2.2" />
+    <rect x="92" y="132" width="32" height="38" rx="8" />
+  </g>
+</svg>

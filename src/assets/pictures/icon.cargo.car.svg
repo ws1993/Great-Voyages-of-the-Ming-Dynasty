@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <g id="body">
+    <path d="M32 142 C32 128 42 122 56 120 L76 84 C82 75 94 72 110 72 H152 C168 72 180 78 190 94 L204 118 L216 122 C224 125 228 133 228 144 V164 C228 171 222 176 214 176 H44 C36 176 30 170 30 162 Z" fill="#FF7457" />
+    <path d="M30 156 H228 V164 C228 171 222 176 214 176 H44 C36 176 30 170 30 162 Z" fill="#E9553B" />
+    <path d="M82 118 L94 86 C97 82 102 82 108 82 H122 V118 Z" fill="#A6EBF5" />
+    <path d="M132 82 H154 C164 82 172 86 178 96 L191 118 H132 Z" fill="#A6EBF5" />
+    <path d="M144 82 H154 L142 118 H133 Z" fill="#FFFDF6" />
+    <path d="M214 128 H226 C228 132 228 142 226 146 H214 C208 146 208 128 214 128 Z" fill="#FFC93C" />
+    <path d="M31 134 H40 C44 134 44 146 40 146 H30 Z" fill="#FFC93C" />
+    <rect x="136" y="131" width="16" height="6" rx="3" fill="#E9553B" />
+    <circle cx="78" cy="174" r="28" fill="#4A3527" />
+    <circle cx="78" cy="174" r="13" fill="#FFFDF6" />
+    <circle cx="78" cy="174" r="4.5" fill="#849CB5" />
+    <circle cx="178" cy="174" r="28" fill="#4A3527" />
+    <circle cx="178" cy="174" r="13" fill="#FFFDF6" />
+    <circle cx="178" cy="174" r="4.5" fill="#849CB5" />
+  </g>
+  <g id="outline" fill="none" stroke="#5A402C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 176 H44 C36 176 30 170 30 162 V142 C32 128 42 122 56 120 L76 84 C82 75 94 72 110 72 H152 C168 72 180 78 190 94 L204 118 L216 122 C224 125 228 133 228 144 V164 C228 171 222 176 214 176 H206 M150 176 H106" />
+    <path d="M82 118 L94 86 C97 82 102 82 108 82 H122 V118 Z" stroke-width="2.5" />
+    <path d="M132 82 H154 C164 82 172 86 178 96 L191 118 H132 Z" stroke-width="2.5" />
+    <path d="M226 128 H214 C208 128 208 146 214 146 H227" stroke-width="2.3" />
+    <path d="M31 134 H40 C44 134 44 146 40 146 H30" stroke-width="2.3" />
+    <path d="M127 118 V160 M136 134 H150" stroke-width="2.2" />
+    <circle cx="78" cy="174" r="28" />
+    <circle cx="78" cy="174" r="13" stroke-width="2.5" />
+    <circle cx="178" cy="174" r="28" />
+    <circle cx="178" cy="174" r="13" stroke-width="2.5" />
+  </g>
+</svg>

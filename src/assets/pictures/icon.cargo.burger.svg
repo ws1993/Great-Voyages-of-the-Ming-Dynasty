@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <g id="body">
+    <path d="M46 184 H210 C212 206 196 218 168 218 H88 C60 218 44 206 46 184 Z" fill="#F6CE79" />
+    <path d="M52 206 H204 C198 214 184 218 168 218 H88 C72 218 58 214 52 206 Z" fill="#E3B472" />
+    <rect x="40" y="160" width="176" height="24" rx="12" fill="#B9702A" />
+    <rect x="40" y="132" width="176" height="26" rx="12" fill="#B9702A" />
+    <path d="M46 132 H210 L202 142 L174 166 L148 142 H116 L90 166 L64 142 Z" fill="#FFC93C" />
+    <rect x="48" y="118" width="160" height="16" rx="8" fill="#FF7457" />
+    <path d="M140 118 H200 C204 118 208 122 208 126 C208 130 204 134 200 134 H140 Z" fill="#E9553B" />
+    <path d="M34 110 C42 100 56 100 64 110 C74 100 88 100 98 112 C110 100 124 100 136 112 C148 100 162 100 174 112 C184 100 198 100 206 110 C214 102 222 104 222 114 C222 124 210 126 198 122 C186 128 170 128 158 120 C144 128 126 128 112 120 C98 128 80 128 68 120 C54 126 34 124 34 114 Z" fill="#6CC24A" />
+    <path d="M44 100 C44 52 80 38 128 38 C176 38 212 52 212 100 C212 106 206 108 198 108 H58 C50 108 44 106 44 100 Z" fill="#F6CE79" />
+    <path d="M156 42 C188 50 212 68 212 100 C212 106 206 108 198 108 H176 C188 108 194 102 192 92 C190 68 176 52 156 42 Z" fill="#E3B472" />
+    <ellipse cx="86" cy="68" rx="6" ry="3.5" fill="#FFFDF6" />
+    <ellipse cx="112" cy="56" rx="6" ry="3.5" fill="#FFFDF6" />
+    <ellipse cx="144" cy="56" rx="6" ry="3.5" fill="#FFFDF6" />
+    <ellipse cx="170" cy="68" rx="6" ry="3.5" fill="#FFFDF6" />
+    <ellipse cx="100" cy="84" rx="6" ry="3.5" fill="#FFFDF6" />
+    <ellipse cx="128" cy="76" rx="6" ry="3.5" fill="#FFFDF6" />
+    <ellipse cx="156" cy="84" rx="6" ry="3.5" fill="#FFFDF6" />
+  </g>
+  <g id="outline" fill="none" stroke="#5A402C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 100 C44 52 80 38 128 38 C176 38 212 52 212 100 C212 106 206 108 198 108 H58 C50 108 44 106 44 100 Z" />
+    <ellipse cx="86" cy="68" rx="6" ry="3.5" stroke-width="2" />
+    <ellipse cx="112" cy="56" rx="6" ry="3.5" stroke-width="2" />
+    <ellipse cx="144" cy="56" rx="6" ry="3.5" stroke-width="2" />
+    <ellipse cx="170" cy="68" rx="6" ry="3.5" stroke-width="2" />
+    <ellipse cx="100" cy="84" rx="6" ry="3.5" stroke-width="2" />
+    <ellipse cx="128" cy="76" rx="6" ry="3.5" stroke-width="2" />
+    <ellipse cx="156" cy="84" rx="6" ry="3.5" stroke-width="2" />
+    <path d="M44 106 C38 106 34 109 34 114 C34 124 54 126 68 120 C80 128 98 128 112 120 C126 128 144 128 158 120 C170 128 186 128 198 122 C210 126 222 124 222 114 C222 108 217 105 211 106" />
+    <path d="M52 124 C49 126 48 129 48 131 M204 124 C207 126 208 129 208 131" stroke-width="2.5" />
+    <path d="M64 134 L90 166 L116 142 H148 L174 166 L202 142 L208 134" stroke-width="2.5" />
+    <path d="M52 132 C45 132 40 137 40 144 C40 151 45 158 52 158 H78 M102 158 H164 M186 158 H204 C211 158 216 151 216 144 C216 137 211 132 204 132" />
+    <path d="M52 160 C45 160 40 165 40 172 C40 179 45 184 52 184 H204 C211 184 216 179 216 172 C216 165 211 160 204 160" />
+    <path d="M46 184 H210 C212 206 196 218 168 218 H88 C60 218 44 206 46 184 Z" />
+  </g>
+</svg>

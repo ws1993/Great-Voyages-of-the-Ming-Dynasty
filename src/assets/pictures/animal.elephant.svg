@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="elephant-body-clip">
+      <path d="M 96 304 C 94 242 146 210 224 212 C 296 214 348 248 348 308 C 348 364 304 392 224 392 C 142 392 98 364 96 304 Z" />
+    </clipPath>
+  </defs>
+
+  <g id="back" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Exaggerated Far Fan Ear -->
+    <path d="M 352 134 C 392 98 436 116 436 168 C 436 214 404 246 362 238 Z" fill="#849CB5" />
+
+    <!-- Cute Little Tail + Tuft -->
+    <path d="M 102 284 C 82 296 72 318 70 342 L 82 344 C 84 322 92 304 108 294 Z" fill="#849CB5" />
+    <path d="M 74 338 C 62 346 62 364 72 372 C 82 364 86 350 80 338 Z" fill="#5A402C" />
+
+    <!-- Far Hind Stubby Pillar Leg -->
+    <path d="M 164 366 L 164 436 C 164 446 212 446 212 436 L 212 368 Z" fill="#849CB5" />
+
+    <!-- Far Front Stubby Pillar Leg -->
+    <path d="M 296 364 L 296 436 C 296 446 344 446 344 436 L 344 362 Z" fill="#849CB5" />
+
+    <!-- Far Ivory-White Curved Tusk (#FFFDF6) -->
+    <path d="M 382 214 C 406 220 426 214 436 198 C 432 224 410 238 380 232 Z" fill="#FFFDF6" />
+  </g>
+
+  <g id="body">
+    <!-- Plump Chubby Body (#B9C9DA + #849CB5 Belly Shadow) -->
+    <g clip-path="url(#elephant-body-clip)">
+      <path d="M 86 202 L 358 202 L 358 402 L 86 402 Z" fill="#B9C9DA" />
+      <path d="M 96 346 C 154 364 282 364 348 338 L 352 400 L 92 400 Z" fill="#849CB5" />
+    </g>
+    <path d="M 96 304 C 94 242 146 210 224 212 C 296 214 348 248 348 308 C 348 364 304 392 224 392 C 142 392 98 364 96 304 Z" fill="none" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Near Hind Thick Stubby Round Leg + Ivory Toenails -->
+    <path d="M 110 352 C 110 334 164 334 164 352 L 164 440 C 164 452 110 452 110 440 Z" fill="#B9C9DA" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 118 446 C 118 434 130 434 130 446 Z" fill="#FFFDF6" stroke="#5A402C" stroke-width="2.5" />
+    <path d="M 134 448 C 134 436 146 436 146 448 Z" fill="#FFFDF6" stroke="#5A402C" stroke-width="2.5" />
+    <path d="M 150 446 C 150 434 160 434 160 446 Z" fill="#FFFDF6" stroke="#5A402C" stroke-width="2.5" />
+
+    <!-- Near Front Thick Stubby Round Leg + Ivory Toenails -->
+    <path d="M 244 352 C 244 334 298 334 298 352 L 298 440 C 298 452 244 452 244 440 Z" fill="#B9C9DA" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 252 446 C 252 434 264 434 264 446 Z" fill="#FFFDF6" stroke="#5A402C" stroke-width="2.5" />
+    <path d="M 268 448 C 268 436 280 436 280 448 Z" fill="#FFFDF6" stroke="#5A402C" stroke-width="2.5" />
+    <path d="M 284 446 C 284 434 294 434 294 446 Z" fill="#FFFDF6" stroke="#5A402C" stroke-width="2.5" />
+
+    <!-- Cute Round Head + Cheerfully Upturned Curled Trunk -->
+    <path d="M 270 192 C 270 144 306 122 348 128 C 384 134 402 162 406 196 C 412 222 426 224 432 198 C 436 182 430 172 422 170 C 420 158 434 150 446 158 C 458 168 458 202 446 226 C 434 252 402 260 378 242 C 362 256 338 262 314 256 C 286 248 270 222 270 192 Z" fill="#B9C9DA" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Under-trunk & Chin Solid Shadow (#849CB5) -->
+    <path d="M 378 232 C 402 248 430 242 442 218 C 434 248 404 256 378 240 Z" fill="#849CB5" />
+
+    <!-- Near Ivory-White Curved Tusk (#FFFDF6) -->
+    <path d="M 358 222 C 386 232 410 226 422 208 C 418 238 390 254 354 242 Z" fill="#FFFDF6" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Exaggerated Huge Fan Ear (Visibly BIGGER than the head! Outer #B9C9DA, Inner #849CB5) -->
+    <path d="M 294 148 C 266 102 204 92 174 128 C 148 158 152 214 176 248 C 198 280 252 288 284 258 C 304 238 308 184 294 148 Z" fill="#B9C9DA" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 282 162 C 262 126 216 120 194 146 C 176 168 178 208 196 234 C 214 258 252 264 274 242 C 288 226 290 188 282 162 Z" fill="#849CB5" stroke="#5A402C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <g id="details">
+    <!-- Warm Friendly Eye -->
+    <circle cx="358" cy="178" r="10" fill="#4A3527" />
+    <circle cx="362" cy="174" r="3.5" fill="#FFFDF6" />
+    <!-- Cute Rosy Cheek Oval -->
+    <ellipse cx="342" cy="202" rx="11" ry="7" fill="#FF9E7A" />
+  </g>
+
+  <g id="outline" fill="none" stroke="#5A402C" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Head Crown Hair Tufts -->
+    <path d="M 332 128 L 328 112" stroke-width="3" />
+    <path d="M 344 126 L 346 110" stroke-width="3" />
+    <path d="M 356 128 L 362 114" stroke-width="3" />
+    <!-- Friendly Brow & Trunk Crease Ridges -->
+    <path d="M 346 160 C 354 154 364 154 370 160" stroke-width="3" />
+    <path d="M 398 196 C 404 194 410 196 414 200" stroke-width="2.5" />
+    <path d="M 404 210 C 410 208 416 210 420 214" stroke-width="2.5" />
+    <path d="M 326 226 C 336 234 348 234 356 226" stroke-width="3" />
+  </g>
+</svg>

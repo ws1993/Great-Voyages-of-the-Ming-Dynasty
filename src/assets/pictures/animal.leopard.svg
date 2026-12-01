@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="leopard-torso-clip">
+      <path d="M 134 268 C 134 242 174 236 238 242 C 288 246 330 232 358 214 L 378 264 C 366 308 338 332 292 332 C 244 332 206 318 166 322 C 142 324 134 298 134 268 Z" />
+    </clipPath>
+  </defs>
+
+  <g id="back" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Long S-curved Leopard Tail -->
+    <path d="M 146 266 C 112 278 88 264 90 228 C 92 192 78 168 62 174 C 54 178 56 196 68 198 C 72 200 72 214 70 232 C 68 278 102 302 148 286 Z" fill="#F0B95B" />
+    <path d="M 62 174 C 54 178 56 196 68 198 C 72 190 70 178 62 174 Z" fill="#B9702A" />
+
+    <!-- Far Hind Leg -->
+    <path d="M 176 314 L 184 434 L 214 434 L 208 314 Z" fill="#B58748" />
+    <path d="M 182 428 C 194 422 218 424 222 436 C 224 446 210 448 182 448 Z" fill="#B58748" />
+
+    <!-- Far Front Leg (striding forward) -->
+    <path d="M 332 308 L 350 432 L 380 430 L 362 302 Z" fill="#B58748" />
+    <path d="M 348 426 C 360 420 386 420 390 434 C 392 444 376 446 348 446 Z" fill="#B58748" />
+
+    <!-- Back Ear -->
+    <path d="M 404 166 C 412 144 436 144 438 168 C 440 182 424 190 410 184 Z" fill="#F0B95B" />
+    <path d="M 412 168 C 418 156 428 156 430 170 Z" fill="#FFF6E2" stroke-width="2.5" />
+  </g>
+
+  <g id="body">
+    <!-- Sleek Elongated Body with Belly Cream & Warm Shadow -->
+    <g clip-path="url(#leopard-torso-clip)">
+      <path d="M 120 200 L 390 200 L 390 348 L 120 348 Z" fill="#F0B95B" />
+      <path d="M 156 306 C 206 294 278 298 352 304 L 356 344 L 150 344 Z" fill="#FFF6E2" />
+      <path d="M 158 318 C 212 312 278 316 348 318 L 352 346 L 154 346 Z" fill="#E3B472" />
+    </g>
+
+    <!-- Near Hind Leg -->
+    <path d="M 136 296 C 136 276 176 276 178 304 L 166 436 L 134 436 L 142 346 C 136 332 136 312 136 296 Z" fill="#F0B95B" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 134 430 C 146 424 172 424 176 438 C 178 448 162 450 132 450 Z" fill="#F0B95B" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Near Front Leg -->
+    <path d="M 294 306 C 294 288 330 288 330 308 L 326 436 L 294 436 Z" fill="#F0B95B" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 294 430 C 306 424 332 424 336 438 C 338 448 322 450 292 450 Z" fill="#F0B95B" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Hollow Coin / C-Shaped Rosettes (Strictly Hollow Rings & Open C-Arcs, ZERO solid black dots) -->
+    <g fill="none" stroke="#5A402C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Torso & Haunch Coin Rings -->
+      <circle cx="196" cy="266" r="12" />
+      <circle cx="244" cy="272" r="13" />
+      <circle cx="294" cy="264" r="12" />
+      <path d="M 164 256 C 152 252 146 266 156 274 C 164 280 174 274 172 264" />
+      <path d="M 224 294 C 214 290 210 302 218 308 C 226 314 236 306 232 298" />
+      <path d="M 274 292 C 264 288 260 300 268 308 C 276 314 286 306 282 296" />
+      <path d="M 332 254 C 322 250 318 264 326 272 C 334 278 344 270 340 260" />
+      <!-- Leg & Tail Hollow Rosettes -->
+      <circle cx="156" cy="340" r="9" />
+      <circle cx="312" cy="348" r="9" />
+      <path d="M 86 246 C 78 244 76 254 84 258" />
+      <path d="M 110 274 C 104 270 102 280 110 284" />
+    </g>
+
+    <!-- Cute Rounded Leopard Head -->
+    <path d="M 334 204 C 332 168 364 152 398 156 C 430 160 452 184 448 216 C 444 244 416 258 386 254 C 354 250 336 232 334 204 Z" fill="#F0B95B" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Near Ear -->
+    <path d="M 342 174 C 334 148 360 140 374 160 C 378 168 374 178 362 182" fill="#F0B95B" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 350 170 C 346 156 358 152 366 164 Z" fill="#FFF6E2" stroke="#5A402C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Plump White Muzzle & Chin -->
+    <path d="M 378 224 C 378 210 396 208 408 216 C 420 208 438 210 438 224 C 438 238 422 246 408 246 C 392 246 378 238 378 224 Z" fill="#FFFDF6" stroke="#5A402C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <g id="details">
+    <!-- Cute Coral Cat Nose -->
+    <path d="M 398 212 C 404 208 412 208 418 212 C 416 220 410 224 408 224 C 406 224 400 220 398 212 Z" fill="#FF7457" stroke="#5A402C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Bright Friendly Eyes -->
+    <circle cx="382" cy="198" r="9.5" fill="#4A3527" />
+    <circle cx="385" cy="194" r="3.5" fill="#FFFDF6" />
+    <circle cx="426" cy="198" r="9" fill="#4A3527" />
+    <circle cx="429" cy="194" r="3" fill="#FFFDF6" />
+    <!-- Forehead Mini Hollow Ring -->
+    <circle cx="398" cy="172" r="7" fill="none" stroke="#5A402C" stroke-width="3" />
+  </g>
+
+  <g id="outline" fill="none" stroke="#5A402C" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Crisp Torso Main Contour -->
+    <path d="M 138 280 C 134 244 174 236 238 242 C 288 246 326 234 348 222" stroke-width="4" />
+    <path d="M 176 322 C 216 322 254 330 294 330" stroke-width="4" />
+    <!-- Cat Smile -->
+    <path d="M 408 224 L 408 232" stroke-width="3" />
+    <path d="M 394 232 C 400 238 406 236 408 232 C 410 236 416 238 422 232" stroke-width="3" />
+    <!-- Paw Toe Lines -->
+    <path d="M 158 438 L 158 448" stroke-width="2.5" />
+    <path d="M 318 438 L 318 448" stroke-width="2.5" />
+    <path d="M 372 434 L 372 444" stroke-width="2.5" />
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="giraffe-body-clip">
+      <path d="M 308 134 C 296 184 276 232 258 262 C 218 264 166 270 132 282 C 102 292 94 318 104 344 C 114 364 152 368 206 368 C 266 368 308 354 318 322 C 326 296 334 232 354 146 Z" />
+    </clipPath>
+  </defs>
+
+  <g id="back" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tail -->
+    <path d="M 106 304 C 86 318 76 346 74 372 L 86 374 C 88 352 98 328 114 316 Z" fill="#D9A521" />
+    <path d="M 78 366 C 64 374 62 396 74 408 C 86 398 92 380 84 368 Z" fill="#B9702A" />
+
+    <!-- Back mane tufts along neck -->
+    <path d="M 306 142 L 288 148 L 284 168 L 300 172 L 280 180 L 274 202 L 290 206 L 268 214 L 260 236 L 278 242 L 256 250 L 252 266 L 272 268 L 314 148 Z" fill="#B9702A" />
+
+    <!-- Far hind leg -->
+    <path d="M 154 350 L 150 434 L 180 434 L 184 352 Z" fill="#D9A521" />
+    <path d="M 148 432 L 182 432 L 184 448 L 146 448 Z" fill="#B9702A" />
+
+    <!-- Far front leg -->
+    <path d="M 284 342 L 286 434 L 316 434 L 312 338 Z" fill="#D9A521" />
+    <path d="M 284 432 L 318 432 L 320 448 L 282 448 Z" fill="#B9702A" />
+
+    <!-- Left/back ear and back ossicone -->
+    <path d="M 314 114 C 288 102 268 112 274 128 C 280 140 302 138 318 128 Z" fill="#FFC93C" />
+    <path d="M 310 118 C 294 112 282 116 284 124 C 288 130 300 130 312 124 Z" fill="#D9A521" stroke-width="2.5" />
+    <path d="M 326 106 L 318 72 L 330 70 L 338 104 Z" fill="#FFC93C" />
+    <circle cx="323" cy="66" r="10" fill="#B9702A" />
+  </g>
+
+  <g id="body">
+    <!-- Clipped torso + long neck with shadows and polygonal giraffe patches -->
+    <g clip-path="url(#giraffe-body-clip)">
+      <path d="M 80 120 L 370 120 L 370 380 L 80 380 Z" fill="#FFC93C" />
+      <!-- Belly & chest light cream-sand -->
+      <path d="M 118 338 C 166 328 248 330 318 308 L 326 376 L 106 376 Z" fill="#F8D98D" />
+      <!-- Belly underside solid shadow -->
+      <path d="M 100 348 C 156 356 248 356 318 330 L 322 378 L 96 378 Z" fill="#D9A521" />
+      <!-- Under-head neck shadow -->
+      <path d="M 304 134 L 358 144 L 350 172 C 332 166 316 158 302 152 Z" fill="#D9A521" />
+
+      <!-- Polygonal Reticulated Patches (Strictly multi-sided polygons, NO round dots) -->
+      <g fill="#B9702A">
+        <path d="M 310 164 L 334 168 L 338 190 L 316 196 L 302 182 Z" />
+        <path d="M 296 202 L 322 206 L 320 232 L 294 234 L 286 216 Z" />
+        <path d="M 328 208 L 348 214 L 344 242 L 326 238 Z" />
+        <path d="M 278 242 L 310 244 L 314 270 L 286 276 L 268 260 Z" />
+        <path d="M 320 250 L 342 256 L 336 286 L 316 282 Z" />
+        <path d="M 232 270 L 264 272 L 270 298 L 242 308 L 222 292 Z" />
+        <path d="M 278 286 L 308 290 L 304 316 L 276 318 L 268 302 Z" />
+        <path d="M 180 274 L 214 274 L 216 302 L 190 312 L 170 296 Z" />
+        <path d="M 130 284 L 162 282 L 164 310 L 138 318 L 120 302 Z" />
+        <path d="M 154 320 L 184 318 L 188 338 L 158 342 L 146 330 Z" />
+        <path d="M 206 316 L 238 316 L 236 338 L 208 340 L 198 328 Z" />
+      </g>
+    </g>
+
+    <!-- Near hind leg -->
+    <path d="M 118 338 C 118 322 152 322 152 340 L 148 438 L 116 438 Z" fill="#FFC93C" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 124 352 L 142 356 L 140 376 L 122 374 Z" fill="#B9702A" />
+    <path d="M 114 436 L 150 436 L 152 454 L 112 454 Z" fill="#B9702A" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Near front leg -->
+    <path d="M 248 332 C 248 316 282 316 282 334 L 280 438 L 248 438 Z" fill="#FFC93C" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 254 348 L 274 352 L 272 372 L 254 370 Z" fill="#B9702A" />
+    <path d="M 246 436 L 282 436 L 284 454 L 244 454 Z" fill="#B9702A" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Head & Muzzle -->
+    <path d="M 304 128 C 302 104 332 92 368 98 C 394 102 426 116 438 132 C 446 144 442 168 422 174 C 398 180 364 172 338 164 C 314 156 306 144 304 128 Z" fill="#FFC93C" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 392 114 C 416 118 434 128 440 140 C 444 154 436 170 418 174 C 398 178 384 166 382 146 C 380 128 384 118 392 114 Z" fill="#F8D98D" />
+
+    <!-- Front ossicone & side ear -->
+    <path d="M 352 102 L 350 66 L 362 66 L 364 102 Z" fill="#FFC93C" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="356" cy="60" r="11" fill="#B9702A" stroke="#5A402C" stroke-width="4" />
+  </g>
+
+  <g id="details">
+    <!-- Friendly Eye -->
+    <circle cx="362" cy="130" r="10" fill="#4A3527" />
+    <circle cx="366" cy="126" r="3.5" fill="#FFFDF6" />
+    <!-- Nostril -->
+    <circle cx="420" cy="140" r="4" fill="#5A402C" />
+  </g>
+
+  <g id="outline" fill="none" stroke="#5A402C" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Crisp main body + neck silhouette -->
+    <path d="M 308 142 C 296 188 276 232 258 262 C 218 264 166 270 132 282 C 102 292 94 318 104 344 C 108 352 112 356 118 360" stroke-width="4" />
+    <path d="M 152 366 C 178 368 216 368 248 364" stroke-width="4" />
+    <path d="M 282 356 C 304 348 314 336 318 322 C 326 296 334 234 352 166" stroke-width="4" />
+    <!-- Head & Muzzle Re-stroke + Smile -->
+    <path d="M 304 128 C 302 104 332 92 368 98 C 394 102 426 116 438 132 C 446 144 442 168 422 174 C 398 180 364 172 338 164 C 314 156 306 144 304 128 Z" stroke-width="4" />
+    <path d="M 390 116 C 380 132 380 156 392 170" stroke-width="2.5" />
+    <path d="M 404 156 C 414 164 428 162 436 154" stroke-width="3" />
+    <path d="M 352 114 C 358 108 368 108 374 114" stroke-width="2.5" />
+  </g>
+</svg>

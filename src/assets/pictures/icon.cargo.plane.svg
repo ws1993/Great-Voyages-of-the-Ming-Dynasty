@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <g id="body">
+    <path d="M96 72 L118 58 C124 55 131 65 125 70 L103 84 Z" fill="#B9C9DA" />
+    <path d="M120 58 C125 56 130 64 126 69 C121 71 116 63 120 58 Z" fill="#4A3527" />
+    <path d="M138 98 L72 46 L54 56 L106 118 Z" fill="#B9C9DA" />
+    <path d="M62 52 L54 56 L106 118 L114 112 Z" fill="#849CB5" />
+    <path d="M68 152 L34 134 L28 142 L56 164 Z" fill="#B9C9DA" />
+    <path d="M44 166 L36 110 L58 104 L84 146 Z" fill="#43A9D4" />
+    <path d="M36 110 L46 107 L64 154 L44 166 Z" fill="#A6EBF5" />
+    <path d="M66 174 L86 206 L102 198 L84 164 Z" fill="#B9C9DA" />
+    <path d="M42 172 C36 164 42 152 58 142 L178 68 C200 55 220 56 224 68 C228 80 214 96 192 110 L72 180 C56 188 46 180 42 172 Z" fill="#FFFDF6" />
+    <path d="M52 178 L192 98 C208 88 220 78 224 68 C228 80 214 96 192 110 L72 180 C62 185 55 182 52 178 Z" fill="#A6EBF5" />
+    <path d="M188 69 C200 63 212 64 215 72 C206 78 196 80 185 76 Z" fill="#43A9D4" />
+    <circle cx="168" cy="92" r="4" fill="#43A9D4" />
+    <circle cx="152" cy="101.5" r="4" fill="#43A9D4" />
+    <circle cx="136" cy="111" r="4" fill="#43A9D4" />
+    <circle cx="120" cy="120.5" r="4" fill="#43A9D4" />
+    <circle cx="104" cy="130" r="4" fill="#43A9D4" />
+    <path d="M158 154 L182 140 C190 136 198 148 190 154 L166 168 Z" fill="#B9C9DA" />
+    <path d="M183 140 C189 138 195 147 190 153 C184 155 179 146 183 140 Z" fill="#4A3527" />
+    <path d="M148 126 L196 206 L176 216 L116 144 Z" fill="#B9C9DA" />
+    <path d="M186 211 L176 216 L116 144 L126 139 Z" fill="#849CB5" />
+  </g>
+  <g id="outline" fill="none" stroke="#5A402C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 67 L118 58 C124 55 131 65 125 70 L114 77" stroke-width="2.5" />
+    <path d="M136 96 L72 46 L54 56 L104 116" />
+    <path d="M64 150 L34 134 L28 142 L52 161" stroke-width="2.5" />
+    <path d="M44 156 L36 110 L58 104 L82 143" />
+    <path d="M68 179 L86 206 L102 198 L85 169" stroke-width="2.5" />
+    <path d="M122 151 L72 180 C56 188 46 180 42 172 C36 164 42 152 58 142 L178 68 C200 55 220 56 224 68 C228 80 214 96 192 110 L154 133" />
+    <path d="M188 69 C200 63 212 64 215 72 C206 78 196 80 185 76 Z" stroke-width="2.2" />
+    <path d="M168 148 L182 140 C190 136 198 148 190 154 L177 162" stroke-width="2.5" />
+    <path d="M148 126 L196 206 L176 216 L116 144" />
+    <path d="M116 144 Q130 132 148 126" stroke-width="2.5" />
+  </g>
+</svg>

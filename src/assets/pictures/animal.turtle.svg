@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="turtle-rim-clip">
+      <path d="M 98 272 C 92 216 146 164 228 154 C 308 144 368 178 372 228 C 376 280 322 330 240 340 C 158 350 104 320 98 272 Z" />
+    </clipPath>
+    <clipPath id="turtle-scutes-clip">
+      <path d="M 118 268 C 114 224 158 182 228 174 C 296 166 346 192 350 232 C 354 274 308 312 240 320 C 170 328 122 306 118 268 Z" />
+    </clipPath>
+  </defs>
+
+  <g id="back" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 1. Far Front Streamlined Sea-Turtle Flipper (Sweeping Up-Left) -->
+    <path d="M 292 166 C 276 118 232 82 198 86 C 186 88 188 106 206 122 C 224 138 242 154 252 170 Z" fill="#3E7A22" />
+
+    <!-- 2. Far Hind Streamlined Flipper -->
+    <path d="M 134 220 C 102 204 76 204 70 218 C 66 230 88 246 124 248 Z" fill="#3E7A22" />
+
+    <!-- Cute Short Sea-Turtle Tail -->
+    <path d="M 106 278 L 74 290 L 108 298 Z" fill="#6CC24A" stroke-width="3.5" />
+  </g>
+
+  <g id="body">
+    <!-- Endearing Round Sea-Turtle Head (3/4 Swimming Pose Reaching Upper-Right) -->
+    <path d="M 342 202 C 358 176 388 156 418 160 C 444 164 456 186 450 212 C 444 236 416 248 388 242 C 368 238 354 232 340 236 Z" fill="#6CC24A" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Lower Neck & Chin Soft Highlight -->
+    <path d="M 352 226 C 378 224 414 232 440 220 C 430 240 404 246 382 240 C 366 236 356 234 346 236 Z" fill="#B9E478" />
+    <!-- Cute Head Tortoiseshell Scale Patches -->
+    <ellipse cx="386" cy="176" rx="10" ry="6" fill="#A98B55" />
+    <ellipse cx="368" cy="190" rx="8" ry="5" fill="#A98B55" />
+
+    <!-- Under-Shell Plastron Strip (Shows Sleek Flat Sea-Turtle Profile!) -->
+    <path d="M 176 328 C 238 344 318 326 360 282 C 354 316 304 346 240 352 C 204 354 184 344 176 328 Z" fill="#FFF6E2" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Flat Oval Carapace: Outer #F8D98D Checkered Marginal Rim -->
+    <g clip-path="url(#turtle-rim-clip)">
+      <path d="M 88 140 L 384 140 L 384 356 L 88 356 Z" fill="#F8D98D" />
+      <!-- Alternating Warm Rim Checkers (#E3B472) -->
+      <g fill="#E3B472">
+        <path d="M 136 176 L 172 158 L 184 188 L 152 204 Z" />
+        <path d="M 210 148 L 250 146 L 252 180 L 214 182 Z" />
+        <path d="M 288 152 L 328 164 L 316 194 L 282 184 Z" />
+        <path d="M 346 184 L 376 212 L 344 230 L 328 206 Z" />
+        <path d="M 332 268 L 364 286 L 336 314 L 310 292 Z" />
+        <path d="M 258 312 L 296 302 L 308 334 L 266 344 Z" />
+        <path d="M 178 316 L 218 318 L 218 350 L 174 346 Z" />
+        <path d="M 106 286 L 138 298 L 128 332 L 96 312 Z" />
+      </g>
+    </g>
+
+    <!-- Inner Carapace: 7 Distinct Central & Costal Scute Plates (#A98B55 + #B58748 mottling) -->
+    <g clip-path="url(#turtle-scutes-clip)">
+      <path d="M 108 160 L 360 160 L 360 332 L 108 332 Z" fill="#A98B55" />
+      <!-- Subtle Darker Tortoiseshell Solid Shading on Scutes -->
+      <path d="M 120 246 L 166 238 L 174 268 L 132 282 Z" fill="#B58748" />
+      <path d="M 206 226 L 252 220 L 256 250 L 212 258 Z" fill="#B58748" />
+      <path d="M 282 212 L 326 208 L 328 234 L 288 240 Z" fill="#B58748" />
+      <path d="M 168 192 L 212 186 L 216 210 L 174 218 Z" fill="#B58748" />
+      <path d="M 254 274 L 302 266 L 306 292 L 260 302 Z" fill="#B58748" />
+    </g>
+
+    <!-- 3. Near Hind Streamlined Flipper -->
+    <path d="M 164 324 C 134 348 102 368 88 358 C 78 350 92 324 126 308 C 142 302 156 310 164 324 Z" fill="#6CC24A" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- 4. Near Front Sweeping Streamlined Paddle Flipper -->
+    <path d="M 322 292 C 314 352 276 418 238 438 C 222 446 214 430 228 406 C 244 378 262 338 274 298 C 288 282 312 280 322 292 Z" fill="#6CC24A" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Flipper Trailing Shadow & Scales -->
+    <path d="M 274 304 C 262 342 244 380 228 408 C 222 420 224 432 234 434 C 254 416 276 376 286 322 Z" fill="#3E7A22" />
+    <ellipse cx="298" cy="322" rx="9" ry="6" fill="#A98B55" />
+    <ellipse cx="288" cy="350" rx="8" ry="5" fill="#A98B55" />
+    <ellipse cx="274" cy="378" rx="7" ry="4.5" fill="#A98B55" />
+  </g>
+
+  <g id="details">
+    <!-- Warm Friendly Eye -->
+    <circle cx="412" cy="190" r="10" fill="#4A3527" />
+    <circle cx="416" cy="186" r="3.5" fill="#FFFDF6" />
+    <!-- Nostril -->
+    <circle cx="440" cy="196" r="2.5" fill="#5A402C" />
+  </g>
+
+  <g id="outline" fill="none" stroke="#5A402C" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer Carapace Contour -->
+    <path d="M 98 272 C 92 216 146 164 228 154 C 308 144 368 178 372 228 C 376 280 322 330 240 340 C 158 350 104 320 98 272 Z" stroke-width="4" />
+    <!-- Inner Scute Ring Seam -->
+    <path d="M 118 268 C 114 224 158 182 228 174 C 296 166 346 192 350 232 C 354 274 308 312 240 320 C 170 328 122 306 118 268 Z" stroke-width="3.5" />
+
+    <!-- Exact 7 Scute Plate Seams (3 Central Hexagons + 2 Upper Costals + 2 Lower Costals = 7 Plates!) -->
+    <!-- Central row upper zig-zag seam -->
+    <path d="M 118 264 L 154 232 L 194 238 L 228 210 L 274 218 L 308 194 L 348 218" stroke-width="3.5" />
+    <!-- Central row lower zig-zag seam -->
+    <path d="M 126 286 L 162 292 L 198 268 L 242 276 L 278 250 L 318 256 L 348 240" stroke-width="3.5" />
+    <!-- Vertical dividers between central hexagons -->
+    <path d="M 194 238 L 198 268" stroke-width="3.5" />
+    <path d="M 274 218 L 278 250" stroke-width="3.5" />
+    <!-- Dividers splitting upper lobe into 2 costals & lower lobe into 2 costals -->
+    <path d="M 228 210 L 226 174" stroke-width="3.5" />
+    <path d="M 242 276 L 244 320" stroke-width="3.5" />
+
+    <!-- Marginal Rim Checkered Grid Seams -->
+    <g stroke-width="3">
+      <path d="M 138 182 L 152 198" />
+      <path d="M 176 164 L 184 182" />
+      <path d="M 218 155 L 222 174" />
+      <path d="M 262 154 L 260 174" />
+      <path d="M 308 162 L 300 180" />
+      <path d="M 346 184 L 332 198" />
+      <path d="M 368 218 L 350 224" />
+      <path d="M 362 264 L 344 256" />
+      <path d="M 332 302 L 318 288" />
+      <path d="M 216 322 L 216 342" />
+      <path d="M 168 318 L 162 336" />
+      <path d="M 122 300 L 108 312" />
+    </g>
+
+    <!-- Re-stroke foreground flipper + head smile -->
+    <path d="M 322 292 C 314 352 276 418 238 438 C 222 446 214 430 228 406 C 244 378 262 338 274 298 C 288 282 312 280 322 292 Z" stroke-width="4" />
+    <path d="M 342 202 C 358 176 388 156 418 160 C 444 164 456 186 450 212 C 444 236 416 248 388 242 C 368 238 354 232 340 236" stroke-width="4" />
+    <path d="M 412 216 C 424 222 438 218 446 208" stroke-width="3" />
+  </g>
+</svg>
