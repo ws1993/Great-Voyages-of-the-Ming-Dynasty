@@ -289,9 +289,12 @@ npm run dev
 | 7 | 体积 | 单图 < 120KB（查大文件的命令见本节下方） |
 | 8 | 深浅对比 | 在纸底 `#FFF6E2` 上预览，浅色素材（斑马、长角羚、象牙白件）不能糊成一片 |
 
-体积与文件名排查（可直接复制运行）：
+体积与文件名排查（可直接复制运行，也可直接执行 `npm run check:art` 一键跑完 48 项槽位、尺寸、体积与红线校验）：
 
 ```powershell
+# 0) 一键自动核验全部 48 个素材槽位、尺寸、体积与红线
+npm run check:art
+
 # 1) 列出体积最大的 5 个素材，确认都 < 120KB
 Get-ChildItem src\assets\pictures -File |
   Sort-Object Length -Descending |
