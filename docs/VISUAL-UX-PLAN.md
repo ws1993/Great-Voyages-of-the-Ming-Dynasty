@@ -132,6 +132,7 @@
 - 容器 `role="group"` + `aria-roledescription="航海手册"`；每页 `role="group"` + `aria-label="第 N 页，共 4 页，航程"`。
 - 翻页后 `aria-live="polite"` 播报当前页码与页名；焦点留在翻页按钮上，不跳到页面顶部。
 - 键盘焦点环沿用全局（[base.css](F:/AI/Great-Voyages-of-the-Ming-Dynasty/src/styles/base.css:55)），但手册内部 3D 翻页**不得**用 `outline: none` 抹掉。
+- 地图与罗盘里**可点的 SVG 图形**是例外：`<g role="button" tabindex="0">` 若被全局焦点环命中，会围出一个方块黑框（点一下就会留在屏上），所以一律 `.X:focus, .X:focus-visible { outline: none }`，再把焦点环画进图形本身（`.port` / `.land-animal` / `.seek-target` / `.map-egg` / [games.css 的 `.cw`](F:/AI/Great-Voyages-of-the-Ming-Dynasty/src/styles/games.css:130)）。原生 `<button>` 与手册仍走全局虚线环。
 - `prefers-reduced-motion: reduce` 下：取消 `rotateY`，改为 120ms 透明交叉淡入，翻页仍然可用（功能不降级）。
 
 ---
