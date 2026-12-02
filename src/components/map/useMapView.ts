@@ -230,13 +230,9 @@ export function useMapView(): MapViewControls {
         baseY: current.y,
         k: current.k,
       }
-      setIsPanning(true)
-      stopTransition()
-      try {
-        event.currentTarget.setPointerCapture(event.pointerId)
-      } catch {
-        // 个别浏览器/合成事件下捕获会失败，不影响拖动本身
-      }
+      // 这里不能夺取指针捕获：一旦捕获，随后的 pointerup / click 会被改派到画框，
+      // 港口等子元素上的 onClick 就永远收不到，表现为「鼠标点港口没反应」。
+      // 捕获推迟到真正开始拖动（位移超过阈值）时，见 onPointerMove。
       return
     }
 
@@ -280,7 +276,15 @@ export function useMapView(): MapViewControls {
     const dy = event.clientY - drag.startY
     if (!draggedRef.current) {
       if (Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return
+      // 真的开始拖了才夺取指针捕获：划出画框也继续跟手，同时不破坏普通点击
       draggedRef.current = true
+      setIsPanning(true)
+      stopTransition()
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId)
+      } catch {
+        // 个别浏览器/合成事件下捕获会失败，不影响拖动本身
+      }
     }
     const rect = zoomRef.current?.ownerSVGElement?.getBoundingClientRect()
     const unit = rect && rect.width ? MAP_VB_W / rect.width : 1
@@ -291,6 +295,14 @@ export function useMapView(): MapViewControls {
     pointersRef.current.delete(event.pointerId)
     if (pointersRef.current.size < 2) pinchRef.current = null
     if (dragRef.current?.id === event.pointerId) dragRef.current = null
+    // 拖动时抓到画框上的指针捕获，结束时主动放开，避免影响后续点击命中
+    try {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId)
+      }
+    } catch {
+      // 没有捕获或已被自动释放，忽略
+    }
     if (pointersRef.current.size > 0) return
     setIsPanning(false)
     setView({ ...viewRef.current })
