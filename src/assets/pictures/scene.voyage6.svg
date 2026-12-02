@@ -1,132 +1,252 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <!-- ==================== 1. BACKDROP (New Imperial Palace Courtyard Sweeping Smoothly to the Harbor!) ==================== -->
   <g id="backdrop">
-    <rect x="0" y="0" width="1200" height="410" fill="#FFF9EA"/>
-    <rect x="640" y="348" width="560" height="120" fill="#43A9D4"/>
-    <path d="M680 426 C840 412 1020 434 1200 418 L1200 490 L680 490 Z" fill="#A6EBF5"/>
-    <path d="M520 456 C620 398 740 404 830 456 Z" fill="#B9E478"/>
-    <path d="M0 456 L1200 468 L1200 800 L0 800 Z" fill="#F8D98D"/>
-    <path d="M360 564 L1200 584 L1200 726 L260 726 Z" fill="#FFF6E2"/>
+    <!-- Warm Golden Morning Sky -->
+    <rect x="0" y="0" width="1200" height="416" fill="#FFF9EA"/>
+    <!-- Soft Warm Sun -->
+    <circle cx="1102" cy="112" r="44" fill="#FFF6E2"/>
+    <circle cx="1102" cy="112" r="28" fill="#FFC93C"/>
+
+    <!-- Smooth Coastal Sea Band on Right (Curves Naturally Behind Distant Hills — Zero Abrupt Vertical Cut!) -->
+    <path d="M470 358 C680 344 940 356 1200 348 L1200 486 L470 486 Z" fill="#43A9D4"/>
+    <path d="M560 426 C780 410 990 434 1200 416 L1200 492 L560 492 Z" fill="#A6EBF5"/>
+
+    <!-- Rolling Green Palace Garden Hills Bridging Palace & Harbor Smoothly -->
+    <path d="M430 468 C510 374 680 378 812 456 C868 442 936 446 986 468 L430 478 Z" fill="#6CC24A"/>
+    <path d="M0 456 C280 444 640 450 1200 464 L1200 800 L0 800 Z" fill="#F8D98D"/>
+    <!-- Sunlit Grand Imperial Courtyard Paving -->
+    <path d="M210 584 L1200 584 L1200 738 L140 738 Z" fill="#FFF6E2"/>
+    <!-- Foreground Ground Shadow Rim -->
+    <path d="M0 746 Q600 762 1200 746 L1200 800 L0 800 Z" fill="#E3B472"/>
+
+    <!-- Soft Ground-Contact Shadows Under Every Envoy, Zheng He & Sailor -->
+    <ellipse cx="424" cy="706" rx="48" ry="11" fill="#E3B472"/>
+    <ellipse cx="566" cy="708" rx="48" ry="11" fill="#E3B472"/>
+    <ellipse cx="704" cy="708" rx="48" ry="11" fill="#E3B472"/>
+    <ellipse cx="868" cy="712" rx="56" ry="12" fill="#E3B472"/>
+    <ellipse cx="1032" cy="706" rx="48" ry="11" fill="#E3B472"/>
   </g>
-  <g id="body" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M642 174 C622 174 610 160 612 144 C614 128 630 118 648 122 C658 110 680 110 696 118 C712 124 720 138 722 150 C738 150 750 160 750 170 C750 174 738 174 722 174 Z" fill="#FFFDF6"/>
-    <path d="M936 164 C918 164 906 152 908 136 C910 122 924 114 940 118 C950 110 970 110 984 118 C998 124 1004 136 1006 146 C1020 146 1030 154 1030 160 C1030 164 1020 164 1006 164 Z" fill="#FFFDF6"/>
-    <rect x="974" y="206" width="10" height="176" rx="4" fill="#B9702A"/>
-    <rect x="1044" y="238" width="8" height="146" rx="4" fill="#B9702A"/>
-    <path d="M984 208 L1022 218 L984 228 Z" fill="#FFC93C"/>
-    <path d="M926 236 L992 226 C1006 268 1004 318 988 358 L916 352 C904 314 908 268 926 236 Z" fill="#FF7457"/>
-    <path d="M1012 262 L1066 254 C1078 288 1076 326 1062 360 L1006 356 Z" fill="#FF7457"/>
-    <path d="M892 362 L962 376 L1076 376 L1112 352 C1102 402 1078 428 1042 432 L940 432 C914 426 898 402 892 362 Z" fill="#B9702A"/>
-    <path d="M906 432 C936 418 972 420 1002 432 C1032 420 1066 420 1096 432 Z" fill="#FFFDF6"/>
-    <path d="M96 226 C126 218 154 188 176 154 L416 154 C438 188 466 218 496 226 Z" fill="#FFC93C"/>
-    <rect x="172" y="138" width="248" height="18" rx="6" fill="#D9A521"/>
-    <circle cx="174" cy="134" r="10" fill="#FFC93C"/>
-    <circle cx="418" cy="134" r="10" fill="#FFC93C"/>
-    <rect x="148" y="226" width="296" height="44" fill="#FF7457"/>
-    <path d="M82 322 C112 314 136 292 152 270 L440 270 C456 292 480 314 510 322 Z" fill="#FFC93C"/>
-    <rect x="114" y="322" width="364" height="156" fill="#FF7457"/>
-    <rect x="128" y="322" width="20" height="156" fill="#E9553B"/>
-    <rect x="224" y="322" width="20" height="156" fill="#E9553B"/>
-    <rect x="348" y="322" width="20" height="156" fill="#E9553B"/>
-    <rect x="444" y="322" width="20" height="156" fill="#E9553B"/>
-    <path d="M266 478 L266 392 C266 364 326 364 326 392 L326 478 Z" fill="#E9553B"/>
-    <path d="M166 478 L166 406 C166 384 208 384 208 406 L208 478 Z" fill="#E9553B"/>
-    <path d="M384 478 L384 406 C384 384 426 384 426 406 L426 478 Z" fill="#E9553B"/>
-    <circle cx="284" cy="422" r="4" fill="#FFC93C" stroke="none"/>
-    <circle cx="308" cy="422" r="4" fill="#FFC93C" stroke="none"/>
-    <rect x="88" y="478" width="418" height="112" rx="6" fill="#FFF6E2"/>
-    <rect x="92" y="450" width="286" height="30" rx="4" fill="#FFFDF6"/>
-    <rect x="102" y="434" width="16" height="48" rx="5" fill="#FFFDF6"/>
-    <rect x="188" y="434" width="16" height="48" rx="5" fill="#FFFDF6"/>
-    <rect x="274" y="434" width="16" height="48" rx="5" fill="#FFFDF6"/>
-    <rect x="362" y="434" width="16" height="48" rx="5" fill="#FFFDF6"/>
-    <path d="M378 478 L496 478 L556 608 L378 608 Z" fill="#FFFDF6"/>
-    <path d="M378 452 L416 452 L488 608 L452 608 Z" fill="#FFF6E2"/>
-    <path d="M484 452 L516 452 L578 602 L548 602 Z" fill="#FFFDF6"/>
-    <rect x="448" y="646" width="16" height="46" rx="6" fill="#FFFDF6"/>
-    <rect x="476" y="646" width="16" height="46" rx="6" fill="#FFFDF6"/>
-    <ellipse cx="456" cy="696" rx="13" ry="7" fill="#B9702A"/>
-    <ellipse cx="484" cy="696" rx="13" ry="7" fill="#B9702A"/>
-    <path d="M434 540 L504 540 L514 652 L424 652 Z" fill="#6CC24A"/>
-    <rect x="432" y="592" width="76" height="12" rx="4" fill="#FFC93C"/>
-    <circle cx="430" cy="566" r="22" fill="#FFC93C"/>
-    <path d="M438 552 L404 514 L418 504 L452 542 Z" fill="#6CC24A"/>
-    <circle cx="408" cy="508" r="9" fill="#F6CE79"/>
-    <circle cx="470" cy="498" r="28" fill="#F6CE79"/>
-    <ellipse cx="470" cy="472" rx="32" ry="16" fill="#43A9D4"/>
-    <circle cx="470" cy="468" r="6" fill="#FFC93C"/>
-    <rect x="568" y="650" width="16" height="46" rx="6" fill="#FFFDF6"/>
-    <rect x="596" y="650" width="16" height="46" rx="6" fill="#FFFDF6"/>
-    <ellipse cx="576" cy="700" rx="13" ry="7" fill="#B9702A"/>
-    <ellipse cx="604" cy="700" rx="13" ry="7" fill="#B9702A"/>
-    <path d="M554 544 L626 544 L636 656 L544 656 Z" fill="#F6CE79"/>
-    <rect x="552" y="596" width="78" height="12" rx="4" fill="#43A9D4"/>
-    <ellipse cx="590" cy="574" rx="22" ry="14" fill="#FF7457"/>
-    <circle cx="590" cy="572" r="11" fill="#F6CE79"/>
-    <circle cx="590" cy="502" r="28" fill="#F6CE79"/>
-    <ellipse cx="590" cy="476" rx="32" ry="16" fill="#FFFDF6"/>
-    <circle cx="590" cy="472" r="6" fill="#FF7457"/>
-    <rect x="684" y="650" width="16" height="46" rx="6" fill="#FFFDF6"/>
-    <rect x="712" y="650" width="16" height="46" rx="6" fill="#FFFDF6"/>
-    <ellipse cx="692" cy="700" rx="13" ry="7" fill="#4A3527"/>
-    <ellipse cx="720" cy="700" rx="13" ry="7" fill="#4A3527"/>
-    <path d="M670 546 L740 546 L750 656 L660 656 Z" fill="#43A9D4"/>
-    <rect x="680" y="566" width="52" height="38" rx="5" fill="#FF7457"/>
-    <rect x="701" y="566" width="10" height="38" fill="#FFC93C"/>
-    <circle cx="700" cy="562" r="7" fill="#FFC93C"/>
-    <circle cx="712" cy="562" r="7" fill="#FFC93C"/>
-    <circle cx="706" cy="504" r="28" fill="#FFF9EA"/>
-    <ellipse cx="706" cy="478" rx="31" ry="15" fill="#FFC93C"/>
-    <rect x="836" y="650" width="20" height="48" rx="6" fill="#FFFDF6"/>
-    <rect x="868" y="650" width="20" height="48" rx="6" fill="#FFFDF6"/>
-    <ellipse cx="846" cy="702" rx="15" ry="8" fill="#4A3527"/>
-    <ellipse cx="878" cy="702" rx="15" ry="8" fill="#4A3527"/>
-    <path d="M816 526 L908 526 L920 656 L804 656 Z" fill="#FF7457"/>
-    <path d="M842 526 C852 544 872 544 882 526 Z" fill="#FFFDF6"/>
-    <rect x="812" y="588" width="100" height="14" rx="5" fill="#FFC93C"/>
-    <path d="M896 542 L948 518 L956 538 L904 566 Z" fill="#FF7457"/>
-    <circle cx="956" cy="526" r="10" fill="#FFF9EA"/>
-    <circle cx="862" cy="484" r="32" fill="#FFF9EA"/>
-    <ellipse cx="826" cy="460" rx="14" ry="6" fill="#4A3527"/>
-    <ellipse cx="898" cy="460" rx="14" ry="6" fill="#4A3527"/>
-    <path d="M832 472 C834 436 890 436 892 472 Z" fill="#4A3527"/>
-    <rect x="848" y="454" width="28" height="8" rx="3" fill="#FFC93C"/>
-    <rect x="988" y="648" width="16" height="46" rx="6" fill="#FFFDF6"/>
-    <rect x="1016" y="648" width="16" height="46" rx="6" fill="#FFFDF6"/>
-    <ellipse cx="996" cy="698" rx="13" ry="7" fill="#4A3527"/>
-    <ellipse cx="1024" cy="698" rx="13" ry="7" fill="#4A3527"/>
-    <path d="M974 548 L1044 548 L1052 652 L966 652 Z" fill="#43A9D4"/>
-    <rect x="984" y="582" width="54" height="38" rx="5" fill="#E3B472"/>
-    <circle cx="1008" cy="508" r="27" fill="#FFF9EA"/>
-    <path d="M982 502 C984 476 1032 476 1034 502 Z" fill="#43A9D4"/>
-    <ellipse cx="480" cy="504" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
-    <ellipse cx="600" cy="508" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
-    <ellipse cx="716" cy="510" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
-    <ellipse cx="850" cy="492" rx="6" ry="3.5" fill="#FF9E7A" stroke="none"/>
-    <ellipse cx="998" cy="514" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+
+  <!-- ==================== 2. BODY (Forbidden City New Palace, Waiting Ship & Warm Farewell!) ==================== -->
+  <g id="body" stroke="#5A402C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Fluffy Clouds -->
+    <path d="M626 168 C606 168 594 156 596 140 C598 126 614 118 632 122 C642 110 664 110 680 118 C696 124 704 136 706 148 C722 148 734 156 734 164 C734 168 722 168 706 168 Z" fill="#FFFDF6"/>
+    <path d="M908 160 C892 160 882 148 884 136 C886 124 898 116 914 120 C922 110 942 110 956 118 C968 124 974 134 976 144 C988 144 996 152 996 156 C996 160 988 160 976 160 Z" fill="#FFFDF6"/>
+
+    <!-- Waiting Ming Treasure Ship in Right Harbor (Ready to Escort Envoys Home!) -->
+    <g id="harbor-ship">
+      <path d="M976 236 L916 364" fill="none" stroke-width="2.4"/>
+      <rect x="974" y="204" width="10" height="178" rx="4" fill="#B9702A"/>
+      <rect x="1044" y="236" width="8" height="148" rx="4" fill="#B9702A"/>
+      <path d="M984 206 L1026 216 L984 226 Z" fill="#FFC93C"/>
+      <path d="M926 234 L992 224 C1006 266 1004 316 988 358 L916 352 C904 314 908 266 926 234 Z" fill="#FF7457"/>
+      <path d="M1012 260 L1068 252 C1080 286 1078 326 1064 360 L1006 356 Z" fill="#FF7457"/>
+      <path d="M892 362 L962 376 L1078 376 L1114 352 C1104 402 1080 428 1044 432 L940 432 C914 426 898 402 892 362 Z" fill="#B9702A"/>
+      <path d="M904 432 C936 418 972 420 1002 432 C1032 420 1066 420 1098 432 Z" fill="#FFFDF6"/>
+    </g>
+
+    <!-- ===== LEFT: NEW IMPERIAL PALACE (北京新宫殿 · Double Golden Roof + Marble Terrace) ===== -->
+    <g id="imperial-palace">
+      <!-- Palace Garden Trees Peeking Behind Right Wing -->
+      <circle cx="526" cy="402" r="34" fill="#3E7A22"/>
+      <circle cx="556" cy="418" r="28" fill="#6CC24A"/>
+      <!-- Upper Golden Glazed Roof & Ridge Ornaments -->
+      <path d="M94 218 C126 210 156 178 180 144 L412 144 C436 178 466 210 498 218 Z" fill="#FFC93C"/>
+      <rect x="174" y="128" width="244" height="18" rx="6" fill="#D9A521"/>
+      <circle cx="176" cy="124" r="10" fill="#FFC93C"/>
+      <circle cx="416" cy="124" r="10" fill="#FFC93C"/>
+      <!-- Upper Vermilion Clerestory -->
+      <rect x="148" y="218" width="296" height="44" fill="#FF7457"/>
+      <rect x="266" y="226" width="60" height="28" rx="4" fill="#FFC93C"/>
+      <!-- Lower Golden Glazed Eave -->
+      <path d="M78 314 C110 306 134 284 152 262 L440 262 C458 284 482 306 514 314 Z" fill="#FFC93C"/>
+      <!-- Main Vermilion Palace Hall & Columns -->
+      <rect x="112" y="314" width="368" height="156" fill="#FF7457"/>
+      <rect x="128" y="314" width="20" height="156" fill="#E9553B"/>
+      <rect x="224" y="314" width="20" height="156" fill="#E9553B"/>
+      <rect x="348" y="314" width="20" height="156" fill="#E9553B"/>
+      <rect x="444" y="314" width="20" height="156" fill="#E9553B"/>
+      <!-- Palace Grand Arched Doors with Golden Studs -->
+      <path d="M266 470 L266 386 C266 358 326 358 326 386 L326 470 Z" fill="#E9553B"/>
+      <path d="M166 470 L166 400 C166 378 208 378 208 400 L208 470 Z" fill="#E9553B"/>
+      <path d="M384 470 L384 400 C384 378 426 378 426 400 L426 470 Z" fill="#E9553B"/>
+      <circle cx="284" cy="418" r="4" fill="#FFC93C" stroke="none"/>
+      <circle cx="308" cy="418" r="4" fill="#FFC93C" stroke="none"/>
+      <!-- White Marble Terrace (汉白玉须弥座) with Neat Centered Steps Clear of All People! -->
+      <rect x="84" y="470" width="424" height="114" rx="6" fill="#FFF6E2"/>
+      <!-- Marble Balustrades Left & Right of Steps -->
+      <rect x="92" y="446" width="142" height="24" rx="4" fill="#FFFDF6"/>
+      <rect x="98" y="432" width="14" height="40" rx="4" fill="#FFFDF6"/>
+      <rect x="160" y="432" width="14" height="40" rx="4" fill="#FFFDF6"/>
+      <rect x="220" y="432" width="14" height="40" rx="4" fill="#FFFDF6"/>
+
+      <rect x="358" y="446" width="142" height="24" rx="4" fill="#FFFDF6"/>
+      <rect x="358" y="432" width="14" height="40" rx="4" fill="#FFFDF6"/>
+      <rect x="420" y="432" width="14" height="40" rx="4" fill="#FFFDF6"/>
+      <rect x="480" y="432" width="14" height="40" rx="4" fill="#FFFDF6"/>
+
+      <!-- Centered Grand Marble Steps Leading Down to Courtyard -->
+      <path d="M244 470 L348 470 L368 584 L224 584 Z" fill="#FFFDF6"/>
+      <path d="M234 452 L252 452 L238 584 L216 584 Z" fill="#FFF6E2"/>
+      <path d="M340 452 L358 452 L376 584 L354 584 Z" fill="#FFF6E2"/>
+      <path d="M242 500 L350 500" fill="none" stroke-width="2.8"/>
+      <path d="M236 530 L356 530" fill="none" stroke-width="2.8"/>
+      <path d="M230 560 L362 560" fill="none" stroke-width="2.8"/>
+    </g>
+
+    <!-- ===== FOREGROUND FAREWELL PROCESSION (ALL WITH REAL ARMS, CLEAR GIFTS & WARM GESTURES!) ===== -->
+    <!-- 1. Envoy 1 (Green Robe, Blue Turban) Waving Goodbye Toward New Palace + Holding Silk Scroll! -->
+    <g id="envoy-1">
+      <rect x="402" y="650" width="16" height="46" rx="6" fill="#FFFDF6"/>
+      <rect x="430" y="650" width="16" height="46" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="410" cy="700" rx="13" ry="7" fill="#B9702A"/>
+      <ellipse cx="438" cy="700" rx="13" ry="7" fill="#B9702A"/>
+      <!-- Right Arm Waving Goodbye Back Toward the Palace -->
+      <path d="M396 558 L364 522 L376 512 L408 548 Z" fill="#6CC24A"/>
+      <circle cx="368" cy="516" r="8.5" fill="#F6CE79"/>
+      <path d="M392 548 C398 540 452 540 458 548 L466 654 L384 654 Z" fill="#6CC24A"/>
+      <rect x="388" y="596" width="74" height="12" rx="4" fill="#FFC93C"/>
+      <!-- Left Arm Carrying Rolled Golden Silk Bundle -->
+      <path d="M454 558 L472 586 L458 596 L442 570 Z" fill="#6CC24A"/>
+      <rect x="444" y="576" width="38" height="18" rx="8" fill="#FFC93C"/>
+      <circle cx="464" cy="590" r="8" fill="#F6CE79"/>
+      <!-- Head & Blue Turban -->
+      <circle cx="425" cy="508" r="28" fill="#F6CE79"/>
+      <ellipse cx="425" cy="480" rx="31" ry="15" fill="#43A9D4"/>
+      <circle cx="425" cy="476" r="6" fill="#FFC93C"/>
+      <ellipse cx="412" cy="516" rx="5.5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="438" cy="516" rx="5.5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+    </g>
+
+    <!-- 2. Envoy 2 (Golden Robe, White Turban) Cradling Precious Blue-and-White Porcelain Vase! -->
+    <g id="envoy-2">
+      <rect x="544" y="652" width="16" height="46" rx="6" fill="#FFFDF6"/>
+      <rect x="572" y="652" width="16" height="46" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="552" cy="702" rx="13" ry="7" fill="#B9702A"/>
+      <ellipse cx="580" cy="702" rx="13" ry="7" fill="#B9702A"/>
+      <path d="M534 550 C540 542 594 542 600 550 L608 656 L526 656 Z" fill="#F6CE79"/>
+      <rect x="530" y="598" width="74" height="12" rx="4" fill="#43A9D4"/>
+      <!-- Both Arms Cradling Blue-and-White Porcelain Vase (青花梅瓶) -->
+      <path d="M536 562 L554 588 L544 598 L524 574 Z" fill="#F6CE79"/>
+      <path d="M598 562 L580 588 L590 598 L610 574 Z" fill="#F6CE79"/>
+      <ellipse cx="567" cy="586" rx="18" ry="20" fill="#FFFDF6"/>
+      <rect x="559" y="560" width="16" height="9" rx="3" fill="#43A9D4"/>
+      <path d="M555 586 C561 580 573 580 579 586" fill="none" stroke="#43A9D4" stroke-width="3"/>
+      <circle cx="550" cy="590" r="8" fill="#F6CE79"/>
+      <circle cx="584" cy="590" r="8" fill="#F6CE79"/>
+      <!-- Head & White Turban -->
+      <circle cx="567" cy="510" r="28" fill="#F6CE79"/>
+      <ellipse cx="567" cy="482" rx="31" ry="15" fill="#FFFDF6"/>
+      <circle cx="567" cy="478" r="6" fill="#FF7457"/>
+      <ellipse cx="554" cy="518" rx="5.5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="580" cy="518" rx="5.5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+    </g>
+
+    <!-- 3. Envoy 3 (Blue Robe, Gold Cap) Holding Coral Gift Box Tied with Golden Ribbon! -->
+    <g id="envoy-3">
+      <rect x="682" y="652" width="16" height="46" rx="6" fill="#FFFDF6"/>
+      <rect x="710" y="652" width="16" height="46" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="690" cy="702" rx="13" ry="7" fill="#4A3527"/>
+      <ellipse cx="718" cy="702" rx="13" ry="7" fill="#4A3527"/>
+      <path d="M672 552 C678 544 732 544 738 552 L746 656 L664 656 Z" fill="#43A9D4"/>
+      <!-- Arms Holding Gift Box -->
+      <path d="M674 564 L688 590 L678 600 L662 576 Z" fill="#43A9D4"/>
+      <path d="M736 564 L722 590 L732 600 L748 576 Z" fill="#43A9D4"/>
+      <rect x="680" y="570" width="50" height="36" rx="5" fill="#FF7457"/>
+      <rect x="700" y="570" width="10" height="36" fill="#FFC93C"/>
+      <circle cx="699" cy="566" r="6.5" fill="#FFC93C"/>
+      <circle cx="711" cy="566" r="6.5" fill="#FFC93C"/>
+      <circle cx="684" cy="592" r="8" fill="#FFF9EA"/>
+      <circle cx="726" cy="592" r="8" fill="#FFF9EA"/>
+      <!-- Head & Golden Cap -->
+      <circle cx="705" cy="512" r="28" fill="#FFF9EA"/>
+      <ellipse cx="705" cy="484" rx="30" ry="14" fill="#FFC93C"/>
+      <ellipse cx="692" cy="520" rx="5.5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="718" cy="520" rx="5.5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+    </g>
+
+    <!-- 4. Zheng He (Ceremonial Crimson Robe) Hospitably Guiding Guests Toward Waiting Ship! -->
+    <g id="char-zhenghe">
+      <rect x="842" y="652" width="20" height="48" rx="6" fill="#FFFDF6"/>
+      <rect x="874" y="652" width="20" height="48" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="852" cy="704" rx="15" ry="8" fill="#4A3527"/>
+      <ellipse cx="884" cy="704" rx="15" ry="8" fill="#4A3527"/>
+      <!-- Left Arm Welcoming Envoys -->
+      <path d="M832 544 L806 574 L818 586 L844 558 Z" fill="#FF7457"/>
+      <circle cx="810" cy="580" r="9" fill="#FFF9EA"/>
+      <path d="M828 532 C836 524 898 524 906 532 L918 656 L816 656 Z" fill="#FF7457"/>
+      <path d="M846 530 C856 548 878 548 888 530 Z" fill="#FFFDF6"/>
+      <rect x="822" y="590" width="90" height="14" rx="5" fill="#FFC93C"/>
+      <!-- Right Arm Pointing Hospitably Toward the Treasure Ship -->
+      <path d="M898 544 L948 520 L956 538 L906 566 Z" fill="#FF7457"/>
+      <circle cx="956" cy="528" r="9.5" fill="#FFF9EA"/>
+      <!-- Head & Ming Official Winged Hat -->
+      <circle cx="867" cy="488" r="32" fill="#FFF9EA"/>
+      <ellipse cx="831" cy="464" rx="14" ry="6" fill="#4A3527"/>
+      <ellipse cx="903" cy="464" rx="14" ry="6" fill="#4A3527"/>
+      <path d="M837 476 C839 440 895 440 897 476 Z" fill="#4A3527"/>
+      <rect x="853" y="458" width="28" height="8" rx="3" fill="#FFC93C"/>
+      <ellipse cx="853" cy="498" rx="6" ry="3.5" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="881" cy="498" rx="6" ry="3.5" fill="#FF9E7A" stroke="none"/>
+    </g>
+
+    <!-- 5. Ming Sailor Carrying Travel Luggage Trunk Toward Ship (Both Arms Clearly Carrying!) -->
+    <g id="char-sailor">
+      <rect x="1010" y="650" width="16" height="46" rx="6" fill="#FFFDF6"/>
+      <rect x="1038" y="650" width="16" height="46" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="1018" cy="700" rx="13" ry="7" fill="#4A3527"/>
+      <ellipse cx="1046" cy="700" rx="13" ry="7" fill="#4A3527"/>
+      <path d="M1000 554 C1006 546 1058 546 1064 554 L1072 654 L992 654 Z" fill="#43A9D4"/>
+      <path d="M1016 550 C1024 564 1040 564 1048 550 Z" fill="#FFFDF6"/>
+      <!-- Both Arms Carrying Sturdy Wooden Travel Chest -->
+      <path d="M1002 566 L1016 592 L1006 602 L990 578 Z" fill="#43A9D4"/>
+      <path d="M1062 566 L1048 592 L1058 602 L1074 578 Z" fill="#43A9D4"/>
+      <rect x="1006" y="580" width="52" height="36" rx="5" fill="#E3B472"/>
+      <rect x="1026" y="592" width="12" height="10" rx="2" fill="#FFC93C"/>
+      <circle cx="1010" cy="598" r="8" fill="#FFF9EA"/>
+      <circle cx="1054" cy="598" r="8" fill="#FFF9EA"/>
+      <!-- Head & Cap -->
+      <circle cx="1032" cy="512" r="27" fill="#FFF9EA"/>
+      <path d="M1005 506 C1007 478 1057 478 1059 506 Z" fill="#43A9D4"/>
+      <circle cx="1032" cy="480" r="6" fill="#FFC93C"/>
+      <ellipse cx="1019" cy="520" rx="5.5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="1045" cy="520" rx="5.5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+    </g>
   </g>
-  <g id="outline" fill="none" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M220 154 L196 226"/>
-    <path d="M296 154 L296 226"/>
-    <path d="M372 154 L396 226"/>
-    <path d="M402 510 L506 510"/>
-    <path d="M424 544 L526 544"/>
-    <path d="M446 578 L546 578"/>
-    <path d="M916 274 L998 266"/>
-    <path d="M912 314 L996 308"/>
-    <circle cx="464" cy="496" r="2.8" fill="#4A3527"/>
-    <circle cx="480" cy="496" r="2.8" fill="#4A3527"/>
-    <path d="M465 508 C470 514 478 514 483 508"/>
-    <circle cx="584" cy="500" r="2.8" fill="#4A3527"/>
-    <circle cx="600" cy="500" r="2.8" fill="#4A3527"/>
-    <path d="M585 512 C590 518 598 518 603 512"/>
-    <circle cx="700" cy="502" r="2.8" fill="#4A3527"/>
-    <circle cx="716" cy="502" r="2.8" fill="#4A3527"/>
-    <path d="M701 514 C706 520 714 520 719 514"/>
-    <circle cx="854" cy="482" r="3" fill="#4A3527"/>
-    <circle cx="874" cy="482" r="3" fill="#4A3527"/>
-    <path d="M855 496 C861 502 871 502 877 496"/>
-    <circle cx="998" cy="506" r="2.8" fill="#4A3527"/>
-    <circle cx="1014" cy="506" r="2.8" fill="#4A3527"/>
-    <path d="M999 518 C1004 524 1012 524 1017 518"/>
+
+  <!-- ==================== 3. OUTLINE & EXPRESSIVE DETAILS ==================== -->
+  <g id="outline" fill="none" stroke="#5A402C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Palace Roof Tile Ribs -->
+    <path d="M220 144 L196 218" stroke-width="3"/>
+    <path d="M296 144 L296 218" stroke-width="3"/>
+    <path d="M372 144 L396 218" stroke-width="3"/>
+    <!-- Waiting Ship Sail Battens -->
+    <path d="M916 272 L998 264" stroke-width="3"/>
+    <path d="M912 312 L996 306" stroke-width="3"/>
+    <!-- Travel Chest Lid Line -->
+    <path d="M1006 594 L1058 594" stroke-width="2.6"/>
+
+    <!-- Warm Farewell Smiles -->
+    <!-- Envoy 1 -->
+    <circle cx="418" cy="506" r="2.8" fill="#4A3527" stroke="none"/>
+    <circle cx="434" cy="506" r="2.8" fill="#4A3527" stroke="none"/>
+    <path d="M419 518 C424 524 430 524 435 518" stroke-width="2.8"/>
+    <!-- Envoy 2 -->
+    <circle cx="560" cy="508" r="2.8" fill="#4A3527" stroke="none"/>
+    <circle cx="576" cy="508" r="2.8" fill="#4A3527" stroke="none"/>
+    <path d="M561 520 C566 526 572 526 577 520" stroke-width="2.8"/>
+    <!-- Envoy 3 -->
+    <circle cx="698" cy="510" r="2.8" fill="#4A3527" stroke="none"/>
+    <circle cx="714" cy="510" r="2.8" fill="#4A3527" stroke="none"/>
+    <path d="M699 522 C704 528 710 528 715 522" stroke-width="2.8"/>
+    <!-- Zheng He -->
+    <circle cx="858" cy="486" r="3" fill="#4A3527" stroke="none"/>
+    <circle cx="876" cy="486" r="3" fill="#4A3527" stroke="none"/>
+    <path d="M860 500 C865 506 873 506 878 500" stroke-width="3"/>
+    <!-- Ming Sailor -->
+    <circle cx="1024" cy="510" r="2.8" fill="#4A3527" stroke="none"/>
+    <circle cx="1040" cy="510" r="2.8" fill="#4A3527" stroke="none"/>
+    <path d="M1025 522 C1030 528 1036 528 1041 522" stroke-width="2.8"/>
   </g>
 </svg>

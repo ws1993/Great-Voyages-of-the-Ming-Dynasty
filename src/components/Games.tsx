@@ -8,7 +8,7 @@
  * - onDone() 每个小游戏只触发一次（fired ref 守门），避免重复加星。
  */
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { JSX } from 'react'
 import { ANIMAL_MAP } from '../data/voyages'
 import type { Voyage } from '../data/voyages'
@@ -346,6 +346,12 @@ function MatchVisual({ text }: { text: string }): JSX.Element | null {
   )
 }
 
+/** 一条连接线：d 是 SVG 路径，坐标用 CSS 像素、相对 .match-row */
+interface MatchLine {
+  i: number
+  d: string
+}
+
 function MatchGame({ voyage, done, sound, notify, onDone }: GameProps): JSX.Element {
   const pairs = voyage.task.pairs ?? []
   const [sel, setSel] = useState<number | null>(null)
@@ -354,6 +360,52 @@ function MatchGame({ voyage, done, sound, notify, onDone }: GameProps): JSX.Elem
 
   // 右列固定错开一位：[1,2,0]，让左右两列在视觉上不是一一对齐
   const order = pairs.length > 1 ? pairs.map((_, i) => (i + 1) % pairs.length) : pairs.map((_, i) => i)
+  // 存档通关的航次没有本次点击痕迹：done 时整副牌都算「已连上」，重新打开也能看到连接线
+  const solved = done ? pairs.map((_, i) => i) : matched
+  const solvedKey = solved.join(',')
+
+  const rowRef = useRef<HTMLDivElement | null>(null)
+  const leftRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const rightRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const [lines, setLines] = useState<MatchLine[]>([])
+
+  /**
+   * 连接线贴着卡片的真实位置画，所以量 DOM 而不是算布局：
+   * 配对变化、容器尺寸变化（窗口缩放、文字换行）都重新量一遍。
+   * 弹层入场是 transform: scale()，getBoundingClientRect 拿到的是缩放后的值，
+   * 用 offsetWidth（布局值）除一下，才换得回 SVG 里的 CSS 像素坐标。
+   */
+  useLayoutEffect(() => {
+    const row = rowRef.current
+    if (!row) return
+    const measure = () => {
+      const base = row.getBoundingClientRect()
+      const scale = base.width > 0 && row.offsetWidth > 0 ? base.width / row.offsetWidth : 1
+      const next: MatchLine[] = []
+      for (const raw of solvedKey ? solvedKey.split(',') : []) {
+        const i = Number(raw)
+        const l = leftRefs.current[i]
+        const r = rightRefs.current[i]
+        if (!l || !r) continue
+        const lb = l.getBoundingClientRect()
+        const rb = r.getBoundingClientRect()
+        const x1 = (lb.right - base.left) / scale
+        const y1 = (lb.top + lb.height / 2 - base.top) / scale
+        const x2 = (rb.left - base.left) / scale
+        const y2 = (rb.top + rb.height / 2 - base.top) / scale
+        const mx = x1 + (x2 - x1) / 2
+        next.push({ i, d: `M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}` })
+      }
+      setLines(next)
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(row)
+    // 容器盒子观察不到「列宽变了、总宽没变」的情况（改线廊宽度、文字换行、媒体查询），
+    // 所以把卡片本身也观察上：卡片尺寸一变就重量，线才不会停在旧坐标上
+    for (const el of [...leftRefs.current, ...rightRefs.current]) if (el) ro.observe(el)
+    return () => ro.disconnect()
+  }, [solvedKey])
 
   const chooseLeft = (i: number) => {
     if (done || matched.includes(i)) return
@@ -382,31 +434,55 @@ function MatchGame({ voyage, done, sound, notify, onDone }: GameProps): JSX.Elem
     notify('不是这一对，再试试')
   }
 
+  // 左右两列放在同一组网格行里：同一行的两张卡等高，上下边自然对齐；
+  // 中间那列（第 2 列）是空出来的「线廊」，连接线从这里穿过去。
   return (
-    <div className="match-row">
-      <div className="match-col">
-        {pairs.map((p, i) => {
-          const cls = 'mitem' + (sel === i ? ' sel' : '') + (done || matched.includes(i) ? ' ok' : '')
-          return (
-            <button key={'l-' + i} type="button" className={cls} onClick={() => chooseLeft(i)}>
-              <span>{p[0]}</span>
-              <small>点我</small>
-            </button>
-          )
-        })}
-      </div>
-      <div className="match-col">
-        {order.map((idx) => {
-          const cls = 'mitem mitem--right' + (done || matched.includes(idx) ? ' ok' : '')
-          return (
-            <button key={'r-' + idx} type="button" className={cls} onClick={() => chooseRight(idx)}>
-              <MatchVisual text={pairs[idx][1]} />
-              <span>{pairs[idx][1]}</span>
-              <small>点我配对</small>
-            </button>
-          )
-        })}
-      </div>
+    <div className="match-row" ref={rowRef}>
+      {/* 线画在卡片下层：只在中间线廊露出来，两端藏进卡片边框里 */}
+      <svg className="match-lines" aria-hidden="true">
+        {lines.map((l) => (
+          <path key={l.i} className="match-lines__path" pathLength={1} d={l.d} />
+        ))}
+      </svg>
+
+      {pairs.map((p, i) => {
+        const cls = 'mitem' + (sel === i ? ' sel' : '') + (solved.includes(i) ? ' ok' : '')
+        return (
+          <button
+            key={'l-' + i}
+            ref={(el) => {
+              leftRefs.current[i] = el
+            }}
+            type="button"
+            className={cls}
+            style={{ gridColumn: 1, gridRow: i + 1 }}
+            onClick={() => chooseLeft(i)}
+          >
+            <span>{p[0]}</span>
+            <small>点我</small>
+          </button>
+        )
+      })}
+
+      {order.map((idx, row) => {
+        const cls = 'mitem mitem--right' + (solved.includes(idx) ? ' ok' : '')
+        return (
+          <button
+            key={'r-' + idx}
+            ref={(el) => {
+              rightRefs.current[idx] = el
+            }}
+            type="button"
+            className={cls}
+            style={{ gridColumn: 3, gridRow: row + 1 }}
+            onClick={() => chooseRight(idx)}
+          >
+            <MatchVisual text={pairs[idx][1]} />
+            <span>{pairs[idx][1]}</span>
+            <small>点我配对</small>
+          </button>
+        )
+      })}
     </div>
   )
 }

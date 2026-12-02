@@ -491,7 +491,13 @@ export default function App(): JSX.Element {
       />
 
       {/* ---------- 弹层：任务 ---------- */}
-      <Modal open={modal === 'task'} title="航海任务" onClose={closeModal} footer={backToMap}>
+      <Modal
+        open={modal === 'task'}
+        title="航海任务"
+        size={voyage.task.kind === 'match' ? 'wide' : 'md'}
+        onClose={closeModal}
+        footer={backToMap}
+      >
         <TaskCard
           voyage={voyage}
           done={taskDone}

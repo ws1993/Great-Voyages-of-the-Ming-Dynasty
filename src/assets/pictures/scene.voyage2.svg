@@ -1,137 +1,256 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <!-- ==================== 1. BACKDROP (Tropical Ceylon Coast & Temple Grounds) ==================== -->
   <g id="backdrop">
-    <rect x="0" y="0" width="1200" height="460" fill="#FFF6E2"/>
-    <rect x="0" y="384" width="520" height="96" fill="#43A9D4"/>
-    <path d="M0 434 C130 424 260 444 420 432 L420 490 L0 490 Z" fill="#A6EBF5"/>
-    <path d="M320 456 C520 356 880 342 1200 396 L1200 540 L320 540 Z" fill="#6CC24A"/>
-    <path d="M0 468 C260 446 580 438 1200 462 L1200 800 L0 800 Z" fill="#B9E478"/>
-    <path d="M0 618 C320 584 840 584 1200 614 L1200 800 L0 800 Z" fill="#F8D98D"/>
+    <!-- Warm Sunny Sky -->
+    <rect x="0" y="0" width="1200" height="440" fill="#FFF9EA"/>
+    <!-- Soft Sun Glow & Sun -->
+    <circle cx="1058" cy="118" r="48" fill="#FFF6E2"/>
+    <circle cx="1058" cy="118" r="32" fill="#FFC93C"/>
+
+    <!-- Open Turquoise Sea on Left -->
+    <rect x="0" y="346" width="520" height="122" fill="#43A9D4"/>
+    <path d="M0 416 C120 404 260 426 420 412 L420 486 L0 486 Z" fill="#A6EBF5"/>
+    <rect x="260" y="376" width="56" height="6" rx="3" fill="#A6EBF5"/>
+
+    <!-- Lush Ceylon Green Hills -->
+    <path d="M350 456 C550 350 880 338 1200 392 L1200 544 L350 544 Z" fill="#6CC24A"/>
+    <path d="M0 462 C260 440 600 434 1200 458 L1200 800 L0 800 Z" fill="#B9E478"/>
+    <!-- Sunlit Warm Sandy Temple Courtyard -->
+    <path d="M0 578 C320 546 840 546 1200 576 L1200 800 L0 800 Z" fill="#F8D98D"/>
+    <!-- Foreground Ground Rim -->
+    <path d="M0 744 Q600 760 1200 744 L1200 800 L0 800 Z" fill="#E3B472"/>
+
+    <!-- Soft Flat Ground-Contact Shadows -->
+    <ellipse cx="288" cy="706" rx="48" ry="11" fill="#E3B472"/>
+    <ellipse cx="422" cy="712" rx="54" ry="12" fill="#E3B472"/>
+    <ellipse cx="590" cy="662" rx="108" ry="16" fill="#E3B472"/>
+    <ellipse cx="764" cy="712" rx="52" ry="12" fill="#E3B472"/>
+    <ellipse cx="894" cy="706" rx="48" ry="11" fill="#E3B472"/>
   </g>
-  <g id="body" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M328 178 C308 178 296 164 298 148 C300 132 316 122 334 126 C344 110 364 110 380 116 C396 122 404 136 406 148 C422 148 434 158 434 170 C434 178 422 178 406 178 Z" fill="#FFFDF6"/>
-    <path d="M696 166 C676 166 664 152 666 136 C668 120 684 112 702 116 C712 108 734 108 748 116 C762 124 770 134 772 144 C788 144 798 152 798 162 C798 166 786 166 772 166 Z" fill="#FFFDF6"/>
-    <rect x="166" y="308" width="6" height="92" rx="3" fill="#B9702A"/>
-    <rect x="202" y="326" width="6" height="76" rx="3" fill="#B9702A"/>
-    <path d="M136 322 L178 316 C184 344 184 370 176 392 L130 388 Z" fill="#FF7457"/>
-    <path d="M186 338 L218 332 C224 354 222 374 216 392 L182 390 Z" fill="#FF7457"/>
-    <path d="M114 388 L236 388 L222 418 L128 418 Z" fill="#B9702A"/>
-    <path d="M148 528 C144 434 156 336 178 242 L198 246 C180 338 172 434 180 528 Z" fill="#B9702A"/>
-    <path d="M186 238 C154 186 112 174 84 206 C116 210 148 222 180 244 Z" fill="#3E7A22"/>
-    <path d="M192 238 C226 184 266 178 292 212 C260 216 228 226 196 244 Z" fill="#3E7A22"/>
-    <path d="M184 242 C136 216 92 232 82 274 C116 262 150 254 184 248 Z" fill="#6CC24A"/>
-    <path d="M192 242 C238 218 278 236 290 278 C258 266 224 256 192 248 Z" fill="#6CC24A"/>
-    <path d="M188 238 C172 192 186 156 226 160 C222 190 208 216 194 240 Z" fill="#6CC24A"/>
-    <circle cx="178" cy="254" r="11" fill="#B58748"/>
-    <circle cx="198" cy="256" r="11" fill="#B58748"/>
-    <rect x="788" y="548" width="326" height="36" rx="6" fill="#E3B472"/>
-    <rect x="812" y="520" width="278" height="30" rx="5" fill="#FFFDF6"/>
-    <rect x="832" y="378" width="238" height="144" fill="#F8D98D"/>
-    <rect x="846" y="382" width="18" height="138" fill="#E3B472"/>
-    <rect x="908" y="382" width="16" height="138" fill="#E3B472"/>
-    <rect x="978" y="382" width="16" height="138" fill="#E3B472"/>
-    <rect x="1038" y="382" width="18" height="138" fill="#E3B472"/>
-    <path d="M926 520 L926 446 C926 420 976 420 976 446 L976 520 Z" fill="#4A3527"/>
-    <path d="M936 520 L936 452 C936 434 966 434 966 452 L966 520 Z" fill="#FFC93C"/>
-    <path d="M786 382 C816 376 838 356 854 338 L1048 338 C1064 356 1086 376 1116 382 C1096 394 806 394 786 382 Z" fill="#FF7457"/>
-    <path d="M806 386 L1096 386 C1072 394 830 394 806 386 Z" fill="#E9553B" stroke="none"/>
-    <circle cx="802" cy="394" r="6" fill="#FFC93C"/>
-    <circle cx="1100" cy="394" r="6" fill="#FFC93C"/>
-    <rect x="876" y="286" width="150" height="54" fill="#F8D98D"/>
-    <path d="M838 292 C862 286 880 272 894 256 L1008 256 C1022 272 1040 286 1064 292 Z" fill="#FF7457"/>
-    <path d="M902 256 C902 198 1000 198 1000 256 Z" fill="#FFFDF6"/>
-    <rect x="938" y="186" width="26" height="20" rx="4" fill="#FFC93C"/>
-    <path d="M951 142 L962 186 L940 186 Z" fill="#FFC93C"/>
-    <circle cx="951" cy="140" r="7" fill="#FFC93C"/>
-    <rect x="492" y="608" width="196" height="38" rx="10" fill="#B58748"/>
-    <path d="M506 608 C514 578 536 572 590 572 C644 572 666 578 674 608 Z" fill="#E3B472"/>
-    <path d="M518 574 L518 252 C518 184 662 184 662 252 L662 574 Z" fill="#F8D98D"/>
-    <path d="M642 206 C656 218 662 234 662 252 L662 574 L644 574 L644 252 C644 234 643 218 642 206 Z" fill="#E3B472" stroke="none"/>
-    <path d="M518 574 L518 252 C518 184 662 184 662 252 L662 574 Z" fill="none"/>
-    <rect x="538" y="256" width="104" height="296" rx="10" fill="#FFF9EA"/>
-    <circle cx="590" cy="222" r="16" fill="#FFC93C"/>
-    <rect x="280" y="642" width="18" height="48" rx="6" fill="#FFFDF6"/>
-    <rect x="308" y="642" width="18" height="48" rx="6" fill="#FFFDF6"/>
-    <ellipse cx="288" cy="694" rx="14" ry="8" fill="#4A3527"/>
-    <ellipse cx="318" cy="694" rx="14" ry="8" fill="#4A3527"/>
-    <path d="M266 532 L338 532 L346 648 L258 648 Z" fill="#43A9D4"/>
-    <rect x="264" y="584" width="76" height="14" rx="5" fill="#FFC93C"/>
-    <path d="M272 548 L322 576 L314 594 L262 568 Z" fill="#43A9D4"/>
-    <rect x="306" y="564" width="46" height="18" rx="8" fill="#FF7457"/>
-    <circle cx="348" cy="573" r="7" fill="#FFC93C"/>
-    <circle cx="302" cy="496" r="30" fill="#FFF9EA"/>
-    <path d="M270 490 C272 456 332 456 334 490 Z" fill="#43A9D4"/>
-    <circle cx="302" cy="456" r="8" fill="#43A9D4"/>
-    <rect x="396" y="648" width="20" height="48" rx="6" fill="#FFFDF6"/>
-    <rect x="426" y="648" width="20" height="48" rx="6" fill="#FFFDF6"/>
-    <ellipse cx="406" cy="700" rx="15" ry="8" fill="#4A3527"/>
-    <ellipse cx="436" cy="700" rx="15" ry="8" fill="#4A3527"/>
-    <path d="M378 518 L462 518 L472 654 L368 654 Z" fill="#FF7457"/>
-    <path d="M398 518 C406 536 434 536 442 518 Z" fill="#FFFDF6"/>
-    <rect x="374" y="578" width="92" height="14" rx="5" fill="#FFC93C"/>
-    <path d="M446 532 L492 508 L500 526 L454 554 Z" fill="#FF7457"/>
-    <circle cx="500" cy="516" r="10" fill="#FFF9EA"/>
-    <circle cx="420" cy="480" r="32" fill="#FFF9EA"/>
-    <ellipse cx="384" cy="456" rx="14" ry="6" fill="#4A3527"/>
-    <ellipse cx="456" cy="456" rx="14" ry="6" fill="#4A3527"/>
-    <path d="M390 468 C392 432 448 432 450 468 Z" fill="#4A3527"/>
-    <rect x="726" y="648" width="18" height="48" rx="6" fill="#F6CE79"/>
-    <rect x="756" y="648" width="18" height="48" rx="6" fill="#F6CE79"/>
-    <ellipse cx="734" cy="700" rx="15" ry="8" fill="#B9702A"/>
-    <ellipse cx="764" cy="700" rx="15" ry="8" fill="#B9702A"/>
-    <path d="M708 524 L788 524 L798 654 L698 654 Z" fill="#FFC93C"/>
-    <path d="M718 524 L788 524 L796 632 L704 584 Z" fill="#FF7457"/>
-    <circle cx="748" cy="484" r="32" fill="#F6CE79"/>
-    <path d="M708 556 L734 536 L746 554 L718 576 Z" fill="#FFC93C"/>
-    <path d="M788 556 L762 536 L750 554 L778 576 Z" fill="#FF7457"/>
-    <path d="M748 518 C756 526 756 544 748 550 C740 544 740 526 748 518 Z" fill="#F6CE79"/>
-    <rect x="840" y="646" width="16" height="44" rx="6" fill="#F6CE79"/>
-    <rect x="866" y="646" width="16" height="44" rx="6" fill="#F6CE79"/>
-    <ellipse cx="848" cy="694" rx="13" ry="7" fill="#B9702A"/>
-    <ellipse cx="874" cy="694" rx="13" ry="7" fill="#B9702A"/>
-    <path d="M826 552 L894 552 L902 652 L818 652 Z" fill="#FFC93C"/>
-    <path d="M836 552 L894 552 L900 626 L824 592 Z" fill="#D9A521"/>
-    <circle cx="860" cy="516" r="28" fill="#F6CE79"/>
-    <path d="M860 546 C867 553 867 568 860 574 C853 568 853 553 860 546 Z" fill="#F6CE79"/>
-    <ellipse cx="290" cy="504" rx="6" ry="3.5" fill="#FF9E7A" stroke="none"/>
-    <ellipse cx="406" cy="490" rx="6" ry="3.5" fill="#FF9E7A" stroke="none"/>
-    <ellipse cx="762" cy="492" rx="6" ry="3.5" fill="#FF9E7A" stroke="none"/>
-    <ellipse cx="872" cy="524" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+
+  <!-- ==================== 2. BODY (Harbor Ship, Palms, Sri Lankan Temple, Trilingual Stele & Guests) ==================== -->
+  <g id="body" stroke="#5A402C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Fluffy Clouds -->
+    <path d="M318 168 C300 168 288 156 290 140 C292 126 306 118 322 122 C332 108 352 108 368 116 C382 122 390 134 392 146 C406 146 416 154 416 164 C416 168 406 168 392 168 Z" fill="#FFFDF6"/>
+    <path d="M684 156 C668 156 658 144 660 132 C662 120 674 112 688 116 C698 106 716 106 730 114 C742 120 748 130 750 138 C762 138 770 146 770 152 C770 156 762 156 750 156 Z" fill="#FFFDF6"/>
+
+    <!-- Distant Ming Treasure Ship Anchored Cleanly in Open Left Sea (Completely Clear of Palm Tree!) -->
+    <g stroke-width="3">
+      <rect x="118" y="276" width="7" height="106" rx="3" fill="#B9702A"/>
+      <rect x="160" y="302" width="6" height="82" rx="3" fill="#B9702A"/>
+      <path d="M125 278 L154 286 L125 294 Z" fill="#FFC93C"/>
+      <path d="M84 294 L132 288 C140 318 138 348 130 374 L78 370 C70 344 74 316 84 294 Z" fill="#FF7457"/>
+      <path d="M140 314 L176 308 C184 334 182 356 174 374 L136 372 Z" fill="#FF7457"/>
+      <path d="M60 374 L196 374 L182 406 L74 406 Z" fill="#B9702A"/>
+      <path d="M52 408 C80 398 116 400 144 408 C168 400 190 400 206 408 Z" fill="#FFFDF6"/>
+    </g>
+
+    <!-- Lush Curving Coconut Palm Tree on Shoreline (Positioned Cleanly Right of the Ship!) -->
+    <path d="M276 530 C268 438 272 344 292 252 L310 256 C294 346 292 438 302 530 Z" fill="#B9702A"/>
+    <path d="M298 248 C268 202 226 194 202 224 C232 226 262 236 292 254 Z" fill="#3E7A22"/>
+    <path d="M304 248 C338 200 376 196 400 228 C370 230 340 238 308 254 Z" fill="#3E7A22"/>
+    <path d="M296 252 C250 230 210 246 200 286 C232 274 264 266 296 258 Z" fill="#6CC24A"/>
+    <path d="M304 252 C348 232 386 250 398 288 C368 276 336 266 304 258 Z" fill="#6CC24A"/>
+    <path d="M300 248 C288 204 302 172 340 176 C334 204 322 228 306 250 Z" fill="#6CC24A"/>
+    <circle cx="290" cy="264" r="10" fill="#B58748"/>
+    <circle cx="308" cy="266" r="10" fill="#B58748"/>
+
+    <!-- ===== SRI LANKAN STUPA TEMPLE (Right Background) ===== -->
+    <g id="temple">
+      <!-- Stone Base Platforms & Steps -->
+      <rect x="812" y="534" width="318" height="34" rx="6" fill="#E3B472"/>
+      <rect x="836" y="508" width="270" height="28" rx="5" fill="#FFFDF6"/>
+      <rect x="938" y="534" width="66" height="34" rx="4" fill="#FFFDF6"/>
+      <!-- Temple Main Hall & Columns -->
+      <rect x="854" y="370" width="234" height="138" fill="#F8D98D"/>
+      <rect x="868" y="374" width="18" height="132" fill="#E3B472"/>
+      <rect x="928" y="374" width="16" height="132" fill="#E3B472"/>
+      <rect x="998" y="374" width="16" height="132" fill="#E3B472"/>
+      <rect x="1056" y="374" width="18" height="132" fill="#E3B472"/>
+      <!-- Warm Golden Archway -->
+      <path d="M946 508 L946 438 C946 414 996 414 996 438 L996 508 Z" fill="#4A3527"/>
+      <path d="M956 508 L956 444 C956 426 986 426 986 444 L986 508 Z" fill="#FFC93C"/>
+      <!-- Lower Sweeping Coral Roof with Golden Hanging Bells -->
+      <path d="M810 374 C838 368 860 348 876 330 L1066 330 C1082 348 1104 368 1132 374 C1112 386 830 386 810 374 Z" fill="#FF7457"/>
+      <path d="M828 378 L1114 378 C1090 386 852 386 828 378 Z" fill="#E9553B" stroke="none"/>
+      <circle cx="826" cy="386" r="6" fill="#FFC93C"/>
+      <circle cx="1116" cy="386" r="6" fill="#FFC93C"/>
+      <!-- Upper Tier + White Stupa Dome + Golden Spire -->
+      <rect x="898" y="280" width="146" height="52" fill="#F8D98D"/>
+      <path d="M860 286 C884 280 902 266 916 250 L1026 250 C1040 266 1058 280 1082 286 Z" fill="#FF7457"/>
+      <path d="M922 250 C922 192 1020 192 1020 250 Z" fill="#FFFDF6"/>
+      <rect x="958" y="182" width="26" height="18" rx="4" fill="#FFC93C"/>
+      <path d="M971 138 L982 182 L960 182 Z" fill="#FFC93C"/>
+      <circle cx="971" cy="136" r="7" fill="#FFC93C"/>
+    </g>
+
+    <!-- Tropical Garden Bushes Flanking the Courtyard -->
+    <path d="M46 588 C46 556 76 544 98 558 C114 542 148 548 156 574 C172 574 182 588 176 600 L48 600 Z" fill="#6CC24A"/>
+    <circle cx="88" cy="574" r="7" fill="#FF7457"/>
+    <circle cx="130" cy="570" r="6.5" fill="#FFC93C"/>
+    <path d="M1066 592 C1066 566 1094 554 1114 566 C1132 552 1164 560 1170 584 L1170 600 L1068 600 Z" fill="#6CC24A"/>
+    <circle cx="1126" cy="578" r="6.5" fill="#FF7457"/>
+
+    <!-- ===== HERO CENTER: TRILINGUAL STELE (三语石碑) ===== -->
+    <g id="stele">
+      <!-- Carved Stone Plinth -->
+      <rect x="492" y="616" width="196" height="38" rx="10" fill="#B58748"/>
+      <path d="M506 616 C514 586 536 580 590 580 C644 580 666 586 674 616 Z" fill="#E3B472"/>
+      <!-- Tall Rounded Stele Body -->
+      <path d="M518 582 L518 250 C518 180 662 180 662 250 L662 582 Z" fill="#F8D98D"/>
+      <path d="M642 204 C656 216 662 232 662 250 L662 582 L644 582 L644 250 C644 232 643 216 642 204 Z" fill="#E3B472" stroke="none"/>
+      <path d="M518 582 L518 250 C518 180 662 180 662 250 L662 582 Z" fill="none"/>
+      <!-- Inner Ivory Tablet & Golden Sun Crest -->
+      <rect x="536" y="256" width="108" height="304" rx="10" fill="#FFF9EA"/>
+      <circle cx="590" cy="220" r="16" fill="#FFC93C"/>
+    </g>
+
+    <!-- ===== CHARACTERS WITH REAL ARMS, WARM GESTURES & CULTURAL HARMONY ===== -->
+    <!-- 1. Ming Sailor (Far Left) Holding Silk Gift Scroll -->
+    <g id="char-sailor">
+      <rect x="266" y="646" width="16" height="48" rx="6" fill="#FFFDF6"/>
+      <rect x="294" y="646" width="16" height="48" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="274" cy="698" rx="14" ry="7.5" fill="#4A3527"/>
+      <ellipse cx="302" cy="698" rx="14" ry="7.5" fill="#4A3527"/>
+      <path d="M254 544 C260 536 314 536 320 544 L330 652 L244 652 Z" fill="#43A9D4"/>
+      <path d="M270 540 C278 554 296 554 304 540 Z" fill="#FFFDF6"/>
+      <rect x="250" y="592" width="74" height="13" rx="4.5" fill="#FFC93C"/>
+      <!-- Both Arms Cradling Rolled Silk Scroll -->
+      <path d="M258 554 L276 582 L264 594 L244 568 Z" fill="#43A9D4"/>
+      <path d="M314 554 L302 582 L314 592 L328 566 Z" fill="#43A9D4"/>
+      <rect x="272" y="572" width="46" height="18" rx="8" fill="#FF7457"/>
+      <circle cx="314" cy="581" r="7" fill="#FFC93C"/>
+      <circle cx="276" cy="584" r="8" fill="#FFF9EA"/>
+      <circle cx="302" cy="584" r="8" fill="#FFF9EA"/>
+      <!-- Head & Cap -->
+      <circle cx="287" cy="500" r="29" fill="#FFF9EA"/>
+      <path d="M258 494 C260 464 314 464 316 494 Z" fill="#43A9D4"/>
+      <circle cx="287" cy="466" r="6.5" fill="#FFC93C"/>
+      <ellipse cx="274" cy="508" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="302" cy="508" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+    </g>
+
+    <!-- 2. Zheng He (Left-Center) Gesturing Respectfully Toward the Trilingual Stele -->
+    <g id="char-zhenghe">
+      <rect x="396" y="650" width="20" height="48" rx="6" fill="#FFFDF6"/>
+      <rect x="428" y="650" width="20" height="48" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="406" cy="702" rx="15" ry="8" fill="#4A3527"/>
+      <ellipse cx="438" cy="702" rx="15" ry="8" fill="#4A3527"/>
+      <!-- Left Arm Resting Politely at Waist -->
+      <path d="M386 534 L368 576 L384 584 L400 546 Z" fill="#FF7457"/>
+      <circle cx="376" cy="582" r="9" fill="#FFF9EA"/>
+      <!-- Ming Red Official Robe -->
+      <path d="M382 524 C390 516 452 516 460 524 L472 656 L370 656 Z" fill="#FF7457"/>
+      <path d="M400 522 C408 540 434 540 442 522 Z" fill="#FFFDF6"/>
+      <rect x="376" y="582" width="90" height="14" rx="5" fill="#FFC93C"/>
+      <!-- Right Arm Extending Warmly Toward Stele -->
+      <path d="M448 536 L496 512 L504 530 L456 556 Z" fill="#FF7457"/>
+      <circle cx="504" cy="520" r="9.5" fill="#FFF9EA"/>
+      <!-- Head & Ming Winged Official Hat -->
+      <circle cx="421" cy="482" r="32" fill="#FFF9EA"/>
+      <ellipse cx="385" cy="458" rx="14" ry="6" fill="#4A3527"/>
+      <ellipse cx="457" cy="458" rx="14" ry="6" fill="#4A3527"/>
+      <path d="M391 470 C393 434 449 434 451 470 Z" fill="#4A3527"/>
+      <rect x="407" y="454" width="28" height="7" rx="3" fill="#FFC93C"/>
+      <ellipse cx="407" cy="492" rx="6" ry="3.5" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="435" cy="492" rx="6" ry="3.5" fill="#FF9E7A" stroke="none"/>
+    </g>
+
+    <!-- 3. Smiling Sri Lankan Buddhist Monk (Right-Center) Greeting with Palms Together -->
+    <g id="char-monk">
+      <rect x="742" y="652" width="18" height="48" rx="6" fill="#F6CE79"/>
+      <rect x="772" y="652" width="18" height="48" rx="6" fill="#F6CE79"/>
+      <ellipse cx="750" cy="704" rx="15" ry="8" fill="#B9702A"/>
+      <ellipse cx="780" cy="704" rx="15" ry="8" fill="#B9702A"/>
+      <path d="M726 530 C734 522 796 522 804 530 L814 656 L716 656 Z" fill="#FFC93C"/>
+      <path d="M736 528 L804 528 L812 634 L722 586 Z" fill="#FF7457"/>
+      <!-- Arms Folded in Warm Greeting (合十) -->
+      <path d="M726 558 L752 538 L764 556 L736 578 Z" fill="#FFC93C"/>
+      <path d="M804 558 L778 538 L766 556 L794 578 Z" fill="#FF7457"/>
+      <path d="M765 520 C773 528 773 546 765 552 C757 546 757 528 765 520 Z" fill="#F6CE79"/>
+      <circle cx="765" cy="486" r="32" fill="#F6CE79"/>
+      <ellipse cx="751" cy="494" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="779" cy="494" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+    </g>
+
+    <!-- 4. Welcoming Turbaned Local Elder/Merchant (Far Right — Multi-Faith Harmony!) -->
+    <g id="char-local">
+      <rect x="872" y="650" width="16" height="46" rx="6" fill="#FFFDF6"/>
+      <rect x="900" y="650" width="16" height="46" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="880" cy="700" rx="14" ry="7.5" fill="#B9702A"/>
+      <ellipse cx="908" cy="700" rx="14" ry="7.5" fill="#B9702A"/>
+      <!-- Arms Gesturing Warmly (Clean Air Between Monk & Elder!) -->
+      <path d="M862 556 L844 586 L856 596 L876 568 Z" fill="#6CC24A"/>
+      <circle cx="850" cy="592" r="8" fill="#F6CE79"/>
+      <path d="M862 544 C868 536 922 536 928 544 L936 654 L854 654 Z" fill="#6CC24A"/>
+      <rect x="858" y="594" width="74" height="12" rx="4" fill="#FFC93C"/>
+      <path d="M922 556 L952 530 L962 544 L930 572 Z" fill="#6CC24A"/>
+      <circle cx="958" cy="534" r="8.5" fill="#F6CE79"/>
+      <!-- Head & Festive White/Gold Turban -->
+      <circle cx="895" cy="506" r="28" fill="#F6CE79"/>
+      <ellipse cx="895" cy="478" rx="31" ry="15" fill="#FFFDF6"/>
+      <circle cx="895" cy="474" r="6" fill="#FF7457"/>
+      <ellipse cx="882" cy="514" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="908" cy="514" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+    </g>
   </g>
-  <g id="outline" fill="none" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M554 228 C558 214 570 214 574 224"/>
-    <path d="M626 228 C622 214 610 214 606 224"/>
-    <path d="M554 278 L626 278"/>
-    <path d="M554 294 L604 294"/>
-    <path d="M614 294 L626 294"/>
-    <path d="M554 310 L622 310"/>
-    <path d="M554 326 L592 326"/>
-    <path d="M548 346 L632 346"/>
-    <path d="M554 368 C564 360 574 376 584 368 C594 360 604 376 614 368 C620 364 624 366 626 368"/>
-    <path d="M554 390 C564 382 574 398 584 390 C594 382 604 398 614 390"/>
-    <path d="M554 412 C564 404 574 420 584 412 C594 404 604 420 614 412 C620 408 624 410 626 412"/>
-    <path d="M548 436 L632 436"/>
-    <circle cx="558" cy="462" r="2.5" fill="#5A402C"/>
-    <circle cx="578" cy="462" r="2.5" fill="#5A402C"/>
-    <circle cx="598" cy="462" r="2.5" fill="#5A402C"/>
-    <circle cx="618" cy="462" r="2.5" fill="#5A402C"/>
-    <circle cx="566" cy="488" r="2.5" fill="#5A402C"/>
-    <circle cx="586" cy="488" r="2.5" fill="#5A402C"/>
-    <circle cx="606" cy="488" r="2.5" fill="#5A402C"/>
-    <circle cx="624" cy="488" r="2.5" fill="#5A402C"/>
-    <circle cx="558" cy="514" r="2.5" fill="#5A402C"/>
-    <circle cx="578" cy="514" r="2.5" fill="#5A402C"/>
-    <circle cx="598" cy="514" r="2.5" fill="#5A402C"/>
-    <circle cx="296" cy="494" r="3" fill="#4A3527"/>
-    <circle cx="314" cy="494" r="3" fill="#4A3527"/>
-    <path d="M298 506 C303 512 311 512 316 506"/>
-    <circle cx="414" cy="478" r="3" fill="#4A3527"/>
-    <circle cx="434" cy="478" r="3" fill="#4A3527"/>
-    <path d="M416 492 C422 498 432 498 438 492"/>
-    <path d="M730 480 C734 475 740 475 744 480"/>
-    <path d="M754 480 C758 475 764 475 768 480"/>
-    <path d="M736 494 C743 501 753 501 760 494"/>
-    <circle cx="848" cy="514" r="2.8" fill="#4A3527"/>
-    <circle cx="866" cy="514" r="2.8" fill="#4A3527"/>
-    <path d="M849 526 C855 532 863 532 869 526"/>
+
+  <!-- ==================== 3. OUTLINE & DECORATIVE SCRIPT LINES (ZERO REAL TEXT!) ==================== -->
+  <g id="outline" fill="none" stroke="#5A402C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Distant Ship Sail Battens & Flying Gull -->
+    <path d="M78 320 L136 314" stroke-width="2.6"/>
+    <path d="M76 346 L134 342" stroke-width="2.6"/>
+    <path d="M188 158 C196 148 206 148 212 156 C218 148 228 148 236 158" stroke-width="3"/>
+
+    <!-- Stele Carved Cloud Scrolls Above Tablet -->
+    <path d="M554 226 C558 212 570 212 574 222"/>
+    <path d="M626 226 C622 212 610 212 606 222"/>
+
+    <!-- Section 1: Abstract Horizontal Stroke Marks (Evoking Hanzi — Zero Characters) -->
+    <path d="M552 280 L628 280" stroke-width="3.5"/>
+    <path d="M552 296 L604 296" stroke-width="3.5"/>
+    <path d="M614 296 L628 296" stroke-width="3.5"/>
+    <path d="M552 312 L622 312" stroke-width="3.5"/>
+    <path d="M552 328 L596 328" stroke-width="3.5"/>
+    <!-- Decorative Divider -->
+    <path d="M548 348 L632 348" stroke="#E3B472" stroke-width="3"/>
+    <!-- Section 2: Flowing Looping Curves (Evoking Tamil — Zero Characters) -->
+    <path d="M552 372 C562 362 572 380 582 372 C592 362 602 380 612 372 C620 366 624 370 628 372" stroke-width="3.5"/>
+    <path d="M552 396 C562 386 572 404 582 396 C592 386 602 404 612 396" stroke-width="3.5"/>
+    <path d="M552 420 C562 410 572 428 582 420 C592 410 602 428 612 420 C620 414 624 418 628 420" stroke-width="3.5"/>
+    <!-- Decorative Divider -->
+    <path d="M548 442 L632 442" stroke="#E3B472" stroke-width="3"/>
+    <!-- Section 3: Sweeping Arcs + Diacritic Dots (Evoking Persian — Zero Characters) -->
+    <path d="M556 468 C572 478 590 478 606 466" stroke-width="3.5"/>
+    <circle cx="578" cy="458" r="2.6" fill="#5A402C" stroke="none"/>
+    <circle cx="620" cy="466" r="2.6" fill="#5A402C" stroke="none"/>
+    <path d="M562 496 C578 506 602 506 624 494" stroke-width="3.5"/>
+    <circle cx="592" cy="486" r="2.6" fill="#5A402C" stroke="none"/>
+    <circle cx="604" cy="486" r="2.6" fill="#5A402C" stroke="none"/>
+    <path d="M556 524 C576 534 598 534 616 522" stroke-width="3.5"/>
+    <circle cx="584" cy="514" r="2.6" fill="#5A402C" stroke="none"/>
+
+    <!-- Temple Steps Detail -->
+    <path d="M944 546 L998 546" stroke-width="2.6"/>
+    <path d="M944 558 L998 558" stroke-width="2.6"/>
+
+    <!-- Character Faces -->
+    <!-- Sailor -->
+    <circle cx="280" cy="498" r="3" fill="#4A3527" stroke="none"/>
+    <circle cx="296" cy="498" r="3" fill="#4A3527" stroke="none"/>
+    <path d="M281 510 C286 516 294 516 299 510" stroke-width="3"/>
+    <!-- Zheng He -->
+    <circle cx="412" cy="480" r="3.2" fill="#4A3527" stroke="none"/>
+    <circle cx="430" cy="480" r="3.2" fill="#4A3527" stroke="none"/>
+    <path d="M414 494 C420 500 428 500 434 494" stroke-width="3"/>
+    <!-- Smiling Monk (Warm Crescent Eyes) -->
+    <path d="M748 482 C752 476 758 476 762 482" stroke-width="3"/>
+    <path d="M770 482 C774 476 780 476 784 482" stroke-width="3"/>
+    <path d="M754 496 C761 503 771 503 778 496" stroke-width="3"/>
+    <!-- Turbaned Elder -->
+    <circle cx="887" cy="504" r="3" fill="#4A3527" stroke="none"/>
+    <circle cx="903" cy="504" r="3" fill="#4A3527" stroke="none"/>
+    <path d="M888 516 C893 522 901 522 906 516" stroke-width="3"/>
   </g>
 </svg>

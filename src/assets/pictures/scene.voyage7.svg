@@ -1,98 +1,194 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <!-- ==================== 1. BACKDROP (Golden ChangLe Dawn Coast & Waiting 7th Voyage Fleet) ==================== -->
   <g id="backdrop">
-    <rect x="0" y="0" width="1200" height="390" fill="#FFF6E2"/>
-    <rect x="0" y="366" width="1200" height="190" fill="#43A9D4"/>
-    <path d="M620 512 C800 494 1000 524 1200 506 L1200 800 L620 800 Z" fill="#A6EBF5"/>
-    <path d="M0 446 C260 432 560 444 780 486 L740 536 L0 536 Z" fill="#B9E478"/>
-    <path d="M0 486 C320 474 680 488 886 558 L956 800 L0 800 Z" fill="#E3B472"/>
-    <path d="M0 504 C300 492 650 506 846 572 L912 800 L0 800 Z" fill="#F8D98D"/>
+    <!-- Warm Golden Dawn Sky -->
+    <rect x="0" y="0" width="1200" height="392" fill="#FFF9EA"/>
+    <!-- Warm Glowing Sun Halo Rings -->
+    <circle cx="1048" cy="148" r="70" fill="#FFF6E2"/>
+    <circle cx="1048" cy="148" r="50" fill="#F8D98D"/>
+
+    <!-- Peaceful Eastern Sea -->
+    <rect x="0" y="362" width="1200" height="194" fill="#43A9D4"/>
+    <path d="M620 508 C800 490 1000 522 1200 504 L1200 800 L620 800 Z" fill="#A6EBF5"/>
+    <!-- Golden Sunlight Reflections Rippling on the Sea -->
+    <rect x="1002" y="422" width="88" height="8" rx="4" fill="#FFC93C"/>
+    <rect x="1020" y="444" width="54" height="7" rx="3.5" fill="#FFC93C"/>
+
+    <!-- Coastal Meadow & Sunlit Sandy Cliff Overlooking Harbor -->
+    <path d="M0 444 C260 430 560 444 790 486 L748 538 L0 538 Z" fill="#B9E478"/>
+    <path d="M0 484 C320 472 680 488 892 558 L964 800 L0 800 Z" fill="#E3B472"/>
+    <path d="M0 502 C300 490 650 506 852 572 L918 800 L0 800 Z" fill="#F8D98D"/>
+    <!-- Foreground Ground Rim -->
+    <path d="M0 746 Q460 760 904 746 L918 800 L0 800 Z" fill="#E3B472"/>
+
+    <!-- Soft Ground-Contact Shadows -->
+    <ellipse cx="266" cy="708" rx="48" ry="11" fill="#E3B472"/>
+    <ellipse cx="446" cy="712" rx="58" ry="12" fill="#E3B472"/>
+    <ellipse cx="642" cy="672" rx="112" ry="16" fill="#E3B472"/>
   </g>
-  <g id="body" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="1042" cy="166" r="44" fill="#FFC93C"/>
-    <path d="M778 182 C758 182 746 168 748 152 C750 136 766 126 784 130 C794 114 816 114 832 122 C848 128 856 142 858 154 C874 154 886 164 886 174 C886 182 874 182 858 182 Z" fill="#FFFDF6"/>
-    <rect x="854" y="216" width="10" height="196" rx="4" fill="#B9702A"/>
-    <rect x="928" y="250" width="8" height="164" rx="4" fill="#B9702A"/>
-    <path d="M864 218 L904 228 L864 238 Z" fill="#FFC93C"/>
-    <path d="M804 248 L874 238 C890 284 888 338 870 382 L794 376 C780 334 784 284 804 248 Z" fill="#FF7457"/>
-    <path d="M896 276 L952 268 C964 306 962 348 948 384 L890 380 Z" fill="#FF7457"/>
-    <path d="M772 386 L844 402 L958 402 L992 376 C982 432 958 462 920 466 L818 466 C792 460 778 432 772 386 Z" fill="#B9702A"/>
-    <path d="M784 468 C816 452 854 454 884 468 C914 454 950 454 980 468 Z" fill="#FFFDF6"/>
-    <rect x="1062" y="270" width="7" height="114" rx="3" fill="#B9702A"/>
-    <path d="M1032 290 L1076 284 C1086 312 1084 344 1074 372 L1026 368 Z" fill="#FF7457"/>
-    <path d="M1016 372 L1114 372 L1102 404 L1028 404 Z" fill="#B9702A"/>
-    <path d="M1022 406 C1048 396 1082 396 1108 406 Z" fill="#FFFDF6"/>
-    <path d="M86 588 C86 534 142 512 198 532 C238 546 254 574 246 598 L94 598 Z" fill="#E3B472"/>
-    <path d="M168 604 C168 568 214 554 252 570 C276 580 282 598 274 612 L174 612 Z" fill="#B58748"/>
-    <path d="M138 552 C122 456 138 344 188 264 L298 228 L306 248 L210 286 C172 356 162 454 178 552 Z" fill="#B9702A"/>
-    <path d="M174 334 L108 292 L118 274 L186 314 Z" fill="#B9702A"/>
-    <ellipse cx="144" cy="252" rx="56" ry="30" fill="#3E7A22"/>
-    <ellipse cx="238" cy="182" rx="78" ry="38" fill="#3E7A22"/>
-    <ellipse cx="332" cy="218" rx="68" ry="32" fill="#3E7A22"/>
-    <ellipse cx="136" cy="264" rx="52" ry="26" fill="#6CC24A"/>
-    <ellipse cx="228" cy="196" rx="74" ry="34" fill="#6CC24A"/>
-    <ellipse cx="324" cy="230" rx="64" ry="28" fill="#6CC24A"/>
-    <rect x="504" y="626" width="202" height="40" rx="10" fill="#B58748"/>
-    <path d="M518 626 C526 594 550 588 605 588 C660 588 684 594 692 626 Z" fill="#E3B472"/>
-    <path d="M530 590 L530 260 C530 188 680 188 680 260 L680 590 Z" fill="#F8D98D"/>
-    <path d="M658 212 C672 224 680 240 680 260 L680 590 L660 590 L660 260 C660 240 659 224 658 212 Z" fill="#E3B472" stroke="none"/>
-    <path d="M530 590 L530 260 C530 188 680 188 680 260 L680 590 Z" fill="none"/>
-    <rect x="550" y="268" width="110" height="302" rx="10" fill="#FFF9EA"/>
-    <circle cx="605" cy="230" r="16" fill="#FFC93C"/>
-    <rect x="248" y="646" width="16" height="48" rx="6" fill="#FFFDF6"/>
-    <rect x="278" y="646" width="16" height="48" rx="6" fill="#FFFDF6"/>
-    <ellipse cx="256" cy="698" rx="13" ry="7" fill="#4A3527"/>
-    <ellipse cx="286" cy="698" rx="13" ry="7" fill="#4A3527"/>
-    <path d="M234 544 L308 544 L316 652 L226 652 Z" fill="#43A9D4"/>
-    <rect x="232" y="594" width="78" height="12" rx="4" fill="#FFFDF6"/>
-    <rect x="256" y="564" width="66" height="20" rx="8" fill="#FFC93C"/>
-    <circle cx="318" cy="574" r="8" fill="#FFF9EA"/>
-    <circle cx="272" cy="578" r="9" fill="#FFF9EA"/>
-    <circle cx="272" cy="502" r="28" fill="#FFF9EA"/>
-    <path d="M244 496 C246 468 298 468 300 496 Z" fill="#43A9D4"/>
-    <rect x="394" y="652" width="22" height="48" rx="6" fill="#FFFDF6"/>
-    <rect x="434" y="652" width="22" height="48" rx="6" fill="#FFFDF6"/>
-    <ellipse cx="406" cy="704" rx="16" ry="8" fill="#4A3527"/>
-    <ellipse cx="446" cy="704" rx="16" ry="8" fill="#4A3527"/>
-    <path d="M388 504 L478 508 L484 658 L372 658 Z" fill="#FF7457"/>
-    <path d="M386 578 L480 582 L478 596 L384 592 Z" fill="#FFC93C"/>
-    <path d="M466 516 L526 456 L540 470 L480 534 Z" fill="#FF7457"/>
-    <rect x="530" y="446" width="38" height="10" rx="4" fill="#B9C9DA"/>
-    <circle cx="528" cy="456" r="10" fill="#FFF9EA"/>
-    <circle cx="452" cy="462" r="34" fill="#FFF9EA"/>
-    <ellipse cx="414" cy="436" rx="14" ry="6" fill="#4A3527"/>
-    <path d="M420 450 C422 412 480 412 484 448 Z" fill="#4A3527"/>
-    <rect x="444" y="432" width="28" height="8" rx="3" fill="#FFC93C"/>
-    <path d="M454 452 L478 448 L478 456 L454 458 Z" fill="#FFFDF6" stroke="none"/>
-    <path d="M448 482 C466 480 486 486 490 508 C494 534 484 566 468 580 C452 568 444 538 448 482 Z" fill="#FFFDF6"/>
-    <path d="M432 528 L498 494 L508 514 L442 552 Z" fill="#E9553B"/>
-    <circle cx="506" cy="502" r="10" fill="#FFF9EA"/>
-    <rect x="506" y="466" width="8" height="42" rx="3" fill="#E3B472"/>
-    <rect x="494" y="454" width="32" height="18" rx="5" fill="#B9702A"/>
-    <circle cx="572" cy="436" r="4" fill="#FFC93C" stroke="none"/>
-    <circle cx="580" cy="464" r="3.5" fill="#FFC93C" stroke="none"/>
-    <ellipse cx="282" cy="508" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
-    <ellipse cx="460" cy="472" rx="6" ry="3.5" fill="#FF9E7A" stroke="none"/>
+
+  <!-- ==================== 2. BODY (Coastal Pine, Fleet at Sea, ChangLe Stele, Elderly Zheng He & Record-Keeping Sailor) ==================== -->
+  <g id="body" stroke="#5A402C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Golden Rising Sun & Soft Clouds -->
+    <circle cx="1048" cy="148" r="38" fill="#FFC93C"/>
+    <path d="M748 176 C730 176 718 164 720 148 C722 134 736 126 752 130 C762 116 782 116 798 124 C812 130 820 142 822 154 C836 154 846 162 846 170 C846 176 836 176 822 176 Z" fill="#FFFDF6"/>
+    <path d="M468 152 C454 152 444 142 446 132 C448 122 458 116 470 118 C478 108 494 108 506 116 C516 122 522 130 524 138 C534 138 542 144 542 148 C542 152 534 152 524 152 Z" fill="#FFFDF6"/>
+
+    <!-- Two Waiting Ming Treasure Ships on the Sparkling Bay (Ready for the 7th Voyage!) -->
+    <g id="fleet-ships">
+      <!-- Lead Treasure Ship -->
+      <path d="M870 242 L808 386" fill="none" stroke-width="2.4"/>
+      <rect x="868" y="212" width="10" height="196" rx="4" fill="#B9702A"/>
+      <rect x="942" y="246" width="8" height="164" rx="4" fill="#B9702A"/>
+      <path d="M878 214 L920 224 L878 234 Z" fill="#FFC93C"/>
+      <path d="M818 244 L888 234 C904 280 902 334 884 378 L808 372 C794 330 798 280 818 244 Z" fill="#FF7457"/>
+      <path d="M910 272 L966 264 C978 302 976 344 962 380 L904 376 Z" fill="#FF7457"/>
+      <path d="M786 382 L858 398 L972 398 L1006 372 C996 428 972 458 934 462 L832 462 C806 456 792 428 786 382 Z" fill="#B9702A"/>
+      <path d="M798 464 C830 448 868 450 898 464 C928 450 964 450 994 464 Z" fill="#FFFDF6"/>
+
+      <!-- Companion Distant Ship -->
+      <rect x="1078" y="274" width="7" height="110" rx="3" fill="#B9702A"/>
+      <path d="M1085 276 L1106 282 L1085 288 Z" fill="#FFC93C"/>
+      <path d="M1048 292 L1092 286 C1102 314 1100 346 1090 374 L1042 370 Z" fill="#FF7457"/>
+      <path d="M1032 374 L1128 374 L1116 404 L1044 404 Z" fill="#B9702A"/>
+      <path d="M1038 406 C1064 396 1098 396 1122 406 Z" fill="#FFFDF6"/>
+    </g>
+
+    <!-- ===== LEFT: SCULPTED COASTAL PINE TREE (海边迎客松 — Lush Layered Cloud Foliage!) ===== -->
+    <g id="coastal-pine">
+      <!-- Coastal Boulders & Grass -->
+      <path d="M62 596 C62 544 114 520 172 538 C210 550 226 576 220 604 L68 604 Z" fill="#E3B472"/>
+      <path d="M144 612 C144 576 188 562 224 578 C248 588 254 606 246 618 L150 618 Z" fill="#B58748"/>
+      <!-- Graceful Curving Pine Trunk & Branches -->
+      <path d="M118 558 C100 462 116 350 168 268 L286 226 L296 248 L192 290 C152 360 142 458 158 558 Z" fill="#B9702A"/>
+      <path d="M154 338 L88 294 L100 276 L168 318 Z" fill="#B9702A"/>
+      <!-- Scalloped Cloud-Like Pine Canopies (Dark Underside + Bright Sunlit Crown!) -->
+      <path d="M64 282 C54 260 76 236 106 242 C118 220 156 220 172 240 C196 238 214 258 202 280 C186 296 80 296 64 282 Z" fill="#3E7A22"/>
+      <path d="M74 270 C68 252 88 234 114 240 C128 222 160 224 172 242 C192 242 204 256 196 270 C178 282 88 282 74 270 Z" fill="#6CC24A"/>
+
+      <path d="M138 222 C126 192 154 164 192 170 C212 144 264 144 284 170 C318 168 340 194 326 220 C306 240 156 240 138 222 Z" fill="#3E7A22"/>
+      <path d="M150 208 C142 184 166 162 200 168 C218 148 262 148 280 170 C308 170 326 190 316 208 C296 224 166 224 150 208 Z" fill="#6CC24A"/>
+
+      <path d="M254 256 C244 234 268 210 298 216 C314 194 356 194 374 216 C400 214 416 234 404 254 C386 270 270 270 254 256 Z" fill="#3E7A22"/>
+      <path d="M266 244 C260 226 280 208 306 214 C322 198 356 198 370 216 C392 216 404 230 396 244 C378 256 280 256 266 244 Z" fill="#6CC24A"/>
+    </g>
+
+    <!-- ===== CENTER-RIGHT HERO: CHANGLE COMMEMORATIVE STELE (天妃灵应之记碑) ===== -->
+    <g id="changle-stele">
+      <rect x="542" y="628" width="202" height="40" rx="10" fill="#B58748"/>
+      <path d="M556 628 C564 596 588 590 643 590 C698 590 722 596 730 628 Z" fill="#E3B472"/>
+      <path d="M568 592 L568 258 C568 186 718 186 718 258 L718 592 Z" fill="#F8D98D"/>
+      <path d="M696 210 C710 222 718 238 718 258 L718 592 L698 592 L698 258 C698 238 697 222 696 210 Z" fill="#E3B472" stroke="none"/>
+      <path d="M568 592 L568 258 C568 186 718 186 718 258 L718 592 Z" fill="none"/>
+      <rect x="588" y="266" width="110" height="304" rx="10" fill="#FFF9EA"/>
+      <circle cx="643" cy="228" r="16" fill="#FFC93C"/>
+    </g>
+
+    <!-- ===== FOREGROUND CHARACTERS: RECORD-KEEPING SAILOR + WHITE-BEARDED ELDERLY ZHENG HE ===== -->
+    <!-- 1. Young Ming Sailor Assistant Holding Unrolled Voyage Record Scroll with Both Hands! -->
+    <g id="char-assistant">
+      <rect x="242" y="650" width="16" height="48" rx="6" fill="#FFFDF6"/>
+      <rect x="272" y="650" width="16" height="48" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="250" cy="702" rx="14" ry="7.5" fill="#4A3527"/>
+      <ellipse cx="280" cy="702" rx="14" ry="7.5" fill="#4A3527"/>
+      <path d="M232 548 C238 540 294 540 300 548 L308 654 L224 654 Z" fill="#43A9D4"/>
+      <path d="M248 544 C256 558 274 558 282 544 Z" fill="#FFFDF6"/>
+      <rect x="228" y="598" width="76" height="12" rx="4" fill="#FFC93C"/>
+      <!-- Both Arms Holding Unrolled Voyage Record Scroll Open Toward Zheng He -->
+      <path d="M234 560 L254 584 L242 596 L222 572 Z" fill="#43A9D4"/>
+      <path d="M294 558 L314 580 L302 592 L282 570 Z" fill="#43A9D4"/>
+      <rect x="252" y="564" width="60" height="42" rx="4" fill="#FFFDF6"/>
+      <rect x="248" y="560" width="8" height="50" rx="3" fill="#B9702A"/>
+      <rect x="308" y="560" width="8" height="50" rx="3" fill="#B9702A"/>
+      <circle cx="252" cy="586" r="8" fill="#FFF9EA"/>
+      <circle cx="310" cy="584" r="8" fill="#FFF9EA"/>
+      <!-- Head & Ming Sailor Cap -->
+      <circle cx="266" cy="506" r="28" fill="#FFF9EA"/>
+      <path d="M238 500 C240 472 292 472 294 500 Z" fill="#43A9D4"/>
+      <circle cx="266" cy="474" r="6" fill="#FFC93C"/>
+      <ellipse cx="254" cy="514" rx="5.5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="280" cy="514" rx="5.5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+    </g>
+
+    <!-- 2. Elderly White-Bearded Zheng He (60+ Years Old) Carving His Voyages Into Stone! -->
+    <g id="char-elder-zhenghe">
+      <rect x="412" y="654" width="22" height="48" rx="6" fill="#FFFDF6"/>
+      <rect x="450" y="654" width="22" height="48" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="424" cy="706" rx="16" ry="8" fill="#4A3527"/>
+      <ellipse cx="462" cy="706" rx="16" ry="8" fill="#4A3527"/>
+
+      <!-- Left Arm Reaching Forward Holding Stone Chisel Against the Stele -->
+      <path d="M474 522 L538 470 L550 484 L488 540 Z" fill="#FF7457"/>
+      <!-- Chisel Pointing Cleanly at the Tablet Surface -->
+      <path d="M542 464 L596 444 L600 452 L546 474 Z" fill="#B9C9DA"/>
+      <circle cx="544" cy="472" r="9.5" fill="#FFF9EA"/>
+
+      <!-- Crimson Ming Official Robe (Gently Leaning Forward in Focus) -->
+      <path d="M402 516 C410 506 482 508 490 518 L498 658 L386 658 Z" fill="#FF7457"/>
+      <path d="M424 514 C434 532 458 532 468 514 Z" fill="#FFFDF6"/>
+      <rect x="398" y="582" width="96" height="14" rx="5" fill="#FFC93C"/>
+
+      <!-- Right Arm Raised Slightly Holding Wooden Carving Mallet (Clean Separation From Chisel!) -->
+      <path d="M436 538 L504 516 L512 534 L446 558 Z" fill="#E9553B"/>
+      <path d="M510 520 L534 484 L542 489 L518 525 Z" fill="#E3B472"/>
+      <path d="M524 470 L554 490 L544 504 L514 484 Z" fill="#B9702A"/>
+      <circle cx="512" cy="524" r="9.5" fill="#FFF9EA"/>
+
+      <!-- Dignified Elderly Head, Winged Official Cap & Flowing Soft White Beard -->
+      <circle cx="458" cy="468" r="33" fill="#FFF9EA"/>
+      <ellipse cx="422" cy="442" rx="14" ry="6" fill="#4A3527"/>
+      <ellipse cx="494" cy="442" rx="14" ry="6" fill="#4A3527"/>
+      <path d="M426 456 C428 418 488 418 490 456 Z" fill="#4A3527"/>
+      <rect x="444" y="438" width="28" height="8" rx="3" fill="#FFC93C"/>
+      <!-- Flowing Soft White Beard (Natural Under-Chin Placement!) -->
+      <path d="M446 492 C458 496 476 494 486 488 C492 512 486 544 468 560 C450 546 442 518 446 492 Z" fill="#FFFDF6"/>
+      <ellipse cx="468" cy="478" rx="5.5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+
+      <!-- Glowing Golden Stone-Carving Sparks Right Where Chisel Meets Tablet! -->
+      <path d="M604 432 L608 440 L616 444 L608 448 L604 456 L600 448 L592 444 L600 440 Z" fill="#FFC93C" stroke-width="2"/>
+      <circle cx="614" cy="462" r="4" fill="#FFC93C" stroke="none"/>
+    </g>
   </g>
-  <g id="outline" fill="none" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M568 236 C574 222 586 222 590 232"/>
-    <path d="M642 236 C636 222 624 222 620 232"/>
-    <path d="M568 292 L642 292"/>
-    <path d="M568 316 L632 316"/>
-    <path d="M568 340 L642 340"/>
-    <path d="M568 364 L618 364"/>
-    <path d="M568 388 L642 388"/>
-    <path d="M568 412 L636 412"/>
-    <path d="M568 436 L642 436"/>
-    <path d="M568 452 L612 452" stroke-width="5"/>
-    <path d="M792 292 L882 284"/>
-    <path d="M788 334 L880 328"/>
-    <path d="M916 146 C924 136 934 136 940 144 C946 136 956 136 964 146"/>
-    <path d="M956 166 C962 158 970 158 975 164 C980 158 988 158 994 166"/>
-    <path d="M454 450 L478 446"/>
-    <circle cx="468" cy="462" r="3" fill="#4A3527"/>
-    <path d="M462 476 C468 481 476 480 480 475"/>
-    <circle cx="268" cy="500" r="2.8" fill="#4A3527"/>
-    <circle cx="284" cy="500" r="2.8" fill="#4A3527"/>
-    <path d="M269 512 C274 517 282 517 287 512"/>
+
+  <!-- ==================== 3. OUTLINE & EXPRESSIVE DETAILS ==================== -->
+  <g id="outline" fill="none" stroke="#5A402C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Stele Carved Cloud Scrolls & Abstract Engraved Lines (ZERO Real Text!) -->
+    <path d="M606 234 C612 220 624 220 628 230"/>
+    <path d="M680 234 C674 220 662 220 658 230"/>
+    <path d="M606 290 L680 290" stroke-width="3.5"/>
+    <path d="M606 314 L670 314" stroke-width="3.5"/>
+    <path d="M606 338 L680 338" stroke-width="3.5"/>
+    <path d="M606 362 L656 362" stroke-width="3.5"/>
+    <path d="M606 386 L680 386" stroke-width="3.5"/>
+    <path d="M606 410 L674 410" stroke-width="3.5"/>
+    <path d="M606 434 L680 434" stroke-width="3.5"/>
+    <path d="M606 456 L646 456" stroke-width="4.5"/>
+
+    <!-- Assistant's Unrolled Scroll Lines (Abstract Record Marks — Zero Text!) -->
+    <path d="M266 576 L298 576" stroke-width="2.4"/>
+    <path d="M266 586 L294 586" stroke-width="2.4"/>
+    <path d="M266 596 L296 596" stroke-width="2.4"/>
+
+    <!-- Waiting Ship Sail Battens -->
+    <path d="M806 288 L896 280" stroke-width="3"/>
+    <path d="M802 330 L894 324" stroke-width="3"/>
+
+    <!-- Soaring Coastal Seagulls -->
+    <path d="M896 138 C904 128 914 128 920 136 C926 128 936 128 944 138" stroke-width="3.2"/>
+    <path d="M944 162 C950 154 958 154 963 160 C968 154 976 154 982 162" stroke-width="2.8"/>
+    <path d="M858 170 C864 164 870 164 874 168 C878 164 884 164 890 170" stroke-width="2.6"/>
+
+    <!-- Character Expressions -->
+    <!-- Elderly Zheng He (Silver-White Eyebrow + Gentle Wise Smile) -->
+    <path d="M460 456 L484 452" stroke="#FFFDF6" stroke-width="5"/>
+    <path d="M460 456 L484 452" stroke-width="2"/>
+    <circle cx="474" cy="466" r="3" fill="#4A3527" stroke="none"/>
+    <path d="M468 480 C474 485 480 484 484 479" stroke-width="2.8"/>
+
+    <!-- Young Sailor Assistant -->
+    <circle cx="262" cy="504" r="2.8" fill="#4A3527" stroke="none"/>
+    <circle cx="278" cy="504" r="2.8" fill="#4A3527" stroke="none"/>
+    <path d="M263 516 C268 522 274 522 279 516" stroke-width="2.8"/>
   </g>
 </svg>

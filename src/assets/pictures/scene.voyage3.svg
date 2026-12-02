@@ -1,141 +1,284 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <!-- ==================== 1. BACKDROP (Malacca Harbor & Overseas Base Grounds) ==================== -->
   <g id="backdrop">
-    <rect x="0" y="0" width="1200" height="330" fill="#FFF9EA"/>
-    <rect x="0" y="292" width="1200" height="90" fill="#43A9D4"/>
-    <path d="M0 356 C220 342 440 368 680 354 C900 342 1060 360 1200 350 L1200 440 L0 440 Z" fill="#A6EBF5"/>
-    <path d="M0 422 C280 398 920 398 1200 424 L1200 480 L0 480 Z" fill="#B9E478"/>
-    <path d="M0 452 C320 434 880 434 1200 452 L1200 800 L0 800 Z" fill="#F8D98D"/>
-    <path d="M530 540 L690 540 L790 800 L430 800 Z" fill="#E3B472"/>
+    <!-- Sunny Morning Sky -->
+    <rect x="0" y="0" width="1200" height="328" fill="#FFF9EA"/>
+    <!-- Warm Sun -->
+    <circle cx="1054" cy="116" r="46" fill="#FFF6E2"/>
+    <circle cx="1054" cy="116" r="30" fill="#FFC93C"/>
+
+    <!-- Malacca Strait Deep & Shallow Sea -->
+    <rect x="0" y="294" width="1200" height="96" fill="#43A9D4"/>
+    <path d="M0 360 C220 346 440 374 680 358 C900 344 1060 364 1200 354 L1200 446 L0 446 Z" fill="#A6EBF5"/>
+
+    <!-- Tropical Shoreline & Sunlit Sandy Base Plaza -->
+    <path d="M0 422 C280 398 920 398 1200 424 L1200 492 L0 492 Z" fill="#B9E478"/>
+    <path d="M0 456 C320 436 880 436 1200 456 L1200 800 L0 800 Z" fill="#F8D98D"/>
+    <!-- Warm Paved Approach Road Out From the Main Gate -->
+    <path d="M524 534 L696 534 L810 800 L410 800 Z" fill="#E3B472"/>
+    <!-- Stepping Stones on Approach Path -->
+    <ellipse cx="610" cy="614" rx="44" ry="10" fill="#F8D98D"/>
+    <ellipse cx="610" cy="686" rx="54" ry="11" fill="#F8D98D"/>
+    <ellipse cx="610" cy="756" rx="64" ry="12" fill="#F8D98D"/>
+    <!-- Foreground Ground Shadow Rim -->
+    <path d="M0 748 Q600 764 1200 748 L1200 800 L0 800 Z" fill="#E3B472"/>
+
+    <!-- Soft Ground-Contact Shadows Under Characters & Crates -->
+    <ellipse cx="176" cy="642" rx="72" ry="13" fill="#E3B472"/>
+    <ellipse cx="386" cy="708" rx="54" ry="12" fill="#E3B472"/>
+    <ellipse cx="606" cy="706" rx="52" ry="12" fill="#D9A521"/>
+    <ellipse cx="834" cy="708" rx="54" ry="12" fill="#E3B472"/>
+    <ellipse cx="1028" cy="704" rx="48" ry="11" fill="#E3B472"/>
   </g>
-  <g id="body" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M402 168 C384 168 372 156 374 140 C376 126 390 118 406 122 C416 110 436 110 450 118 C464 124 470 136 472 146 C486 146 496 154 496 164 C496 168 486 168 472 168 Z" fill="#FFFDF6"/>
-    <path d="M896 174 C878 174 866 162 868 146 C870 132 884 124 900 128 C910 116 930 116 944 124 C958 130 964 142 966 152 C980 152 990 160 990 168 C990 174 980 174 966 174 Z" fill="#FFFDF6"/>
-    <rect x="176" y="134" width="10" height="210" rx="4" fill="#B9702A"/>
-    <rect x="242" y="172" width="8" height="172" rx="4" fill="#B9702A"/>
-    <path d="M186 136 L228 146 L186 156 Z" fill="#FFC93C"/>
-    <path d="M124 168 L196 158 C210 206 208 262 192 308 L114 302 C100 258 104 206 124 168 Z" fill="#FF7457"/>
-    <path d="M208 198 L266 190 C278 230 276 274 262 312 L202 308 Z" fill="#FF7457"/>
-    <path d="M92 314 L164 330 L272 330 L306 306 C296 364 272 394 236 398 L138 398 C112 392 98 362 92 314 Z" fill="#B9702A"/>
-    <path d="M104 398 C134 384 168 386 196 398 C224 386 258 386 288 398 Z" fill="#FFFDF6"/>
-    <rect x="284" y="348" width="652" height="92" rx="8" fill="#B58748"/>
-    <rect x="348" y="352" width="136" height="118" fill="#FFF6E2"/>
-    <path d="M332 358 L416 292 L500 358 Z" fill="#FF7457"/>
-    <rect x="394" y="394" width="44" height="76" rx="4" fill="#B9702A"/>
-    <rect x="736" y="352" width="136" height="118" fill="#FFF6E2"/>
-    <path d="M720 358 L804 292 L888 358 Z" fill="#FF7457"/>
-    <rect x="782" y="394" width="44" height="76" rx="4" fill="#B9702A"/>
-    <rect x="524" y="346" width="172" height="150" fill="#E3B472"/>
-    <rect x="532" y="346" width="18" height="150" fill="#B9702A"/>
-    <rect x="670" y="346" width="18" height="150" fill="#B9702A"/>
-    <path d="M582 496 L582 412 C582 388 638 388 638 412 L638 496 Z" fill="#4A3527"/>
-    <path d="M494 352 C518 344 536 330 548 318 L672 318 C684 330 702 344 726 352 Z" fill="#FF7457"/>
-    <rect x="542" y="218" width="136" height="100" fill="#FFF9EA"/>
-    <rect x="546" y="218" width="14" height="100" fill="#B9702A"/>
-    <rect x="660" y="218" width="14" height="100" fill="#B9702A"/>
+
+  <!-- ==================== 2. BODY (Harbor Treasure Ship, Palisade Fort, Drum Tower, Porters & Local Guard) ==================== -->
+  <g id="body" stroke="#5A402C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Fluffy Clouds -->
+    <path d="M388 164 C370 164 358 152 360 138 C362 124 376 116 392 120 C402 108 422 108 436 116 C450 122 456 134 458 144 C472 144 482 152 482 160 C482 164 472 164 458 164 Z" fill="#FFFDF6"/>
+    <path d="M846 170 C828 170 816 158 818 144 C820 130 834 122 850 126 C860 114 880 114 894 122 C908 128 914 140 916 150 C930 150 940 158 940 166 C940 170 930 170 916 170 Z" fill="#FFFDF6"/>
+
+    <!-- Anchored Ming Treasure Ship on Left Sea (Sitting Properly in the Water!) -->
+    <g id="harbor-ship">
+      <rect x="150" y="138" width="10" height="202" rx="4" fill="#B9702A"/>
+      <rect x="216" y="176" width="8" height="164" rx="4" fill="#B9702A"/>
+      <path d="M160 140 L204 150 L160 160 Z" fill="#FFC93C"/>
+      <path d="M98 172 L172 162 C186 210 184 264 168 308 L90 302 C76 260 80 210 98 172 Z" fill="#FF7457"/>
+      <path d="M182 200 L240 192 C252 232 250 274 236 312 L176 308 Z" fill="#FF7457"/>
+      <path d="M68 314 L140 330 L248 330 L282 306 C272 362 248 390 212 394 L114 394 C88 388 74 360 68 314 Z" fill="#B9702A"/>
+      <path d="M78 394 C108 380 144 382 172 394 C200 382 234 382 264 394 Z" fill="#FFFDF6"/>
+    </g>
+
+    <!-- Lush Tropical Palm Tree Framing Far Right Behind Fort -->
+    <path d="M1076 476 C1082 406 1076 336 1058 272 L1074 268 C1094 334 1100 404 1094 476 Z" fill="#B9702A"/>
+    <path d="M1066 268 C1038 232 1002 228 982 254 C1010 256 1036 262 1062 274 Z" fill="#3E7A22"/>
+    <path d="M1070 268 C1102 230 1138 230 1158 258 C1130 260 1102 266 1074 274 Z" fill="#3E7A22"/>
+    <path d="M1064 272 C1024 256 992 272 984 304 C1012 294 1040 286 1066 278 Z" fill="#6CC24A"/>
+    <path d="M1072 272 C1110 258 1144 274 1152 308 C1126 296 1098 286 1072 278 Z" fill="#6CC24A"/>
+
+    <!-- ===== MALACCA OVERSEAS BASE (官厂: Warehouses + Drum Tower + Wooden Palisade) ===== -->
+    <!-- Back Courtyard Wall & Warehouses (官仓) -->
+    <rect x="278" y="362" width="664" height="84" rx="8" fill="#B58748"/>
+    <!-- Left Warehouse -->
+    <rect x="336" y="348" width="144" height="122" fill="#FFF6E2"/>
+    <path d="M320 356 L408 288 L496 356 Z" fill="#FF7457"/>
+    <rect x="386" y="394" width="44" height="76" rx="4" fill="#B9702A"/>
+    <!-- Right Warehouse -->
+    <rect x="740" y="348" width="144" height="122" fill="#FFF6E2"/>
+    <path d="M724 356 L812 288 L900 356 Z" fill="#FF7457"/>
+    <rect x="790" y="394" width="44" height="76" rx="4" fill="#B9702A"/>
+
+    <!-- Center 2-Story Ming Drum Tower (更鼓楼) -->
+    <rect x="524" y="344" width="172" height="156" fill="#E3B472"/>
+    <rect x="532" y="344" width="18" height="156" fill="#B9702A"/>
+    <rect x="670" y="344" width="18" height="156" fill="#B9702A"/>
+    <path d="M582 500 L582 414 C582 390 638 390 638 414 L638 500 Z" fill="#4A3527"/>
+    <!-- Lower Upturned Coral Eave -->
+    <path d="M490 352 C516 344 536 328 548 316 L672 316 C684 328 704 344 730 352 Z" fill="#FF7457"/>
+    <!-- Upper Drum Pavilion -->
+    <rect x="542" y="216" width="136" height="102" fill="#FFF9EA"/>
+    <rect x="546" y="216" width="14" height="102" fill="#B9702A"/>
+    <rect x="660" y="216" width="14" height="102" fill="#B9702A"/>
     <rect x="542" y="296" width="136" height="22" fill="#E3B472"/>
-    <ellipse cx="622" cy="262" rx="34" ry="30" fill="#D9A521"/>
-    <circle cx="610" cy="262" r="30" fill="#FFC93C"/>
-    <circle cx="610" cy="262" r="18" fill="#FFF9EA"/>
-    <path d="M492 224 C522 214 544 192 562 168 L658 168 C676 192 698 214 728 224 Z" fill="#FF7457"/>
-    <rect x="598" y="148" width="24" height="20" rx="4" fill="#FFC93C"/>
-    <circle cx="610" cy="140" r="8" fill="#FFC93C"/>
+    <!-- Big Hanging Timekeeping Drum (报时大鼓) -->
+    <ellipse cx="622" cy="260" rx="34" ry="29" fill="#D9A521"/>
+    <circle cx="608" cy="260" r="29" fill="#FFC93C"/>
+    <circle cx="608" cy="260" r="18" fill="#FFF9EA"/>
+    <!-- Upper Sweeping Coral Roof & Golden Finial -->
+    <path d="M488 222 C518 212 542 190 560 166 L660 166 C678 190 702 212 732 222 Z" fill="#FF7457"/>
+    <rect x="598" y="146" width="24" height="20" rx="4" fill="#FFC93C"/>
+    <circle cx="610" cy="138" r="8" fill="#FFC93C"/>
+
+    <!-- Stacked Cargo Inside Courtyard Peeking Above Palisade -->
     <rect x="448" y="446" width="44" height="38" rx="4" fill="#E3B472"/>
-    <rect x="468" y="416" width="38" height="32" rx="4" fill="#FFC93C"/>
+    <rect x="466" y="416" width="38" height="32" rx="4" fill="#FFC93C"/>
     <rect x="728" y="446" width="46" height="38" rx="4" fill="#E3B472"/>
     <rect x="738" y="414" width="38" height="34" rx="4" fill="#FF7457"/>
-    <path d="M228 534 L228 424 C228 410 256 410 256 424 L256 540 Z" fill="#B9702A"/>
-    <path d="M256 540 L256 430 C256 416 284 416 284 430 L284 546 Z" fill="#B58748"/>
-    <path d="M284 546 L284 436 C284 422 312 422 312 436 L312 550 Z" fill="#B9702A"/>
-    <path d="M312 550 L312 440 C312 426 340 426 340 440 L340 554 Z" fill="#B58748"/>
-    <path d="M340 554 L340 444 C340 430 368 430 368 444 L368 558 Z" fill="#B9702A"/>
-    <path d="M368 558 L368 446 C368 432 396 432 396 446 L396 560 Z" fill="#B58748"/>
-    <path d="M396 560 L396 448 C396 434 424 434 424 448 L424 562 Z" fill="#B9702A"/>
-    <path d="M424 562 L424 448 C424 434 452 434 452 448 L452 562 Z" fill="#B58748"/>
-    <path d="M452 562 L452 448 C452 434 480 434 480 448 L480 562 Z" fill="#B9702A"/>
-    <path d="M480 562 L480 448 C480 434 508 434 508 448 L508 562 Z" fill="#B58748"/>
-    <rect x="226" y="486" width="286" height="14" rx="4" fill="#E3B472"/>
-    <path d="M712 562 L712 448 C712 434 740 434 740 448 L740 562 Z" fill="#B58748"/>
-    <path d="M740 562 L740 448 C740 434 768 434 768 448 L768 562 Z" fill="#B9702A"/>
-    <path d="M768 562 L768 448 C768 434 796 434 796 448 L796 562 Z" fill="#B58748"/>
-    <path d="M796 562 L796 448 C796 434 824 434 824 448 L824 560 Z" fill="#B9702A"/>
-    <path d="M824 560 L824 446 C824 432 852 432 852 446 L852 558 Z" fill="#B58748"/>
-    <path d="M852 558 L852 444 C852 430 880 430 880 444 L880 554 Z" fill="#B9702A"/>
-    <path d="M880 554 L880 440 C880 426 908 426 908 440 L908 550 Z" fill="#B58748"/>
-    <path d="M908 550 L908 436 C908 422 936 422 936 436 L936 546 Z" fill="#B9702A"/>
-    <path d="M936 546 L936 430 C936 416 964 416 964 430 L964 540 Z" fill="#B58748"/>
-    <path d="M964 540 L964 424 C964 410 992 410 992 424 L992 534 Z" fill="#B9702A"/>
-    <rect x="708" y="486" width="286" height="14" rx="4" fill="#E3B472"/>
-    <rect x="508" y="418" width="24" height="150" rx="6" fill="#B9702A"/>
-    <rect x="688" y="418" width="24" height="150" rx="6" fill="#B9702A"/>
-    <path d="M490 426 L730 426 L710 398 L510 398 Z" fill="#FF7457"/>
-    <path d="M532 438 L484 462 L484 574 L532 560 Z" fill="#E3B472"/>
-    <path d="M688 438 L736 462 L736 574 L688 560 Z" fill="#E3B472"/>
-    <rect x="128" y="576" width="68" height="58" rx="6" fill="#B9702A"/>
-    <rect x="196" y="588" width="58" height="48" rx="6" fill="#E3B472"/>
-    <rect x="154" y="530" width="56" height="48" rx="6" fill="#FFC93C"/>
-    <rect x="430" y="654" width="16" height="44" rx="6" fill="#FFFDF6"/>
-    <rect x="458" y="654" width="16" height="44" rx="6" fill="#FFFDF6"/>
-    <ellipse cx="438" cy="702" rx="13" ry="7" fill="#4A3527"/>
-    <ellipse cx="466" cy="702" rx="13" ry="7" fill="#4A3527"/>
-    <path d="M416 566 L486 566 L494 658 L408 658 Z" fill="#6CC24A"/>
-    <rect x="414" y="608" width="74" height="12" rx="4" fill="#FFC93C"/>
-    <circle cx="452" cy="532" r="28" fill="#FFF9EA"/>
-    <path d="M422 522 L452 498 L482 522 Z" fill="#E3B472"/>
-    <path d="M366 568 L538 556 L538 566 L366 578 Z" fill="#B9702A"/>
-    <path d="M356 608 L406 608 L398 642 L364 642 Z" fill="#E3B472"/>
-    <circle cx="374" cy="602" r="10" fill="#6CC24A"/>
-    <circle cx="390" cy="602" r="10" fill="#3E7A22"/>
-    <path d="M502 598 L552 598 L544 632 L510 632 Z" fill="#E3B472"/>
-    <circle cx="518" cy="592" r="10" fill="#FF7457"/>
-    <circle cx="536" cy="592" r="10" fill="#FFC93C"/>
-    <rect x="622" y="646" width="16" height="46" rx="6" fill="#FFFDF6"/>
-    <rect x="650" y="646" width="16" height="46" rx="6" fill="#FFFDF6"/>
-    <ellipse cx="630" cy="696" rx="13" ry="7" fill="#4A3527"/>
-    <ellipse cx="658" cy="696" rx="13" ry="7" fill="#4A3527"/>
-    <path d="M608 558 L678 558 L684 650 L602 650 Z" fill="#43A9D4"/>
-    <path d="M670 568 L702 536 L714 548 L680 584 Z" fill="#43A9D4"/>
-    <circle cx="710" cy="540" r="9" fill="#FFF9EA"/>
-    <rect x="584" y="582" width="48" height="36" rx="5" fill="#FFC93C"/>
-    <circle cx="644" cy="524" r="28" fill="#FFF9EA"/>
-    <path d="M616 518 C618 492 670 492 672 518 Z" fill="#43A9D4"/>
-    <rect x="860" y="658" width="16" height="42" rx="6" fill="#FFFDF6"/>
-    <rect x="888" y="658" width="16" height="42" rx="6" fill="#FFFDF6"/>
-    <ellipse cx="868" cy="704" rx="13" ry="7" fill="#B9702A"/>
-    <ellipse cx="896" cy="704" rx="13" ry="7" fill="#B9702A"/>
-    <path d="M846 570 L916 570 L924 662 L838 662 Z" fill="#FF7457"/>
-    <rect x="844" y="612" width="74" height="12" rx="4" fill="#FFFDF6"/>
-    <circle cx="880" cy="536" r="28" fill="#F6CE79"/>
-    <ellipse cx="880" cy="512" rx="30" ry="14" fill="#FFC93C"/>
-    <path d="M796 566 L968 576 L968 586 L796 576 Z" fill="#B9702A"/>
-    <path d="M782 604 L832 604 L824 638 L790 638 Z" fill="#E3B472"/>
-    <circle cx="807" cy="596" r="12" fill="#FFFDF6"/>
-    <path d="M934 614 L984 614 L976 648 L942 648 Z" fill="#E3B472"/>
-    <circle cx="959" cy="606" r="12" fill="#FFC93C"/>
-    <ellipse cx="440" cy="538" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
-    <ellipse cx="632" cy="530" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
-    <ellipse cx="868" cy="542" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+
+    <!-- Wooden Log Palisade Wall Left (木栅栏) -->
+    <path d="M226 534 L226 426 C226 412 254 412 254 426 L254 540 Z" fill="#B9702A"/>
+    <path d="M254 540 L254 432 C254 418 282 418 282 432 L282 546 Z" fill="#B58748"/>
+    <path d="M282 546 L282 436 C282 422 310 422 310 436 L310 550 Z" fill="#B9702A"/>
+    <path d="M310 550 L310 440 C310 426 338 426 338 440 L338 554 Z" fill="#B58748"/>
+    <path d="M338 554 L338 444 C338 430 366 430 366 444 L366 558 Z" fill="#B9702A"/>
+    <path d="M366 558 L366 446 C366 432 394 432 394 446 L394 560 Z" fill="#B58748"/>
+    <path d="M394 560 L394 448 C394 434 422 434 422 448 L422 562 Z" fill="#B9702A"/>
+    <path d="M422 562 L422 448 C422 434 450 434 450 448 L450 562 Z" fill="#B58748"/>
+    <path d="M450 562 L450 448 C450 434 478 434 478 448 L478 562 Z" fill="#B9702A"/>
+    <path d="M478 562 L478 448 C478 434 506 434 506 448 L506 562 Z" fill="#B58748"/>
+    <rect x="224" y="486" width="286" height="14" rx="4" fill="#E3B472"/>
+
+    <!-- Wooden Log Palisade Wall Right -->
+    <path d="M714 562 L714 448 C714 434 742 434 742 448 L742 562 Z" fill="#B58748"/>
+    <path d="M742 562 L742 448 C742 434 770 434 770 448 L770 562 Z" fill="#B9702A"/>
+    <path d="M770 562 L770 448 C770 434 798 434 798 448 L798 562 Z" fill="#B58748"/>
+    <path d="M798 562 L798 448 C798 434 826 434 826 448 L826 560 Z" fill="#B9702A"/>
+    <path d="M826 560 L826 446 C826 432 854 432 854 446 L854 558 Z" fill="#B58748"/>
+    <path d="M854 558 L854 444 C854 430 882 430 882 444 L882 554 Z" fill="#B9702A"/>
+    <path d="M882 554 L882 440 C882 426 910 426 910 440 L910 550 Z" fill="#B58748"/>
+    <path d="M910 550 L910 436 C910 422 938 422 938 436 L938 546 Z" fill="#B9702A"/>
+    <path d="M938 546 L938 432 C938 418 966 418 966 432 L966 540 Z" fill="#B58748"/>
+    <path d="M966 540 L966 426 C966 412 994 412 994 426 L994 534 Z" fill="#B9702A"/>
+    <rect x="710" y="486" width="286" height="14" rx="4" fill="#E3B472"/>
+
+    <!-- Welcoming Open Main Gate Frame -->
+    <rect x="506" y="418" width="24" height="150" rx="6" fill="#B9702A"/>
+    <rect x="690" y="418" width="24" height="150" rx="6" fill="#B9702A"/>
+    <path d="M488 426 L732 426 L712 398 L508 398 Z" fill="#FF7457"/>
+    <!-- Swung-Open Wooden Gate Doors -->
+    <path d="M530 438 L492 454 L492 562 L530 554 Z" fill="#E3B472"/>
+    <path d="M690 438 L728 454 L728 562 L690 554 Z" fill="#E3B472"/>
+
+    <!-- Foreground Left: Stacked Cargo Crates & Blue-and-White Porcelain Jar -->
+    <rect x="108" y="576" width="68" height="58" rx="6" fill="#B9702A"/>
+    <rect x="176" y="588" width="58" height="46" rx="6" fill="#E3B472"/>
+    <rect x="134" y="530" width="56" height="46" rx="6" fill="#FFC93C"/>
+    <ellipse cx="222" cy="570" rx="18" ry="20" fill="#FFFDF6"/>
+    <rect x="214" y="544" width="16" height="9" rx="3" fill="#43A9D4"/>
+
+    <!-- ===== FOREGROUND CHARACTERS (ALL WITH REAL ARMS & LIVELY INTERACTION!) ===== -->
+    <!-- 1. Left Porter Carrying Bamboo Shoulder Pole (挑担商人甲 — Arms Raised Holding Pole!) -->
+    <g id="char-porter-left">
+      <rect x="364" y="654" width="16" height="44" rx="6" fill="#FFFDF6"/>
+      <rect x="392" y="654" width="16" height="44" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="372" cy="702" rx="14" ry="7.5" fill="#4A3527"/>
+      <ellipse cx="400" cy="702" rx="14" ry="7.5" fill="#4A3527"/>
+      <path d="M352 566 C358 558 412 558 418 566 L426 658 L344 658 Z" fill="#6CC24A"/>
+      <rect x="348" y="608" width="74" height="12" rx="4" fill="#FFC93C"/>
+      <!-- Bamboo Shoulder Pole -->
+      <path d="M294 568 L478 554 L478 564 L294 578 Z" fill="#B9702A"/>
+      <!-- Arms Reaching UP to Steady the Pole! -->
+      <path d="M356 576 L336 566 L342 552 L366 566 Z" fill="#6CC24A"/>
+      <circle cx="338" cy="560" r="8" fill="#FFF9EA"/>
+      <path d="M414 574 L434 560 L428 548 L404 564 Z" fill="#6CC24A"/>
+      <circle cx="432" cy="554" r="8" fill="#FFF9EA"/>
+      <!-- Hanging Fruit & Spice Baskets -->
+      <path d="M286 608 L336 608 L328 642 L294 642 Z" fill="#E3B472"/>
+      <circle cx="304" cy="602" r="10" fill="#6CC24A"/>
+      <circle cx="320" cy="602" r="10" fill="#3E7A22"/>
+      <path d="M442 598 L492 598 L484 632 L450 632 Z" fill="#E3B472"/>
+      <circle cx="458" cy="592" r="10" fill="#FF7457"/>
+      <circle cx="476" cy="592" r="10" fill="#FFC93C"/>
+      <!-- Head & Conical Bamboo Hat (斗笠) -->
+      <circle cx="385" cy="532" r="27" fill="#FFF9EA"/>
+      <path d="M354 522 L385 496 L416 522 Z" fill="#E3B472"/>
+      <ellipse cx="372" cy="538" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="398" cy="538" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+    </g>
+
+    <!-- 2. Center Ming Base Sailor Welcoming & Checking Cargo Box (Arms Clearly Holding Box & Waving!) -->
+    <g id="char-base-sailor">
+      <rect x="584" y="650" width="16" height="46" rx="6" fill="#FFFDF6"/>
+      <rect x="612" y="650" width="16" height="46" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="592" cy="700" rx="14" ry="7.5" fill="#4A3527"/>
+      <ellipse cx="620" cy="700" rx="14" ry="7.5" fill="#4A3527"/>
+      <path d="M572 560 C578 552 632 552 638 560 L646 654 L564 654 Z" fill="#43A9D4"/>
+      <path d="M588 556 C596 570 614 570 622 556 Z" fill="#FFFDF6"/>
+      <rect x="568" y="604" width="74" height="12" rx="4" fill="#FFC93C"/>
+      <!-- Right Arm Waving Warmly -->
+      <path d="M632 568 L664 536 L676 548 L642 584 Z" fill="#43A9D4"/>
+      <circle cx="672" cy="540" r="8.5" fill="#FFF9EA"/>
+      <!-- Left Arm Carrying Cargo Ledger Box -->
+      <path d="M576 570 L554 592 L566 604 L588 584 Z" fill="#43A9D4"/>
+      <rect x="536" y="582" width="46" height="34" rx="5" fill="#FFC93C"/>
+      <circle cx="564" cy="596" r="8" fill="#FFF9EA"/>
+      <!-- Head & Cap -->
+      <circle cx="605" cy="524" r="28" fill="#FFF9EA"/>
+      <path d="M577 518 C579 490 631 490 633 518 Z" fill="#43A9D4"/>
+      <circle cx="605" cy="492" r="6" fill="#FFC93C"/>
+      <ellipse cx="592" cy="532" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="618" cy="532" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+    </g>
+
+    <!-- 3. Right Merchant Carrying Porcelain & Gold Baskets (Arms Raised Holding Pole!) -->
+    <g id="char-porter-right">
+      <rect x="812" y="654" width="16" height="44" rx="6" fill="#FFFDF6"/>
+      <rect x="840" y="654" width="16" height="44" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="820" cy="702" rx="14" ry="7.5" fill="#B9702A"/>
+      <ellipse cx="848" cy="702" rx="14" ry="7.5" fill="#B9702A"/>
+      <path d="M800 568 C806 560 860 560 866 568 L874 658 L792 658 Z" fill="#FF7457"/>
+      <rect x="796" y="610" width="74" height="12" rx="4" fill="#FFFDF6"/>
+      <!-- Bamboo Pole -->
+      <path d="M744 562 L926 574 L926 584 L744 572 Z" fill="#B9702A"/>
+      <!-- Arms Reaching UP to Steady the Pole! -->
+      <path d="M804 576 L784 564 L790 552 L814 566 Z" fill="#FF7457"/>
+      <circle cx="786" cy="558" r="8" fill="#F6CE79"/>
+      <path d="M862 580 L882 568 L876 556 L852 570 Z" fill="#FF7457"/>
+      <circle cx="880" cy="564" r="8" fill="#F6CE79"/>
+      <!-- Baskets -->
+      <path d="M734 602 L784 602 L776 636 L742 636 Z" fill="#E3B472"/>
+      <circle cx="759" cy="594" r="12" fill="#FFFDF6"/>
+      <path d="M890 612 L940 612 L932 646 L898 646 Z" fill="#E3B472"/>
+      <circle cx="915" cy="604" r="12" fill="#FFC93C"/>
+      <!-- Head & Golden Turban -->
+      <circle cx="833" cy="534" r="27" fill="#F6CE79"/>
+      <ellipse cx="833" cy="508" rx="29" ry="13" fill="#FFC93C"/>
+      <ellipse cx="820" cy="540" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="846" cy="540" rx="5.5" ry="3.5" fill="#FF9E7A" stroke="none"/>
+    </g>
+
+    <!-- 4. Friendly Local Malacca Guard Helping Watch Over the Base! (Story Detail: 当地国王派士兵帮忙看守!) -->
+    <g id="char-guard">
+      <rect x="1008" y="652" width="16" height="44" rx="6" fill="#FFFDF6"/>
+      <rect x="1034" y="652" width="16" height="44" rx="6" fill="#FFFDF6"/>
+      <ellipse cx="1016" cy="700" rx="13" ry="7" fill="#B9702A"/>
+      <ellipse cx="1042" cy="700" rx="13" ry="7" fill="#B9702A"/>
+      <!-- Rounded Ceremonial Guard Spear -->
+      <rect x="1072" y="486" width="8" height="214" rx="4" fill="#B9702A"/>
+      <path d="M1076 462 L1086 490 L1066 490 Z" fill="#FFC93C"/>
+      <!-- Guard Tunic & Arm Holding Spear + Round Shield -->
+      <path d="M998 566 C1004 558 1054 558 1060 566 L1066 656 L992 656 Z" fill="#F6CE79"/>
+      <rect x="995" y="608" width="68" height="12" rx="4" fill="#6CC24A"/>
+      <path d="M1052 574 L1076 584 L1070 598 L1046 588 Z" fill="#F6CE79"/>
+      <circle cx="1074" cy="590" r="8" fill="#F6CE79"/>
+      <circle cx="1000" cy="602" r="22" fill="#43A9D4"/>
+      <circle cx="1000" cy="602" r="10" fill="#FFC93C"/>
+      <!-- Guard Head & Headband -->
+      <circle cx="1029" cy="532" r="26" fill="#F6CE79"/>
+      <path d="M1003 526 C1005 500 1053 500 1055 526 Z" fill="#FF7457"/>
+      <ellipse cx="1016" cy="538" rx="5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+      <ellipse cx="1042" cy="538" rx="5" ry="3.2" fill="#FF9E7A" stroke="none"/>
+    </g>
   </g>
-  <g id="outline" fill="none" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M380 574 L364 608"/>
-    <path d="M380 574 L398 608"/>
-    <path d="M526 562 L510 598"/>
-    <path d="M526 562 L544 598"/>
-    <path d="M808 572 L790 604"/>
-    <path d="M808 572 L824 604"/>
-    <path d="M958 582 L942 614"/>
-    <path d="M958 582 L976 614"/>
-    <path d="M562 246 C554 256 554 268 562 278"/>
-    <path d="M656 246 C664 256 664 268 656 278"/>
-    <path d="M128 605 L196 605"/>
-    <path d="M584 600 L632 600"/>
-    <circle cx="446" cy="530" r="2.8" fill="#4A3527"/>
-    <circle cx="462" cy="530" r="2.8" fill="#4A3527"/>
-    <path d="M447 542 C452 548 460 548 465 542"/>
-    <circle cx="638" cy="522" r="2.8" fill="#4A3527"/>
-    <circle cx="654" cy="522" r="2.8" fill="#4A3527"/>
-    <path d="M639 534 C644 540 652 540 657 534"/>
-    <circle cx="872" cy="534" r="2.8" fill="#4A3527"/>
-    <circle cx="888" cy="534" r="2.8" fill="#4A3527"/>
-    <path d="M873 546 C878 552 886 552 891 546"/>
+
+  <!-- ==================== 3. OUTLINE & EXPRESSIVE DETAILS ==================== -->
+  <g id="outline" fill="none" stroke="#5A402C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Harbor Ship Sail Battens -->
+    <path d="M88 212 L176 204" stroke-width="3"/>
+    <path d="M84 256 L176 250" stroke-width="3"/>
+    <!-- Drum Sound Ripples (敲鼓报时!) -->
+    <path d="M562 244 C554 254 554 266 562 276" stroke="#FFC93C" stroke-width="4"/>
+    <path d="M656 244 C664 254 664 266 656 276" stroke="#FFC93C" stroke-width="4"/>
+    <!-- Basket Hanging Cords -->
+    <path d="M310 574 L294 608" stroke-width="3"/>
+    <path d="M310 574 L328 608" stroke-width="3"/>
+    <path d="M466 562 L450 598" stroke-width="3"/>
+    <path d="M466 562 L484 598" stroke-width="3"/>
+    <path d="M758 568 L742 602" stroke-width="3"/>
+    <path d="M758 568 L776 602" stroke-width="3"/>
+    <path d="M914 580 L898 612" stroke-width="3"/>
+    <path d="M914 580 L932 612" stroke-width="3"/>
+    <!-- Crate & Porcelain Details -->
+    <path d="M108 604 L176 604" stroke-width="3"/>
+    <path d="M210 570 C216 564 228 564 234 570" stroke="#43A9D4" stroke-width="3"/>
+    <path d="M536 598 L582 598" stroke-width="2.8"/>
+
+    <!-- Character Expressions -->
+    <!-- Left Porter -->
+    <circle cx="378" cy="530" r="2.8" fill="#4A3527" stroke="none"/>
+    <circle cx="394" cy="530" r="2.8" fill="#4A3527" stroke="none"/>
+    <path d="M379 542 C384 548 390 548 395 542" stroke-width="2.8"/>
+    <!-- Center Sailor -->
+    <circle cx="598" cy="522" r="2.8" fill="#4A3527" stroke="none"/>
+    <circle cx="614" cy="522" r="2.8" fill="#4A3527" stroke="none"/>
+    <path d="M599 534 C604 540 610 540 615 534" stroke-width="2.8"/>
+    <!-- Right Porter -->
+    <circle cx="826" cy="532" r="2.8" fill="#4A3527" stroke="none"/>
+    <circle cx="842" cy="532" r="2.8" fill="#4A3527" stroke="none"/>
+    <path d="M827 544 C832 550 838 550 843 544" stroke-width="2.8"/>
+    <!-- Malacca Guard -->
+    <circle cx="1022" cy="530" r="2.8" fill="#4A3527" stroke="none"/>
+    <circle cx="1036" cy="530" r="2.8" fill="#4A3527" stroke="none"/>
+    <path d="M1023 542 C1027 547 1033 547 1037 542" stroke-width="2.8"/>
   </g>
 </svg>

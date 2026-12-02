@@ -1468,6 +1468,11 @@ table.timeline-table tr.is-current td {
   width: min(880px, 100%);
 }
 
+/* 配对玩法用：左右两列卡片 + 中间一条「线廊」画连接线，md 的 560px 挤不开 */
+.modal__card--wide {
+  width: min(720px, 100%);
+}
+
 /* 容器只是接住 Tab 焦点，不该出现虚线焦点环 */
 .modal__card:focus,
 .modal__card:focus-visible {

@@ -1,141 +1,247 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <!-- ==================== 1. BACKDROP (Starry Night Sea & Moonlight Reflection) ==================== -->
   <g id="backdrop">
-    <rect x="0" y="0" width="1200" height="460" fill="#2B6E91"/>
-    <path d="M0 440 C150 422 300 452 450 438 C600 424 750 452 900 436 C1050 422 1140 442 1200 434 L1200 620 L0 620 Z" fill="#43A9D4"/>
-    <path d="M0 596 C160 574 320 608 480 590 C640 572 800 608 960 588 C1080 574 1150 594 1200 586 L1200 800 L0 800 Z" fill="#A6EBF5"/>
-    <path d="M0 756 C200 742 400 770 600 754 C800 738 1000 768 1200 752 L1200 800 L0 800 Z" fill="#43A9D4"/>
+    <!-- Deep Night Sky -->
+    <rect x="0" y="0" width="1200" height="466" fill="#2B6E91"/>
+    <!-- Soft Flat Moon Halo Rings -->
+    <circle cx="628" cy="146" r="76" fill="#43A9D4"/>
+    <circle cx="628" cy="146" r="56" fill="#A6EBF5"/>
+
+    <!-- Layered Night Ocean Waves -->
+    <path d="M0 432 C140 416 280 446 430 430 C580 414 740 446 900 428 C1040 414 1130 434 1200 426 L1200 622 L0 622 Z" fill="#43A9D4"/>
+    <path d="M0 578 C160 554 320 594 490 574 C660 554 830 596 1000 572 C1100 560 1158 576 1200 570 L1200 800 L0 800 Z" fill="#A6EBF5"/>
+    <path d="M0 726 C180 704 380 744 590 722 C800 700 1000 742 1200 720 L1200 800 L0 800 Z" fill="#43A9D4"/>
+
+    <!-- Shimmering Moonlight Reflections on Water (Flat Solid Dashes) -->
+    <rect x="576" y="454" width="104" height="10" rx="5" fill="#FFC93C"/>
+    <rect x="594" y="476" width="68" height="8" rx="4" fill="#FFC93C"/>
+    <rect x="608" y="496" width="40" height="7" rx="3.5" fill="#FFF9EA"/>
+
+    <!-- Twinkling Night Stars & 4-Point Sparkles -->
+    <circle cx="112" cy="112" r="5" fill="#FFFDF6"/>
+    <circle cx="242" cy="84" r="4" fill="#FFC93C"/>
+    <circle cx="432" cy="120" r="5.5" fill="#FFC93C"/>
+    <circle cx="486" cy="176" r="4" fill="#FFFDF6"/>
+    <circle cx="764" cy="108" r="5.5" fill="#FFC93C"/>
+    <circle cx="842" cy="164" r="4" fill="#FFFDF6"/>
+    <circle cx="1078" cy="116" r="5" fill="#FFFDF6"/>
+    <circle cx="1132" cy="178" r="4" fill="#FFC93C"/>
+    <path d="M524 102 L528 112 L538 116 L528 120 L524 130 L520 120 L510 116 L520 112 Z" fill="#FFC93C"/>
+    <path d="M726 146 L729 154 L737 157 L729 160 L726 168 L723 160 L715 157 L723 154 Z" fill="#FFFDF6"/>
   </g>
-  <g id="body" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="600" cy="160" r="46" fill="#FFC93C"/>
-    <path d="M632 128 C644 148 640 176 620 192 C602 206 576 206 560 192 C578 210 610 210 630 192 C650 174 650 144 632 128 Z" fill="#D9A521" stroke="none"/>
-    <circle cx="176" cy="146" r="7" fill="#FFC93C" stroke="none"/>
-    <circle cx="390" cy="132" r="6" fill="#FFFDF6" stroke="none"/>
-    <circle cx="472" cy="188" r="5" fill="#FFC93C" stroke="none"/>
-    <circle cx="728" cy="136" r="6" fill="#FFFDF6" stroke="none"/>
-    <circle cx="818" cy="186" r="7" fill="#FFC93C" stroke="none"/>
-    <circle cx="1024" cy="148" r="6" fill="#FFFDF6" stroke="none"/>
-    <rect x="556" y="462" width="88" height="10" rx="5" fill="#FFC93C" stroke="none"/>
-    <rect x="570" y="484" width="60" height="8" rx="4" fill="#FFC93C" stroke="none"/>
-    <rect x="216" y="122" width="14" height="310" rx="5" fill="#B9702A"/>
-    <rect x="348" y="168" width="12" height="270" rx="5" fill="#B9702A"/>
-    <path d="M230 124 L292 138 L230 152 Z" fill="#FFC93C"/>
-    <path d="M360 170 L408 180 L360 192 Z" fill="#FFC93C"/>
-    <path d="M132 162 L248 148 C272 216 270 296 244 362 L118 352 C96 290 102 216 132 162 Z" fill="#FF7457"/>
-    <path d="M132 162 L166 158 C144 218 140 290 158 354 L118 352 C96 290 102 216 132 162 Z" fill="#E9553B" stroke="none"/>
-    <path d="M132 162 L248 148 C272 216 270 296 244 362 L118 352 C96 290 102 216 132 162 Z" fill="none"/>
-    <path d="M282 204 L380 192 C402 250 400 318 376 376 L272 368 C254 314 258 252 282 204 Z" fill="#FF7457"/>
-    <path d="M282 204 L310 200 C292 252 290 314 306 370 L272 368 C254 314 258 252 282 204 Z" fill="#E9553B" stroke="none"/>
-    <path d="M282 204 L380 192 C402 250 400 318 376 376 L272 368 C254 314 258 252 282 204 Z" fill="none"/>
-    <circle cx="340" cy="376" r="22" fill="#FFF9EA"/>
-    <path d="M318 372 C320 352 360 352 362 372 Z" fill="#43A9D4"/>
-    <path d="M316 398 L364 398 L372 448 L310 448 Z" fill="#43A9D4"/>
-    <circle cx="408" cy="316" r="34" fill="#FFC93C" stroke="none"/>
-    <path d="M408 290 C422 304 424 324 408 334 C392 324 394 304 408 290 Z" fill="#FF7457"/>
-    <path d="M362 406 L398 356 L410 364 L372 418 Z" fill="#43A9D4"/>
-    <rect x="402" y="330" width="10" height="42" rx="4" fill="#B9702A"/>
-    <circle cx="404" cy="396" r="20" fill="#FFF9EA"/>
-    <path d="M384 392 C386 374 422 374 424 392 Z" fill="#6CC24A"/>
-    <path d="M384 416 L426 416 L432 458 L380 458 Z" fill="#6CC24A"/>
-    <rect x="92" y="346" width="106" height="68" rx="6" fill="#E3B472"/>
-    <path d="M84 350 L210 342 L198 324 L94 332 Z" fill="#FF7457"/>
-    <rect x="114" y="362" width="22" height="22" rx="4" fill="#FFC93C"/>
-    <rect x="152" y="360" width="22" height="22" rx="4" fill="#FFC93C"/>
-    <path d="M88 386 L204 414 L402 426 L456 382 C442 486 404 562 346 584 L154 584 C118 572 96 516 88 386 Z" fill="#B9702A"/>
-    <path d="M106 508 L416 508 C398 552 374 576 346 584 L154 584 C128 576 114 548 106 508 Z" fill="#B58748" stroke="none"/>
-    <path d="M88 386 L204 414 L402 426 L456 382 C442 486 404 562 346 584 L154 584 C118 572 96 516 88 386 Z" fill="none"/>
-    <path d="M90 398 L204 426 L404 438 L450 398 L446 410 L402 448 L202 436 L92 410 Z" fill="#E3B472"/>
-    <path d="M394 446 L438 424 L428 468 L390 476 Z" fill="#FF7457"/>
-    <circle cx="414" cy="452" r="10" fill="#FFFDF6"/>
-    <circle cx="416" cy="452" r="4.5" fill="#4A3527" stroke="none"/>
-    <rect x="970" y="126" width="14" height="308" rx="5" fill="#B9702A"/>
-    <rect x="840" y="172" width="12" height="268" rx="5" fill="#B9702A"/>
-    <path d="M970 128 L908 142 L970 156 Z" fill="#FFC93C"/>
-    <path d="M840 174 L792 184 L840 196 Z" fill="#FFC93C"/>
-    <path d="M1068 166 L952 152 C928 220 930 300 956 366 L1082 356 C1104 294 1098 220 1068 166 Z" fill="#FF7457"/>
-    <path d="M1068 166 L1034 162 C1056 222 1060 294 1042 358 L1082 356 C1104 294 1098 220 1068 166 Z" fill="#E9553B" stroke="none"/>
-    <path d="M1068 166 L952 152 C928 220 930 300 956 366 L1082 356 C1104 294 1098 220 1068 166 Z" fill="none"/>
-    <path d="M918 208 L820 196 C798 254 800 322 824 380 L928 372 C946 318 942 256 918 208 Z" fill="#FF7457"/>
-    <path d="M918 208 L890 204 C908 256 910 318 894 374 L928 372 C946 318 942 256 918 208 Z" fill="#E9553B" stroke="none"/>
-    <path d="M918 208 L820 196 C798 254 800 322 824 380 L928 372 C946 318 942 256 918 208 Z" fill="none"/>
-    <circle cx="860" cy="380" r="22" fill="#FFF9EA"/>
-    <path d="M838 376 C840 356 880 356 882 376 Z" fill="#43A9D4"/>
-    <path d="M836 402 L884 402 L890 452 L830 452 Z" fill="#43A9D4"/>
-    <circle cx="792" cy="320" r="34" fill="#FFC93C" stroke="none"/>
-    <path d="M792 294 C806 308 808 328 792 338 C776 328 778 308 792 294 Z" fill="#FF7457"/>
-    <path d="M838 410 L802 360 L790 368 L828 422 Z" fill="#43A9D4"/>
-    <rect x="788" y="334" width="10" height="42" rx="4" fill="#B9702A"/>
-    <circle cx="798" cy="400" r="20" fill="#FFF9EA"/>
-    <path d="M778 396 C780 378 818 378 820 396 Z" fill="#FF7457"/>
-    <path d="M776 420 L820 420 L824 460 L772 460 Z" fill="#FF7457"/>
-    <rect x="1002" y="350" width="106" height="68" rx="6" fill="#E3B472"/>
-    <path d="M990 346 L1116 354 L1106 336 L1002 328 Z" fill="#FF7457"/>
-    <rect x="1024" y="364" width="22" height="22" rx="4" fill="#FFC93C"/>
-    <rect x="1062" y="366" width="22" height="22" rx="4" fill="#FFC93C"/>
-    <path d="M1112 390 L996 418 L798 430 L744 386 C758 490 796 564 854 586 L1046 586 C1082 574 1104 518 1112 390 Z" fill="#B9702A"/>
-    <path d="M784 510 L1094 510 C1086 550 1072 576 1046 586 L854 586 C826 576 802 552 784 510 Z" fill="#B58748" stroke="none"/>
-    <path d="M1112 390 L996 418 L798 430 L744 386 C758 490 796 564 854 586 L1046 586 C1082 574 1104 518 1112 390 Z" fill="none"/>
-    <path d="M1110 402 L996 430 L796 442 L750 402 L754 414 L798 452 L998 440 L1108 414 Z" fill="#E3B472"/>
-    <path d="M806 450 L762 428 L772 472 L810 480 Z" fill="#FF7457"/>
-    <circle cx="786" cy="456" r="10" fill="#FFFDF6"/>
-    <circle cx="784" cy="456" r="4.5" fill="#4A3527" stroke="none"/>
-    <path d="M584 334 L614 548 L602 550 L572 336 Z" fill="#7C7580"/>
-    <path d="M524 368 L658 348 L670 448 L542 466 Z" fill="#B9C9DA"/>
-    <rect x="606" y="382" width="38" height="34" rx="4" fill="#849CB5"/>
-    <path d="M532 496 L516 452 L528 448 L546 492 Z" fill="#849CB5"/>
-    <path d="M582 492 L596 446 L608 450 L594 496 Z" fill="#849CB5"/>
-    <circle cx="518" cy="446" r="8" fill="#FFF9EA"/>
-    <circle cx="604" cy="444" r="8" fill="#FFF9EA"/>
-    <path d="M536 494 L588 490 L592 548 L534 552 Z" fill="#849CB5"/>
-    <circle cx="560" cy="472" r="22" fill="#F8D98D"/>
-    <path d="M538 466 C542 444 578 442 582 464 Z" fill="#7C7580"/>
-    <path d="M624 504 L612 462 L624 458 L636 500 Z" fill="#F8D98D"/>
-    <path d="M668 500 L682 458 L694 462 L680 504 Z" fill="#F8D98D"/>
-    <circle cx="614" cy="456" r="8" fill="#FFF9EA"/>
-    <circle cx="690" cy="456" r="8" fill="#FFF9EA"/>
-    <path d="M628 500 L676 496 L680 550 L626 554 Z" fill="#B58748"/>
-    <circle cx="652" cy="480" r="20" fill="#F8D98D"/>
-    <path d="M632 474 C636 454 668 454 672 474 Z" fill="#E3B472"/>
-    <path d="M468 524 L530 540 L678 522 L730 494 C724 562 692 608 648 618 L536 624 C498 616 476 580 468 524 Z" fill="#7C7580"/>
-    <path d="M478 552 L720 534 C710 578 684 610 648 618 L536 624 C504 618 486 592 478 552 Z" fill="#849CB5"/>
-    <path d="M96 588 C124 558 168 558 194 584 C222 560 264 562 290 588 C320 562 366 560 396 590 C354 612 140 612 96 588 Z" fill="#FFFDF6"/>
-    <path d="M448 622 C478 590 526 592 554 618 C584 590 636 590 664 618 C692 594 736 596 758 622 C712 648 492 648 448 622 Z" fill="#FFFDF6"/>
-    <path d="M804 592 C834 562 878 564 906 590 C934 564 978 562 1006 588 C1034 560 1078 562 1104 590 C1062 614 848 614 804 592 Z" fill="#FFFDF6"/>
-    <path d="M250 676 C284 652 332 652 364 678 C332 694 282 694 250 676 Z" fill="#FFFDF6"/>
-    <path d="M838 680 C872 656 920 656 952 682 C920 698 870 698 838 680 Z" fill="#FFFDF6"/>
+
+  <!-- ==================== 2. BODY (Asymmetric Encirclement: Hero Flagship + Secondary Ship + Caught Pirate Junk) ==================== -->
+  <g id="body" stroke="#5A402C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Bright Golden Moon -->
+    <circle cx="628" cy="146" r="42" fill="#FFC93C"/>
+    <path d="M656 116 C666 136 662 162 644 176 C628 188 604 188 590 176 C608 192 638 192 656 176 C674 160 674 132 656 116 Z" fill="#D9A521" stroke="none"/>
+    <circle cx="628" cy="146" r="42" fill="none"/>
+
+    <!-- Soft Night Clouds -->
+    <path d="M388 186 C374 186 364 176 366 164 C368 154 380 148 392 150 C400 140 416 140 426 148 C436 154 442 162 444 170 C454 170 462 176 462 182 C462 186 454 186 444 186 Z" fill="#43A9D4"/>
+    <path d="M758 202 C746 202 738 194 740 184 C742 176 752 170 762 172 C768 164 782 164 792 170 C800 176 804 182 806 188 C814 188 820 194 820 198 C820 202 814 202 806 202 Z" fill="#43A9D4"/>
+
+    <!-- ===== RIGHT BACKGROUND: SECOND MING TREASURE SHIP (Slightly Smaller for 3D Encirclement Depth!) ===== -->
+    <g id="ship-right">
+      <!-- Rigging Behind Sails -->
+      <path d="M982 188 L916 406" fill="none" stroke-width="2.4"/>
+      <path d="M994 188 L1068 386" fill="none" stroke-width="2.4"/>
+      <!-- Masts & Golden Pennants -->
+      <rect x="980" y="156" width="13" height="270" rx="5" fill="#B9702A"/>
+      <rect x="866" y="198" width="11" height="232" rx="4" fill="#B9702A"/>
+      <path d="M980 158 L924 170 L980 182 Z" fill="#FFC93C"/>
+      <path d="M866 200 L822 210 L866 220 Z" fill="#FFC93C"/>
+      <!-- Billowing Crimson Sails -->
+      <path d="M1070 194 L966 182 C944 242 946 312 968 370 L1082 362 C1102 308 1098 242 1070 194 Z" fill="#FF7457"/>
+      <path d="M1070 194 L1040 190 C1060 244 1064 308 1046 364 L1082 362 C1102 308 1098 242 1070 194 Z" fill="#E9553B" stroke="none"/>
+      <path d="M1070 194 L966 182 C944 242 946 312 968 370 L1082 362 C1102 308 1098 242 1070 194 Z" fill="none"/>
+
+      <path d="M936 232 L848 222 C828 272 830 332 850 382 L944 376 C960 328 958 274 936 232 Z" fill="#FF7457"/>
+      <path d="M936 232 L910 228 C926 274 928 328 914 378 L944 376 C960 328 958 274 936 232 Z" fill="#E9553B" stroke="none"/>
+      <path d="M936 232 L848 222 C828 272 830 332 850 382 L944 376 C960 328 958 274 936 232 Z" fill="none"/>
+
+      <!-- Lantern Glow & Sailors on Right Ship -->
+      <circle cx="836" cy="340" r="28" fill="#FFC93C" stroke="none"/>
+      <path d="M836 318 C848 330 848 348 836 356 C824 348 824 330 836 318 Z" fill="#FF7457"/>
+      <rect x="832" y="354" width="8" height="36" rx="3" fill="#B9702A"/>
+
+      <!-- Sailor Holding Torch -->
+      <circle cx="888" cy="390" r="20" fill="#FFF9EA"/>
+      <path d="M868 386 C870 368 906 368 908 386 Z" fill="#43A9D4"/>
+      <path d="M868 410 L908 410 L914 452 L862 452 Z" fill="#43A9D4"/>
+      <path d="M870 416 L840 378 L830 386 L860 428 Z" fill="#43A9D4"/>
+      <circle cx="836" cy="378" r="7" fill="#FFF9EA"/>
+
+      <!-- Stern Cabin with Warm Lit Windows -->
+      <rect x="1012" y="358" width="96" height="64" rx="6" fill="#E3B472"/>
+      <path d="M1000 356 L1120 364 L1110 346 L1012 340 Z" fill="#FF7457"/>
+      <rect x="1030" y="372" width="22" height="22" rx="4" fill="#FFC93C"/>
+      <rect x="1066" y="374" width="22" height="22" rx="4" fill="#FFC93C"/>
+
+      <!-- Hull -->
+      <path d="M1116 394 L1008 420 L832 430 L784 390 C796 482 830 550 882 570 L1056 570 C1088 558 1108 508 1116 394 Z" fill="#B9702A"/>
+      <path d="M820 502 L1100 502 C1092 538 1078 560 1056 570 L882 570 C858 560 836 538 820 502 Z" fill="#B58748" stroke="none"/>
+      <path d="M1116 394 L1008 420 L832 430 L784 390 C796 482 830 550 882 570 L1056 570 C1088 558 1108 508 1116 394 Z" fill="none"/>
+      <path d="M1114 406 L1008 432 L830 442 L790 406 L794 416 L832 450 L1010 440 L1112 416 Z" fill="#E3B472"/>
+      <!-- Painted Ship Eye on Bow -->
+      <path d="M840 448 L800 428 L810 468 L844 476 Z" fill="#FF7457"/>
+      <circle cx="822" cy="454" r="9.5" fill="#FFFDF6"/>
+      <circle cx="820" cy="454" r="4.2" fill="#4A3527" stroke="none"/>
+    </g>
+
+    <!-- ===== LEFT FOREGROUND: HERO FLAGSHIP MING TREASURE SHIP (Larger & Commanding!) ===== -->
+    <g id="ship-left">
+      <!-- Rigging Behind Sails -->
+      <path d="M214 148 L128 386" fill="none" stroke-width="2.6"/>
+      <path d="M228 148 L314 410" fill="none" stroke-width="2.6"/>
+      <!-- Masts & Golden Pennants -->
+      <rect x="210" y="106" width="16" height="330" rx="5" fill="#B9702A"/>
+      <rect x="352" y="156" width="13" height="284" rx="5" fill="#B9702A"/>
+      <path d="M226 108 L294 122 L226 136 Z" fill="#FFC93C"/>
+      <path d="M365 158 L420 170 L365 182 Z" fill="#FFC93C"/>
+      <!-- Billowing Crimson Sails -->
+      <path d="M118 148 L244 134 C270 208 268 294 240 364 L104 354 C80 288 86 208 118 148 Z" fill="#FF7457"/>
+      <path d="M118 148 L154 144 C132 208 128 288 146 356 L104 354 C80 288 86 208 118 148 Z" fill="#E9553B" stroke="none"/>
+      <path d="M118 148 L244 134 C270 208 268 294 240 364 L104 354 C80 288 86 208 118 148 Z" fill="none"/>
+
+      <path d="M282 194 L388 182 C412 246 410 320 384 382 L272 374 C252 316 256 248 282 194 Z" fill="#FF7457"/>
+      <path d="M282 194 L312 190 C294 248 292 316 308 376 L272 374 C252 316 256 248 282 194 Z" fill="#E9553B" stroke="none"/>
+      <path d="M282 194 L388 182 C412 246 410 320 384 382 L272 374 C252 316 256 248 282 194 Z" fill="none"/>
+
+      <!-- Warm Glowing Torch Halo & Flame -->
+      <circle cx="430" cy="308" r="38" fill="#FFC93C" stroke="none"/>
+      <path d="M430 278 C446 294 448 316 430 328 C412 316 414 294 430 278 Z" fill="#FF7457"/>
+      <path d="M430 294 C438 302 438 314 430 320 C422 314 422 302 430 294 Z" fill="#FFFDF6" stroke="none"/>
+      <rect x="424" y="324" width="11" height="48" rx="4" fill="#B9702A"/>
+
+      <!-- Zheng He (Commanding on Deck) & Sailor Holding Torch -->
+      <circle cx="316" cy="378" r="24" fill="#FFF9EA"/>
+      <ellipse cx="288" cy="360" rx="11" ry="5" fill="#4A3527"/>
+      <ellipse cx="344" cy="360" rx="11" ry="5" fill="#4A3527"/>
+      <path d="M292 370 C294 342 338 342 340 370 Z" fill="#4A3527"/>
+      <rect x="306" y="356" width="20" height="6" rx="2.5" fill="#FFC93C"/>
+      <path d="M292 402 L342 402 L350 456 L284 456 Z" fill="#FF7457"/>
+      <path d="M336 410 L370 388 L378 402 L344 428 Z" fill="#FF7457"/>
+      <circle cx="376" cy="392" r="8" fill="#FFF9EA"/>
+
+      <!-- Torch-Bearing Sailor -->
+      <circle cx="394" cy="388" r="21" fill="#FFF9EA"/>
+      <path d="M373 384 C375 364 413 364 415 384 Z" fill="#43A9D4"/>
+      <path d="M372 408 L416 408 L422 460 L368 460 Z" fill="#43A9D4"/>
+      <path d="M406 414 L424 366 L436 372 L416 426 Z" fill="#43A9D4"/>
+      <circle cx="430" cy="366" r="8" fill="#FFF9EA"/>
+
+      <!-- Stern High Cabin with Lit Golden Windows & Lantern -->
+      <rect x="76" y="346" width="118" height="74" rx="6" fill="#E3B472"/>
+      <path d="M66 350 L206 340 L194 320 L78 330 Z" fill="#FF7457"/>
+      <rect x="98" y="364" width="24" height="24" rx="4" fill="#FFC93C"/>
+      <rect x="140" y="362" width="24" height="24" rx="4" fill="#FFC93C"/>
+      <!-- Hanging Stern Lantern -->
+      <circle cx="76" cy="378" r="14" fill="#FFC93C"/>
+
+      <!-- Commanding Flagship Hull -->
+      <path d="M72 388 L200 418 L414 432 L472 384 C458 498 416 580 354 604 L146 604 C106 592 80 530 72 388 Z" fill="#B9702A"/>
+      <path d="M92 522 L430 522 C410 568 384 594 354 604 L146 604 C118 594 100 564 92 522 Z" fill="#B58748" stroke="none"/>
+      <path d="M72 388 L200 418 L414 432 L472 384 C458 498 416 580 354 604 L146 604 C106 592 80 530 72 388 Z" fill="none"/>
+      <path d="M74 402 L200 432 L416 444 L466 402 L462 414 L414 456 L198 444 L76 414 Z" fill="#E3B472"/>
+      <!-- Painted Guardian Ship Eye on Bow -->
+      <path d="M406 452 L454 428 L442 476 L402 486 Z" fill="#FF7457"/>
+      <circle cx="428" cy="458" r="11" fill="#FFFDF6"/>
+      <circle cx="430" cy="458" r="4.8" fill="#4A3527" stroke="none"/>
+    </g>
+
+    <!-- ===== CENTER FOREGROUND: CAUGHT PIRATE JUNK (Tilted Comically in the Waves!) ===== -->
+    <g id="ship-pirate">
+      <!-- Tilted Mast & Patched Grey-Blue Sail -->
+      <path d="M626 376 L608 584 L596 582 L614 374 Z" fill="#7C7580"/>
+      <path d="M556 410 L692 396 L698 486 L568 500 Z" fill="#B9C9DA"/>
+      <!-- Patch on Pirate Sail -->
+      <rect x="634" y="424" width="38" height="32" rx="4" fill="#849CB5"/>
+      <path d="M562 446 L694 436" fill="none" stroke-width="3"/>
+
+      <!-- Surprised Pirate Chief (Chen Zuyi) Raising Both Hands in Surrender! -->
+      <path d="M554 534 L532 490 L546 484 L568 528 Z" fill="#849CB5"/>
+      <path d="M604 530 L620 484 L634 488 L618 534 Z" fill="#849CB5"/>
+      <circle cx="536" cy="482" r="8.5" fill="#FFF9EA"/>
+      <circle cx="628" cy="480" r="8.5" fill="#FFF9EA"/>
+      <path d="M556 530 L612 526 L616 584 L554 588 Z" fill="#849CB5"/>
+      <rect x="556" y="556" width="58" height="10" rx="4" fill="#FF7457"/>
+      <circle cx="584" cy="506" r="24" fill="#F8D98D"/>
+      <!-- Pirate Bandana + Goatee -->
+      <path d="M560 498 C564 474 604 474 608 498 Z" fill="#7C7580"/>
+      <path d="M604 492 L620 486 L616 498 Z" fill="#7C7580"/>
+      <path d="M578 526 L584 536 L590 526 Z" fill="#4A3527"/>
+
+      <!-- Second Comical Surprised Pirate Crewmate -->
+      <path d="M648 542 L636 502 L648 498 L660 538 Z" fill="#E3B472"/>
+      <path d="M694 538 L708 498 L720 502 L706 542 Z" fill="#E3B472"/>
+      <circle cx="638" cy="496" r="8" fill="#FFF9EA"/>
+      <circle cx="716" cy="496" r="8" fill="#FFF9EA"/>
+      <path d="M652 538 L702 534 L706 586 L650 590 Z" fill="#B58748"/>
+      <circle cx="676" cy="516" r="21" fill="#F8D98D"/>
+      <path d="M656 510 C660 490 694 490 698 510 Z" fill="#7C7580"/>
+
+      <!-- Tilted Pirate Boat Hull -->
+      <path d="M490 554 L554 574 L706 558 L758 528 C750 598 716 644 670 656 L556 662 C518 654 496 616 490 554 Z" fill="#7C7580"/>
+      <path d="M500 586 L748 568 C738 614 710 646 670 656 L556 662 C522 656 506 628 500 586 Z" fill="#849CB5"/>
+    </g>
+
+    <!-- Dynamic Layered White Sea Foam Wreathing Each Hull (NO floating white "eyes"!) -->
+    <path d="M74 606 C108 572 156 574 188 602 C222 574 270 576 300 606 C334 576 382 576 414 606 C366 632 124 632 74 606 Z" fill="#FFFDF6"/>
+    <path d="M466 660 C500 624 552 626 582 656 C616 624 668 626 698 656 C728 630 772 632 796 660 C744 690 514 690 466 660 Z" fill="#FFFDF6"/>
+    <path d="M812 574 C842 546 886 548 914 572 C942 548 986 546 1014 570 C1042 544 1084 546 1110 572 C1068 596 856 596 812 574 Z" fill="#FFFDF6"/>
+    <!-- Gentle Foreground Wave Crest Ripples (Natural Flowing Sea, Zero Floating Oval Blobs!) -->
+    <path d="M96 706 C132 690 170 692 204 706 C238 692 274 692 308 706" fill="none" stroke="#FFFDF6" stroke-width="6"/>
+    <path d="M846 708 C882 692 920 694 954 708 C988 694 1024 694 1058 708" fill="none" stroke="#FFFDF6" stroke-width="6"/>
+    <path d="M476 748 C516 732 560 734 600 748 C640 734 684 734 724 748" fill="none" stroke="#A6EBF5" stroke-width="5"/>
   </g>
-  <g id="outline" fill="none" stroke="#5A402C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M114 208 L258 196"/>
-    <path d="M106 258 L264 248"/>
-    <path d="M108 308 L256 300"/>
-    <path d="M268 246 L390 236"/>
-    <path d="M262 292 L394 284"/>
-    <path d="M264 336 L386 330"/>
-    <path d="M1086 212 L942 200"/>
-    <path d="M1094 262 L936 252"/>
-    <path d="M1092 312 L944 304"/>
-    <path d="M932 250 L810 240"/>
-    <path d="M938 296 L806 288"/>
-    <path d="M936 340 L814 334"/>
-    <path d="M424 432 C476 392 528 386 582 406" stroke-width="5"/>
-    <ellipse cx="590" cy="410" rx="22" ry="10" stroke-width="4"/>
-    <path d="M776 436 C722 396 664 392 608 412" stroke-width="5"/>
-    <circle cx="346" cy="376" r="2.5" fill="#4A3527"/>
-    <path d="M340 385 C345 389 351 389 355 385"/>
-    <circle cx="410" cy="396" r="2.5" fill="#4A3527"/>
-    <circle cx="854" cy="380" r="2.5" fill="#4A3527"/>
-    <path d="M845 389 C849 393 855 393 860 389"/>
-    <circle cx="792" cy="400" r="2.5" fill="#4A3527"/>
-    <circle cx="553" cy="470" r="2.5" fill="#4A3527"/>
-    <circle cx="567" cy="470" r="2.5" fill="#4A3527"/>
-    <circle cx="560" cy="482" r="4.5"/>
-    <circle cx="645" cy="478" r="2.5" fill="#4A3527"/>
-    <circle cx="659" cy="478" r="2.5" fill="#4A3527"/>
-    <circle cx="652" cy="489" r="4"/>
-    <path d="M408 270 L408 260"/>
-    <path d="M442 292 L450 284"/>
-    <path d="M374 292 L366 284"/>
-    <path d="M792 274 L792 264"/>
-    <path d="M758 296 L750 288"/>
-    <path d="M826 296 L834 288"/>
+
+  <!-- ==================== 3. OUTLINE & EXPRESSIVE LINE DETAILS ==================== -->
+  <g id="outline" fill="none" stroke="#5A402C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left Flagship Sail Battens -->
+    <path d="M98 198 L256 186"/>
+    <path d="M90 252 L262 240"/>
+    <path d="M94 306 L254 296"/>
+    <path d="M266 240 L400 228"/>
+    <path d="M260 290 L404 280"/>
+    <path d="M262 338 L394 330"/>
+    <!-- Right Ship Sail Battens -->
+    <path d="M1086 238 L956 228"/>
+    <path d="M1092 284 L950 274"/>
+    <path d="M1090 328 L956 320"/>
+    <path d="M948 272 L838 262"/>
+    <path d="M952 314 L836 306"/>
+    <path d="M950 354 L842 346"/>
+
+    <!-- Clean Grappling Ropes Tying Pirate Hull/Bow to Both Treasure Ships (Never Crossing Faces!) -->
+    <path d="M446 474 C478 524 494 548 518 564" stroke-width="4.2"/>
+    <path d="M806 468 C780 510 764 530 738 544" stroke-width="4.2"/>
+
+    <!-- Torch Sparkle Rays -->
+    <path d="M430 264 L430 252" stroke="#FFC93C" stroke-width="3.5"/>
+    <path d="M466 286 L476 278" stroke="#FFC93C" stroke-width="3.5"/>
+    <path d="M394 286 L384 278" stroke="#FFC93C" stroke-width="3.5"/>
+    <path d="M836 304 L836 294" stroke="#FFC93C" stroke-width="3"/>
+    <path d="M806 322 L798 316" stroke="#FFC93C" stroke-width="3"/>
+
+    <!-- Character Expressions -->
+    <!-- Zheng He -->
+    <circle cx="322" cy="378" r="2.8" fill="#4A3527" stroke="none"/>
+    <path d="M314 388 C320 393 326 392 330 388" stroke-width="2.8"/>
+    <!-- Left Torch Sailor -->
+    <circle cx="400" cy="388" r="2.6" fill="#4A3527" stroke="none"/>
+    <path d="M394 396 C398 400 404 400 408 396" stroke-width="2.6"/>
+    <!-- Right Ship Sailor -->
+    <circle cx="882" cy="390" r="2.6" fill="#4A3527" stroke="none"/>
+    <path d="M876 398 C880 402 886 402 890 398" stroke-width="2.6"/>
+    <!-- Surprised Pirate Chief -->
+    <circle cx="576" cy="504" r="3" fill="#4A3527" stroke="none"/>
+    <circle cx="592" cy="504" r="3" fill="#4A3527" stroke="none"/>
+    <ellipse cx="584" cy="516" rx="4.5" ry="5.5" fill="#4A3527" stroke-width="2.5"/>
+    <!-- Surprised Crewmate -->
+    <circle cx="669" cy="514" r="2.8" fill="#4A3527" stroke="none"/>
+    <circle cx="683" cy="514" r="2.8" fill="#4A3527" stroke="none"/>
+    <circle cx="676" cy="525" r="4" fill="#4A3527" stroke-width="2.4"/>
   </g>
 </svg>

@@ -147,25 +147,61 @@
   fill: #fff;
 }
 
-/* ---------- 配对 ---------- */
+/* ---------- 配对：左地名 ｜ 线廊 ｜ 右礼物 ---------- */
+/* 三列网格：左右两张卡放进同一组行里，同一行等高，上下边对齐；
+   中间那列（72px）留空当「线廊」，配对成功后连接线从这里穿过。 */
 .match-row {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+  row-gap: 10px;
+  max-width: 660px;
+  margin: 0 auto;
 }
 
-.match-col {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.match-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* pathLength=1 归一化后，用 dashoffset 做「一笔画完」的入场；偏好减少动效时由 base.css 全局兜底 */
+.match-lines__path {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 5;
+  stroke-linecap: round;
+  animation: matchLineIn 0.42s ease-out both;
+}
+
+@keyframes matchLineIn {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
 .mitem {
+  /* 压在连接线上层：线只在中间线廊露出，两端藏进卡片边框 */
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
+  min-height: 72px;
   background: #fff;
   border: 3px solid var(--chip-line);
   border-radius: var(--r-sm);
@@ -175,6 +211,17 @@
   text-align: center;
   transition: 0.15s;
   line-height: 1.4;
+}
+
+/* 左卡只有地名，和右卡同一行后会有富余高度：字号提到 14px，读起来不显空 */
+.mitem:not(.mitem--right) > span {
+  font-size: var(--fs-md);
+}
+
+/* 右列卡片内容更多（小图 + 名字 + 提示），左列跟着同行拉伸，
+   所以两列在每一行都是上下边对齐的 */
+.mitem--right {
+  min-height: 88px;
 }
 
 .mitem:hover {
@@ -411,5 +458,24 @@
   .compass-game {
     width: 192px;
     height: 192px;
+  }
+
+  /* 窄屏：线廊收窄到 40px，卡片内边距与字号同步压一档 */
+  .match-row {
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .mitem {
+    min-height: 64px;
+    padding: 8px 4px;
+  }
+
+  .mitem--right {
+    min-height: 76px;
+  }
+
+  .match-lines__path {
+    stroke-width: 3;
   }
 }

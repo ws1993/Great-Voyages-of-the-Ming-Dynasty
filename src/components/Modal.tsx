@@ -20,7 +20,7 @@ export function Modal({
 }: {
   open: boolean
   title?: string
-  size?: 'md' | 'lg'
+  size?: 'md' | 'lg' | 'wide'
   onClose: () => void
   children: ReactNode
   footer?: ReactNode
@@ -57,7 +57,7 @@ export function Modal({
     <div className="modal" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
       <div
         ref={cardRef}
-        className={'modal__card' + (size === 'lg' ? ' modal__card--lg' : '')}
+        className={'modal__card' + (size === 'md' ? '' : ' modal__card--' + size)}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
       >
