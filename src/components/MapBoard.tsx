@@ -163,6 +163,8 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
   const visitedSet = new Set(visited)
   const focusIdx = focus ? stops.indexOf(focus) : -1
   const reachedIdx = stops.reduce((acc, id, i) => (visitedSet.has(id) ? i : acc), 0)
+  /** 「还没出发」与「已抵达第 1 站」在站点进度上同为 0，靠这一位区分两者的船态 */
+  const departed = visited.length > 0
   const nextIdx = stops.findIndex((id) => !visitedSet.has(id))
   const explored = stops.filter((id) => visitedSet.has(id)).length
   const progressPct = stops.length ? Math.round((explored / stops.length) * 100) : 0
@@ -214,13 +216,21 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
       facingRef.current = -1
     }
 
-    // 船位只前进不后退：回看已经走过的站，只挪焦点高亮，宝船留在最远处，避免来回跳
+    // 船位取「焦点站」与「已走过最远站」中较大者：
+    // 正常推进（含「上一站」退一步）时两者同步，宝船跟着焦点一起挪；
+    // 只有点地图上靠前的港口「回看」时焦点才落后于进度，此时船留在最远处不乱跳。
     const focusIdxNow = focus ? stops.indexOf(focus) : 0
     const shipIdx = Math.max(focusIdxNow >= 0 ? focusIdxNow : 0, reachedIdx)
-    const target = lengthsRef.current[shipIdx] ?? targetRef.current
-    if (target === undefined) return
+    const stationLen = lengthsRef.current[shipIdx]
+    if (stationLen === undefined) return
+    // 船位停在站点圆心，不做泊位偏移：全线一致，不改变原有构图。
+    //「未出发」与「已抵达第 1 站」靠船态区分（is-moored），不靠位移。
+    const target = stationLen
     targetRef.current = target
 
+    // 出发港既是起点又是第 1 站：两态船位完全相同，
+    // 所以用「未整装」船态（半透明 + 小一号 + 收帆）把「还没出发」画出来。
+    shipRef.current?.classList.toggle('is-moored', !departed)
     const ship = shipRef.current
     const track = trackRef.current
     if (!ship || !track) return
@@ -294,7 +304,7 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
       ship.classList.remove('is-sailing')
       ship.classList.remove('is-arrived')
     }
-  }, [voyage.n, stops, focus, reachedIdx])
+  }, [voyage.n, stops, focus, reachedIdx, departed])
 
   useEffect(() => () => cancelAnimationFrame(rafRef.current), [])
 
@@ -613,7 +623,7 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
         <button className="btn btn--ghost" type="button" onClick={onReset}>
           重新开始
         </button>
-        <button className="btn" type="button" onClick={onPrev} disabled={focusIdx <= 0}>
+        <button className="btn" type="button" onClick={onPrev} disabled={reachedIdx <= 0}>
           上一站
         </button>
         <button

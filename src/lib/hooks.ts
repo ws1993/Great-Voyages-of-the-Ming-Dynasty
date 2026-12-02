@@ -196,6 +196,8 @@ export function useProgress(): {
   setVoyage(voyageN: number): void
   /** 一次记下若干站：点到第 i 站时，沿途第 1..i 站一并算走过（船位与进度同源） */
   visitStops(voyageN: number, stopIds: string[]): void
+  /** 「上一站」退一步：把本轮探索收敛成 keepIds（历史足迹不动，星星与徽章不受影响） */
+  trimRun(voyageN: number, keepIds: string[]): void
   completeTask(voyageN: number): void
   completeQuiz(voyageN: number): void
   unlockAnimals(ids: string[], voyageN?: number): void
@@ -243,6 +245,24 @@ export function useProgress(): {
         visited:
           freshAll.length === 0 ? prev.visited : { ...prev.visited, [voyageN]: [...allList, ...freshAll] },
       }
+    })
+  }, [])
+
+  /**
+   * 「上一站」退一步：把本轮探索**收敛**到 keepIds。
+   *
+   * 只动 run（地图上的船与进度条看它），历史足迹 visited 一律不动，
+   * 所以退一步不会回收已经拿到的星星、徽章与图鉴——与「重新开始」是同一条边界。
+   * 用过滤而不是截断：run 记的是「点站的先后」，不是站点顺序，按 id 收敛才不会错位。
+   */
+  const trimRun = useCallback((voyageN: number, keepIds: string[]) => {
+    setProgress((prev) => {
+      const runList = prev.run[voyageN] ?? []
+      if (runList.length === 0) return prev
+      const keep = new Set(keepIds)
+      const next = runList.filter((id) => keep.has(id))
+      if (next.length === runList.length) return prev
+      return { ...prev, run: { ...prev.run, [voyageN]: next } }
     })
   }, [])
 
@@ -338,6 +358,7 @@ export function useProgress(): {
     setSound,
     setVoyage,
     visitStops,
+    trimRun,
     completeTask,
     completeQuiz,
     unlockAnimals,

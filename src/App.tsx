@@ -37,6 +37,7 @@ export default function App(): JSX.Element {
     setSound,
     setVoyage,
     visitStops,
+    trimRun,
     completeTask,
     completeQuiz,
     unlockAnimals,
@@ -121,31 +122,38 @@ export default function App(): JSX.Element {
   }
 
   /**
-   * 点站点 = 走到这一站。
+   * 点站点 = 走到这一站，前前后后都算。
    *
-   * 船位看「当前站在本程里的序号」，进度条看站点列表：只要两者能各说各话，
-   * 「跳着点靠后的站」就会让闪动的下一站落回船后方，宝船来回倒着开。
-   * 所以点第 i 站时，把沿途第 1..i 站一并记成走过，船就只往前开。
+   * 船位与进度同源：点哪一站，本轮探索就收敛到那一站——
+   * 往前点（跳过中间站）把沿途补记成走过；往后点（回头点已走过的站）
+   * 把后面的站退回可重走，宝船也就跟着开回去。
+   * 历史足迹 visited 只增不减，所以回退不会回收星星、徽章与图鉴。
    */
   const visitPort = useCallback(
     (id: string) => {
       const idx = voyage.stops.indexOf(id)
-      const passed = idx > 0 ? voyage.stops.slice(0, idx + 1) : [id]
-      const revisited = run.includes(id)
+      if (idx < 0) return
+      const passed = voyage.stops.slice(0, idx + 1)
+      // 已走过的最远一站：比它靠前就是回退，比它靠后就是前进
+      const reachedIdx = voyage.stops.reduce((acc, s, i) => (run.includes(s) ? i : acc), 0)
+      const retreating = idx < reachedIdx
       const skipped = passed.filter((s) => s !== id && !run.includes(s))
       visitStops(voyageN, passed)
+      trimRun(voyageN, passed)
       setFocus(id)
-      const tail = revisited
-        ? '（这回再看一遍，说不定有新发现。）'
+      const tail = retreating
+        ? `（退回这一站，后面的 ${reachedIdx - idx} 站要重新走一遍；星星和徽章都留着。）`
         : skipped.length > 0
           ? `（一路顺风过来，中途没停的 ${skipped.length} 站也算走过了。）`
-          : ''
+          : run.includes(id)
+            ? '（这回再看一遍，说不定有新发现。）'
+            : ''
       setNote(noteFor(id, tail))
-      sound('gem')
+      sound(retreating ? 'ok' : 'gem')
     },
     // noteFor 只依赖纯数据，不需要进依赖
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [run, visitStops, voyageN, voyage, sound],
+    [run, visitStops, trimRun, voyageN, voyage, sound],
   )
 
   const nextPort = useCallback(() => {
@@ -157,13 +165,33 @@ export default function App(): JSX.Element {
     visitPort(next)
   }, [voyage.stops, run, visitPort, notify])
 
+  /**
+   * 「上一站」= 真退一步：船退一格，「已探索 N/7」跟着减一格，下一站重新指向它。
+   *
+   * 只退 run（本轮探索），历史足迹 visited 与星星徽章一律不动。
+   * 已经在第一站时不再退——再往前就是出发点，那件事归「重新开始」，
+   * 两个按钮不要抢同一个动作。
+   */
   const prevPort = useCallback(() => {
-    const idx = focus === null ? -1 : voyage.stops.indexOf(focus)
-    const prev = idx > 0 ? voyage.stops[idx - 1] : voyage.stops[0]
-    setFocus(prev)
-    setNote(noteFor(prev))
+    if (run.length === 0) {
+      notify('还没出发，没有上一站可退')
+      return
+    }
+    // 船位跟着「已走过的最远一站」走，退一步就是退到它的前一站
+    const reachedIdx = voyage.stops.reduce((acc, id, i) => (run.includes(id) ? i : acc), 0)
+    if (reachedIdx <= 0) {
+      notify('已经在第一站了，再往前就是出发点，想整程重走点「重新开始」')
+      return
+    }
+    const backIdx = reachedIdx - 1
+    const backTo = voyage.stops[backIdx]
+    trimRun(voyageN, voyage.stops.slice(0, backIdx + 1))
+    setFocus(backTo)
+    setNote(noteFor(backTo, '（退回到这一站，后面的站要重新走一遍；已经拿到的星星和徽章都留着。）'))
+    sound('ok')
+    // noteFor 只依赖纯数据，不需要进依赖
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focus, voyage.stops])
+  }, [run, voyage.stops, trimRun, voyageN, sound, notify])
 
   /** 「重新开始」：船回起点 + 本轮探索清零；历史足迹不动，星星与徽章留着 */
   const resetRoute = useCallback(() => {

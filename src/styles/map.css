@@ -492,6 +492,7 @@
 
 .ship {
   pointer-events: none;
+  transition: opacity 0.35s ease;
 }
 
 .float {
@@ -503,6 +504,7 @@
 .ship-arrive {
   transform-box: fill-box;
   transform-origin: center;
+  transition: transform 0.35s var(--ease-out, ease-out);
 }
 
 .ship.is-arrived .ship-arrive {
@@ -576,6 +578,38 @@
 
 .ship.is-sailing .ship-wake-line {
   animation-duration: 0.55s;
+}
+
+/* 未出发：船还泊在出发港没整装——半透明 + 小一号，收帆、浪花与尾迹一并收住。
+   出发后长大变实，用来区分「已抵达第 1 站」（出发港同时是起点和第 1 站，船位相同） */
+.ship.is-moored {
+  opacity: 0.55;
+}
+
+.ship.is-moored .ship-arrive {
+  transform: scale(0.85);
+}
+.ship.is-moored .float {
+  animation-duration: calc(var(--ship-bob-dur, var(--dur-bob, 3.4s)) * 1.7);
+}
+
+.ship.is-moored .ship-sails {
+  animation: none;
+  transform: scaleY(0.84);
+}
+
+.ship.is-moored .ship-flag {
+  animation-duration: calc(var(--flag-dur, 1.7s) * 2.4);
+}
+
+.ship.is-moored .ship-bow-foam {
+  animation: none;
+  opacity: 0.5;
+}
+
+.ship.is-moored .ship-wake {
+  opacity: 0.05;
+  transform: scaleX(0.45);
 }
 
 .cloud {
