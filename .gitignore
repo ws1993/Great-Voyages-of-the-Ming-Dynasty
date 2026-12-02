@@ -29,3 +29,9 @@ Thumbs.db
 .vercel
 # agent host artifacts
 .pi/
+
+# image-compress 无损压缩备份（原图回滚点，不入库）
+.image-compress/
+
+# 宣传物料（录屏/混音脚本与本地生成的媒体，不入库）
+promo/
