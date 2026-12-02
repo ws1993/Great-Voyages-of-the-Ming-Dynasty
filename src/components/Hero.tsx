@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { JSX } from 'react'
 import { VOYAGES } from '../data/voyages'
-import { BadgeArt, IconArt, assetUrl } from '../lib/art'
+import { BadgeArt, assetUrl } from '../lib/art'
 
 /* ============================================================
    一、顶栏：作品标识 + 页头横幅/宝船 HUD + 进度读数 + 四个入口
@@ -66,7 +66,14 @@ export function TopBar({
 
       <div className="hero__brand">
         <span className="hero__ship" aria-hidden="true">
-          <IconArt kind="ship" size={42} decorative />
+          <img
+            className="hero__logo"
+            src="./favicon.svg"
+            alt=""
+            width={52}
+            height={52}
+            draggable={false}
+          />
         </span>
         <div className="hero__id">
           <div className="hero__head">

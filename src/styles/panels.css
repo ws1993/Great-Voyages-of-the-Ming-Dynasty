@@ -1082,11 +1082,10 @@ table.timeline-table tr.is-current td {
   min-width: 0;
 }
 
-/* 船图缩一号（58 → 48），与压缩后的两行文字同高 */
+/* 破浪宝船徽自带圆角粗框，略放大到 52px 让外框与两行标题同高且无双层框 */
 .hero--bar .hero__ship {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 52px;
+  height: 52px;
 }
 
 /* 徽标缩成小标签，贴在标题前面 */
