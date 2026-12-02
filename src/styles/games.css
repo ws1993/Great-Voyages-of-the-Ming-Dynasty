@@ -127,6 +127,18 @@
   opacity: 0.85;
 }
 
+/* 焦点环画进图形里：方位是 SVG <g> 按钮，浏览器默认焦点框会显示成一个方块黑框
+   （与 map.css 的 .port / .land-animal / .seek-target / .map-egg 同一处理） */
+.cw:focus,
+.cw:focus-visible {
+  outline: none;
+}
+
+.cw:focus-visible circle {
+  stroke: var(--blue);
+  stroke-width: 3.5;
+}
+
 .cw.ok circle {
   fill: var(--green);
 }
