@@ -369,7 +369,7 @@ console.log('页数', pages.length, '站点', document.querySelectorAll('.hb-pag
 
 ```js
 const sel = ['.hero', '.board', '.board-top', '.map-wrap', '.explorer', '.legend',
-             '.panel > *', '.voyage-bar', '.site-footer'];
+             '.panel > *'];  // .voyage-bar / .site-footer 已退役，见 §12
 console.table(sel.map(s => {
   const el = document.querySelector(s); if (!el) return { 选择器: s, 缺失: true };
   const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
@@ -380,7 +380,7 @@ console.table(sel.map(s => {
 ```
 
 通过标准：
-- `.hero`、`.board`、`.panel > *`、`.voyage-bar` 的 `left` **完全相同**（同一列对齐）。
+- `.hero`、`.board`、`.panel > *` 的 `left` **完全相同**（同一列对齐）。
 - `.board` 的 `right` 与 `.stage` 右栏第一张卡的 `right` 属于同一栅格（不是相等，而是同源 gap）。
 - 所有 `padding` 数值能被 4 整除。
 - 圆角只出现在 4 个允许值内；描边只出现在 2/3/5（±0.5）。
@@ -488,3 +488,46 @@ Select-String -Path src\styles\*.css -Pattern 'font-size:\s*([0-9.]+)px' -AllMat
 - 水母 / 珊瑚 / 海星保持静止（同时"在动"的装饰控制在 3 个）；
 - 天气不做实时天气、不做随机切换、不做闪电；
 - 未新增任何素材位（素材位脚本硬锁 48，见 §7）。
+
+---
+
+## 12. 实施记录二：两个「占高度」的控件收敛（2026-12）
+
+### 12.1 需求
+
+用户看图后提了两条：
+
+1. 页脚那两行史料说明（「卡通示意地图，不画现代国界……」）**不要放在下面**，改成专门的「关于」入口，点开在弹窗里说明；
+2. 底部「选择航次」那一整条**能不能悬浮、默认隐藏、想换时呼出**，这样不占高度。
+
+两条指向同一件事：**常驻的辅助信息都在跟地图抢首屏高度**。
+
+### 12.2 做法
+
+| 项 | 改前 | 改后 |
+| :--- | :--- | :--- |
+| 航次选择 | 页面底部常驻一条 `.voyage-bar`（标题 + 7 个按钮），始终占约 110px | 顶栏新增「第 N 次航次 ▾」按钮；点开是 `.voyage-dock` 全屏浮层（遮罩 + 居中面板）。**收起时不渲染 DOM**，高度完全不占 |
+| 页脚说明 | `<footer class="site-footer">` 两行小字常驻页面最底 | 顶栏新增「关于」按钮 → `Modal` 里的 `AboutSheet`：作品简介 + 地图与年表 + 怎么玩 + 记录与存档 |
+| 呼出方式 | 只能滚到底部点 | 顶栏按钮 / 键盘 `V`；收起：`Esc` / 点遮罩 / 右上角 ✕ / 选中航次后自动收起 |
+
+### 12.3 与既有体系对接（不新增第二套规矩）
+
+- 浮层复用 `Modal` 的行为约定：`role="dialog"` + `aria-modal`、打开时锁背景滚动并在关闭时还原、焦点进面板、`Esc` 关闭；
+- 视觉沿用现有语言：遮罩 `rgba(74,53,39,.5)`、面板 `--paper-deep` + 5px `--line` 描边 + `--r-strip` 圆角 + `0 10px 0 var(--gold-deep)` 硬阴影，与 `.modal__card` 同档；
+- 层级：`.voyage-dock` `z-index: 60` < `.modal` 70 < `.toast` 90，不会盖住任务/图鉴弹层；
+- 动效：入场用现成的 `fadeIn` + `popIn`，`prefers-reduced-motion` 下由 `base.css` 全局规则退化为瞬时切换。
+
+### 12.4 实测数据
+
+| 检查项 | 结果 |
+| :--- | :--- |
+| 浮层收起时的页面高度 | 比改动前更矮（少掉航次条 + 页脚两块）；浮层展开时 `document.scrollHeight` **不变**（`position: fixed`，不参与布局） |
+| 打开 / 关闭路径 | 按钮开 → 面板内 7 个航次按钮；选第 3 次后浮层自动收起、顶栏按钮变「第 3 次航次」、地图标题同步「第三次」 |
+| 键盘 | `V` 打开、`Esc` 收起、点遮罩收起三条均通过；打开时 `body.overflow = hidden`，关闭后还原为空 |
+| 关于弹层 | 标题「关于本站」，三小节（地图与年表 / 怎么玩 / 记录与存档）+ 简介齐全，内容不溢出、无内层滚动 |
+| 构建 | `npm run typecheck`、`npm run build` 全绿 |
+
+### 12.5 顺带修掉的一个裁切
+
+页脚移除后 `.page` 底部内边距被收到 `0`，实测页面底部两张卡（本程目标 / 航海手册）的 5px 描边与 `0 4px 0` 硬阴影会被文档末尾裁掉。
+已把底部内边距恢复为 `28px`（窄屏 `24px`），只动底部数值，顶部与侧边不动。
