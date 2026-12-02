@@ -8,6 +8,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { VOYAGES } from '../data/voyages'
 
 /* ============================================================
    一、进度存档
@@ -59,6 +60,28 @@ function defaultProgress(): Progress {
   }
 }
 
+/**
+ * 按「第 1 站…最远到过的第 i 站」补齐中间站。
+ *
+ * 船位由「当前站在本程里的序号」决定，进度条看站点列表：两者必须同源，
+ * 否则「跳着点了靠后的站」会让闪动的下一站落在船后方，宝船倒着开回去。
+ * 所以凡是到过第 i 站，就把沿途 1..i 站一并算走过。
+ */
+function fillPassedStops(list: string[], voyageN: number): string[] {
+  const stops = VOYAGES[voyageN - 1]?.stops
+  if (!stops) return list
+  let far = -1
+  for (const id of list) {
+    const i = stops.indexOf(id)
+    if (i > far) far = i
+  }
+  if (far <= 0) return list
+  const filled = [...list]
+  for (let i = 0; i <= far; i++) {
+    if (!filled.includes(stops[i])) filled.push(stops[i])
+  }
+  return filled
+}
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -84,7 +107,10 @@ function readProgress(): Progress {
       for (const [key, value] of Object.entries(data.visited)) {
         const n = Number(key)
         if (!Number.isFinite(n) || !Array.isArray(value)) continue
-        base.visited[n] = value.filter((item): item is string => typeof item === 'string')
+        base.visited[n] = fillPassedStops(
+          value.filter((item): item is string => typeof item === 'string'),
+          n,
+        )
       }
     }
 
@@ -93,7 +119,10 @@ function readProgress(): Progress {
       for (const [key, value] of Object.entries(data.run)) {
         const n = Number(key)
         if (!Number.isFinite(n) || !Array.isArray(value)) continue
-        base.run[n] = value.filter((item): item is string => typeof item === 'string')
+        base.run[n] = fillPassedStops(
+          value.filter((item): item is string => typeof item === 'string'),
+          n,
+        )
       }
     }
     for (const [key, value] of Object.entries(base.visited)) {
@@ -165,11 +194,15 @@ export function useProgress(): {
   progress: Progress
   setSound(on: boolean): void
   setVoyage(voyageN: number): void
-  visitStop(voyageN: number, stopId: string): void
+  /** 一次记下若干站：点到第 i 站时，沿途第 1..i 站一并算走过（船位与进度同源） */
+  visitStops(voyageN: number, stopIds: string[]): void
   completeTask(voyageN: number): void
   completeQuiz(voyageN: number): void
   unlockAnimals(ids: string[], voyageN?: number): void
   addLog(entry: LogEntry): void
+  /** 补齐缺失的「点亮徽章」记录：只写日志里还没有的那几程（同一枚不会重复记） */
+  logBadges(voyageNs: number[]): void
+  /** 整体重置：星星、徽章、图鉴、日志、航次全部回到初始值，音效偏好保留 */
   reset(): void
   /** 只把本程的探索进度清零（船回到起点），已得的星星与徽章保留 */
   resetVoyage(voyageN: number): void
@@ -195,19 +228,20 @@ export function useProgress(): {
     setProgress((prev) => (prev.voyage === voyageN ? prev : { ...prev, voyage: voyageN }))
   }, [])
 
-  const visitStop = useCallback((voyageN: number, stopId: string) => {
+  const visitStops = useCallback((voyageN: number, stopIds: string[]) => {
     setProgress((prev) => {
       const runList = prev.run[voyageN] ?? []
       const allList = prev.visited[voyageN] ?? []
-      const inRun = runList.includes(stopId)
-      const inAll = allList.includes(stopId)
-      if (inRun && inAll) return prev
+      const freshRun = stopIds.filter((id) => !runList.includes(id))
+      const freshAll = stopIds.filter((id) => !allList.includes(id))
+      if (freshRun.length === 0 && freshAll.length === 0) return prev
       return {
         ...prev,
         // 本轮探索：会被「重新开始」清零，地图与进度条只看它
-        run: inRun ? prev.run : { ...prev.run, [voyageN]: [...runList, stopId] },
+        run: freshRun.length === 0 ? prev.run : { ...prev.run, [voyageN]: [...runList, ...freshRun] },
         // 历史足迹：只增不减，星星与徽章只看它
-        visited: inAll ? prev.visited : { ...prev.visited, [voyageN]: [...allList, stopId] },
+        visited:
+          freshAll.length === 0 ? prev.visited : { ...prev.visited, [voyageN]: [...allList, ...freshAll] },
       }
     })
   }, [])
@@ -239,6 +273,25 @@ export function useProgress(): {
     setProgress((prev) => ({ ...prev, log: withLog(prev, entry) }))
   }, [])
 
+  /**
+   * 补齐「点亮徽章」的史册记录：只补日志里还没有的那几程，一次写进去。
+   *
+   * 为什么不用 addLog 在 effect 里循环补：effect 里读到的 `progress.log` 是这一轮渲染的
+   * 旧快照；StrictMode 下挂载期 effect 会跑两遍，两遍都看到「还没有记录」，于是同一枚徽章
+   * 被写进两条日志（实测出现过相隔 1ms 的两条）。去重必须交给状态更新函数，`prev` 才是权威。
+   */
+  const logBadges = useCallback((voyageNs: number[]) => {
+    setProgress((prev) => {
+      const missing = voyageNs.filter(
+        (n) => !prev.log.some((e) => e.kind === 'badge' && e.voyage === n),
+      )
+      if (missing.length === 0) return prev
+      const now = Date.now()
+      const fresh: LogEntry[] = missing.map((n) => ({ ts: now, kind: 'badge', voyage: n }))
+      return { ...prev, log: [...fresh, ...prev.log].slice(0, LOG_LIMIT) }
+    })
+  }, [])
+
   const unlockAnimals = useCallback((ids: string[], voyageN?: number) => {
     setProgress((prev) => {
       const merged = [...prev.animals]
@@ -258,10 +311,15 @@ export function useProgress(): {
     })
   }, [])
 
+  /**
+   * 整体重置：回到第一次远航的全新状态，可以重新玩一遍。
+   *
+   * 音效开关是这台设备的偏好、不算「进度」，所以重置时保留——
+   * 别把家长调好的静音悄悄打开。写盘交给上面那个「progress 一变就存」的副作用，
+   * 这里不再单独 saveProgress，避免两处 owner 抢着写同一个 key。
+   */
   const reset = useCallback(() => {
-    const fresh = defaultProgress()
-    setProgress(fresh)
-    saveProgress(fresh)
+    setProgress((prev) => ({ ...defaultProgress(), sound: prev.sound }))
   }, [])
 
   /**
@@ -279,11 +337,12 @@ export function useProgress(): {
     progress,
     setSound,
     setVoyage,
-    visitStop,
+    visitStops,
     completeTask,
     completeQuiz,
     unlockAnimals,
     addLog,
+    logBadges,
     reset,
     resetVoyage,
   }
@@ -293,7 +352,22 @@ export function useProgress(): {
    二、音效（Web Audio 现场合成）
    ============================================================ */
 
-export type SoundKind = 'ok' | 'bad' | 'gem' | 'win'
+export type SoundKind =
+  | 'ok'
+  | 'bad'
+  | 'gem'
+  | 'win'
+  | 'egg-whale'
+  | 'egg-dolphin'
+  | 'egg-jelly'
+  | 'egg-gull'
+  | 'egg-star'
+  | 'egg-coral'
+  | 'egg-treasure'
+  | 'egg-compass'
+  | 'egg-depot'
+  | 'egg-palm'
+  | 'egg-sun'
 
 /**
  * 一个短音：从 start 开始、持续 dur 秒。
@@ -364,12 +438,61 @@ export function useSound(enabled: boolean): { play: (kind: SoundKind) => void } 
           // 高音两连
           blip(ctx, 1046.5, t0, 0.08, 'triangle', 0.1)
           blip(ctx, 1568, t0 + 0.07, 0.1, 'triangle', 0.09)
-        } else {
+        } else if (kind === 'win') {
           // 四音上行琶音
           blip(ctx, 523.25, t0, 0.1, 'sine')
           blip(ctx, 659.25, t0 + 0.09, 0.1, 'sine')
           blip(ctx, 783.99, t0 + 0.18, 0.1, 'sine')
           blip(ctx, 1046.5, t0 + 0.27, 0.26, 'sine')
+        } else if (kind === 'egg-whale') {
+          // 鲸歌：深沉滑音 + 柔和回响
+          blip(ctx, 150, t0, 0.26, 'sine', 0.13, 220)
+          blip(ctx, 215, t0 + 0.22, 0.32, 'sine', 0.11, 125)
+        } else if (kind === 'egg-dolphin') {
+          // 海豚：欢快高音两连唧唧
+          blip(ctx, 980, t0, 0.09, 'sine', 0.1, 1720)
+          blip(ctx, 1240, t0 + 0.11, 0.11, 'sine', 0.1, 1980)
+        } else if (kind === 'egg-jelly') {
+          // 水母：软绵绵水下「啵」
+          blip(ctx, 320, t0, 0.14, 'sine', 0.12, 640)
+        } else if (kind === 'egg-gull') {
+          // 海鸥：高音滑落再扬起
+          blip(ctx, 1380, t0, 0.14, 'triangle', 0.08, 920)
+          blip(ctx, 1220, t0 + 0.16, 0.12, 'triangle', 0.07, 1520)
+        } else if (kind === 'egg-star') {
+          // 海星：清脆小星芒三连
+          blip(ctx, 880, t0, 0.08, 'triangle', 0.09)
+          blip(ctx, 1174.66, t0 + 0.07, 0.08, 'triangle', 0.09)
+          blip(ctx, 1760, t0 + 0.14, 0.14, 'triangle', 0.08)
+        } else if (kind === 'egg-coral') {
+          // 珊瑚：一串冒泡啵啵啵
+          blip(ctx, 380, t0, 0.07, 'sine', 0.1, 560)
+          blip(ctx, 490, t0 + 0.08, 0.07, 'sine', 0.1, 720)
+          blip(ctx, 640, t0 + 0.16, 0.09, 'sine', 0.1, 960)
+        } else if (kind === 'egg-treasure') {
+          // 宝箱：金光叮当四音
+          blip(ctx, 783.99, t0, 0.08, 'triangle', 0.1)
+          blip(ctx, 987.77, t0 + 0.06, 0.08, 'triangle', 0.1)
+          blip(ctx, 1174.66, t0 + 0.12, 0.1, 'triangle', 0.1)
+          blip(ctx, 1567.98, t0 + 0.18, 0.2, 'sine', 0.11)
+        } else if (kind === 'egg-compass') {
+          // 罗盘：咔嗒转针 + 落定叮声
+          blip(ctx, 640, t0, 0.04, 'square', 0.05)
+          blip(ctx, 820, t0 + 0.05, 0.04, 'square', 0.05)
+          blip(ctx, 1046.5, t0 + 0.11, 0.16, 'sine', 0.1)
+        } else if (kind === 'egg-depot') {
+          // 宝船厂：木槌两声轻敲
+          blip(ctx, 260, t0, 0.07, 'triangle', 0.12, 180)
+          blip(ctx, 330, t0 + 0.11, 0.09, 'triangle', 0.12, 220)
+        } else if (kind === 'egg-palm') {
+          // 椰树：椰子落地咚-弹一下
+          blip(ctx, 210, t0, 0.11, 'sine', 0.13, 105)
+          blip(ctx, 360, t0 + 0.13, 0.08, 'sine', 0.09, 460)
+        } else {
+          // 太阳：暖洋洋和弦
+          blip(ctx, 523.25, t0, 0.2, 'sine', 0.09)
+          blip(ctx, 659.25, t0 + 0.04, 0.2, 'sine', 0.09)
+          blip(ctx, 783.99, t0 + 0.08, 0.24, 'sine', 0.09)
         }
       } catch {
         /* 没有声音也绝对不能影响游戏 */

@@ -714,6 +714,50 @@ details.fact p {
   color: var(--ink-soft);
 }
 
+/* 重置进度：图鉴底部一段「危险区」，平时只有一枚虚线按钮，点开才走两段确认 */
+.collection__reset {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 2px dashed var(--rule-warm);
+  border-radius: var(--r-sm);
+  background: #fff7e4;
+}
+
+.collection__resettext {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.collection__resettext b {
+  display: block;
+  font-size: var(--fs-md);
+  font-weight: 900;
+}
+
+.collection__resettext span {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--ink-mute);
+}
+
+.collection__resetbtns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.collection__resetbtns .btn,
+.collection__reset>.btn {
+  font-size: var(--fs-sm);
+}
+
 .badges {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -1752,4 +1796,134 @@ table.timeline-table tr.is-current td {
   .voyage-dock__hint {
     display: none;
   }
+}
+
+/* ---------- 徽章卡片：点亮角标 ---------- */
+/* 光靠灰度差异不够显眼，拿到的那几枚再压一枚绿色✓角标 */
+.ccard__art {
+  position: relative;
+}
+
+.ccard__lit {
+  position: absolute;
+  top: -2px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: #fff;
+  background: var(--green-deep, #4e8f2f);
+  border: var(--stroke-xs) solid var(--line);
+  border-radius: 50%;
+  box-shadow: 0 2px 0 rgba(74, 53, 39, 0.35);
+}
+
+/* ---------- 徽章详情弹层（复用动物详情的骨架） ---------- */
+.badge-sheet__art {
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(160deg, #fff3d0, #ffe6c2);
+  border: var(--stroke-sm) dashed #dfbf8a;
+  border-radius: var(--r-md);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.badge-sheet__art.is-dark img,
+.badge-sheet__art.is-dark svg {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.badge-sheet__art.is-lit {
+  border-style: solid;
+  border-color: var(--yellow);
+  background: linear-gradient(160deg, #fff8df, #ffeec0);
+  box-shadow: inset 0 0 0 3px rgba(255, 201, 60, 0.25);
+}
+
+.badge-sheet__state {
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  color: var(--ink-faint);
+  background: #f3e7d2;
+  border: var(--stroke-xs) solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 3px 10px;
+}
+
+.badge-sheet__state.is-lit {
+  color: #fff;
+  background: var(--green-deep, #4e8f2f);
+}
+
+.badge-sheet__conds {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.badge-cond {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #fff9e8;
+  border: var(--stroke-sm) solid var(--paper-rule);
+  border-radius: var(--r-sm);
+}
+
+.badge-cond.is-done {
+  background: #f2faea;
+  border-color: #b6dd97;
+}
+
+.badge-cond__mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink-faint);
+  background: #fff;
+  border: var(--stroke-sm) solid var(--line);
+  border-radius: 50%;
+}
+
+.badge-cond.is-done .badge-cond__mark {
+  color: #fff;
+  background: var(--green-deep, #4e8f2f);
+  border-color: #3d7024;
+}
+
+.badge-cond__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.badge-cond__body b {
+  font-size: var(--fs-sm);
+  font-weight: 900;
+}
+
+.badge-cond__body small {
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.badge-sheet__foot {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
 }

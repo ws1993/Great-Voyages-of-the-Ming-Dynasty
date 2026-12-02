@@ -5,11 +5,14 @@
  * 所以这里全部是纯展示组件，不读 localStorage、不做副作用。
  */
 
+import { useState } from 'react'
 import type { JSX } from 'react'
 import { ANIMALS, ANIMAL_MAP, VOYAGES, ANIMAL_FIRST_VOYAGE } from '../data/voyages'
 import type { Animal, Voyage } from '../data/voyages'
 import { port } from '../data/ports'
 import { Art, BadgeArt, IconArt, SceneArt } from '../lib/art'
+import { badgeState, countBadges, nextCondition } from '../lib/badges'
+import type { BadgeState } from '../lib/badges'
 import type { LogEntry, Progress } from '../lib/hooks'
 
 /* ============================================================
@@ -208,11 +211,13 @@ function SoundWaveIcon({ playing }: { playing: boolean }): JSX.Element {
 
 export function AnimalSheet({
   animal,
+  voyageNote,
   playingId,
   onToggleSound,
   onClose,
 }: {
   animal: Animal | null
+  voyageNote?: string | null
   playingId: string | null
   onToggleSound: (id: string) => void
   onClose: () => void
@@ -268,6 +273,12 @@ export function AnimalSheet({
           </button>
         </div>
 
+        {voyageNote && (
+          <div className="animal-sheet__row">
+            <b>本程见闻：</b>
+            {voyageNote}
+          </div>
+        )}
         <div className="animal-sheet__row">
           <b>长什么样：</b>
           {animal.look}
@@ -288,28 +299,154 @@ export function AnimalSheet({
 }
 
 /* ============================================================
-   四、我的航海图鉴（徽章 + 动物）
+   四之一、徽章详情弹层
+   —— 点图鉴里的徽章卡片就打开这里：亮没亮、哪一步还差、下一步去哪儿，
+      以及「拿到手的时间」，一次说清。跟动物详情用同一套弹层骨架。
    ============================================================ */
 
-/** 一枚徽章的三个条件：任务完成、问答答对、这一程的站点全部点过 */
-function badgeUnlocked(v: Voyage, progress: Progress): boolean {
-  const vis = progress.visited[v.n]?.length ?? 0
-  return Boolean(progress.taskDone[v.n]) && Boolean(progress.quizDone[v.n]) && vis >= v.stops.length
+export function BadgeSheet({
+  state,
+  onClose,
+  onGo,
+}: {
+  state: BadgeState | null
+  onClose: () => void
+  /** 没点亮时给一个出口：按缺的那一步，直接去做（走航线 / 玩任务 / 答题） */
+  onGo: (kind: 'route' | 'task' | 'quiz') => void
+}): JSX.Element | null {
+  if (!state) return null
+  const { voyage, earned, conditions, earnedAt } = state
+  const next = nextCondition(state)
+  const routeDone = conditions.find((c) => c.key === 'route')?.done ?? false
+
+  return (
+    <div className="animal-sheet badge-sheet" onClick={onClose} role="presentation">
+      <div
+        className="animal-sheet__card"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`第 ${voyage.n} 次远航徽章 · ${voyage.badge.name}`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button type="button" className="animal-sheet__close" aria-label="关闭" onClick={onClose}>
+          ✕
+        </button>
+
+        <div className={'badge-sheet__art' + (earned ? ' is-lit' : ' is-dark')}>
+          <BadgeArt icon={voyage.badge.icon} size={116} />
+        </div>
+
+        <div className="animal-sheet__header">
+          <div className="animal-sheet__name">
+            {voyage.badge.name}
+            <span className={'badge-sheet__state' + (earned ? ' is-lit' : '')}>
+              {earned ? '✓ 已点亮' : '未点亮'}
+            </span>
+          </div>
+        </div>
+
+        <div className="animal-sheet__row">
+          <b>属于：</b>第 {voyage.n} 次远航 · {voyage.title}
+          <br />
+          {voyage.era}（{voyage.years}）
+        </div>
+        <div className="animal-sheet__row">
+          <b>章面：</b>
+          {voyage.badge.desc}
+        </div>
+        <div className="animal-sheet__row">
+          <b>航线：</b>
+          {voyage.range} · 共 {voyage.stops.length} 站
+        </div>
+
+        <ol className="badge-sheet__conds">
+          {conditions.map((c) => (
+            <li key={c.key} className={'badge-cond' + (c.done ? ' is-done' : '')}>
+              <span className="badge-cond__mark" aria-hidden="true">
+                {c.done ? '✓' : '○'}
+              </span>
+              <span className="badge-cond__body">
+                <b>{c.label}</b>
+                <small>{c.hint}</small>
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <div className="animal-sheet__source">
+          {earned
+            ? earnedAt
+              ? `点亮时间：${formatTime(earnedAt)}`
+              : '已经点亮（这枚是早先拿到的，那时还没有记时间）'
+            : next
+              ? `还没点亮：先完成「${next.label}」`
+              : '三项条件都齐了，马上就会点亮'}
+        </div>
+
+        <div className="badge-sheet__foot">
+          {earned ? (
+            <button type="button" className="btn btn--go btn--block" onClick={onClose}>
+              收好啦
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="btn btn--go btn--block"
+                onClick={() => onGo(next ? next.key : 'route')}
+              >
+                {next && next.key === 'route'
+                  ? routeDone
+                    ? '回航海图看看'
+                    : '去地图上走航线'
+                  : next && next.key === 'task'
+                    ? `去玩「${voyage.task.title}」`
+                    : '去答题'}
+              </button>
+              <button type="button" className="btn btn--ghost btn--block" onClick={onClose}>
+                先看看别的
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
 }
+
+/* ============================================================
+   四、我的航海图鉴（徽章 + 动物）
+   ============================================================ */
 
 export function Collection({
   progress,
   playingAnimalId,
   onOpenAnimal,
   onToggleAnimalSound,
+  onOpenBadge,
+  onResetAll,
 }: {
   progress: Progress
   playingAnimalId: string | null
   onOpenAnimal: (id: string) => void
   onToggleAnimalSound: (id: string) => void
+  /** 点徽章卡片 → 打开这枚徽章的详情（未点亮时告诉玩家还差什么） */
+  onOpenBadge: (voyageN: number) => void
+  /** 清空全部进度与图鉴（App 里连带把船位、弹层、动物详情一起复位） */
+  onResetAll: () => void
 }): JSX.Element {
-  const badgeCount = VOYAGES.filter((v) => badgeUnlocked(v, progress)).length
+  /** 重置走两段式：先点「重置全部进度」，再点「确定清空」，孩子误触一下不会直接没了 */
+  const [confirmReset, setConfirmReset] = useState(false)
+  // 徽章是否点亮只认 lib/badges.ts 一份判定：顶栏、图鉴、详情、日志补记口径一致
+  const badgeCount = countBadges(progress)
+
   const animalCount = ANIMALS.filter((a) => progress.animals.includes(a.id)).length
+  /** 一点进度都没有就把按钮置灰：不给出「点了也没变化」的假动作 */
+  const hasProgress =
+    badgeCount > 0 ||
+    animalCount > 0 ||
+    progress.log.length > 0 ||
+    Object.keys(progress.visited).some((k) => (progress.visited[Number(k)] ?? []).length > 0)
 
   return (
     <section className="section collection">
@@ -326,16 +463,28 @@ export function Collection({
         </div>
         <div className="badges">
           {VOYAGES.map((v) => {
-            const open = badgeUnlocked(v, progress)
+            const state = badgeState(v, progress)
+            const open = state.earned
             return (
               <button
                 key={v.n}
                 type="button"
                 className={'ccard ' + (open ? 'is-unlocked' : 'is-locked')}
-                aria-label={`第 ${v.n} 次远航徽章 · ${v.badge.name}：${v.badge.desc}`}
+                onClick={() => onOpenBadge(v.n)}
+                aria-label={
+                  open
+                    ? `第 ${v.n} 次远航徽章 · ${v.badge.name}：已点亮，点开看详情`
+                    : `第 ${v.n} 次远航徽章 · ${v.badge.name}：还没点亮，点开看还差什么`
+                }
               >
                 <span className="ccard__art">
                   <BadgeArt icon={v.badge.icon} size={50} />
+                  {/* 点亮标记：光靠灰度和金边，孩子不容易看出「这枚拿到了」，再加一枚角标 */}
+                  {open && (
+                    <span className="ccard__lit" aria-hidden="true">
+                      ✓
+                    </span>
+                  )}
                 </span>
                 <span className="ccard__name">{v.badge.name}</span>
                 <span className="ccard__desc">{v.badge.desc}</span>
@@ -400,6 +549,44 @@ export function Collection({
             )
           })}
         </div>
+      </div>
+
+      {/* 重置进度：放在图鉴最底部，两段式确认，默认只有一枚虚线按钮 */}
+      <div className="collection__reset">
+        <div className="collection__resettext">
+          <b>重新开始</b>
+          <span>
+            {hasProgress
+              ? `会清空七次远航的星星、徽章（${badgeCount}/${VOYAGES.length}）、动物图鉴（${animalCount}/${ANIMALS.length}）和航海日志，回到第 1 次远航。音效设置保留。`
+              : '还没有可以清空的进度，先去航海图上点开闪动的港口吧。'}
+          </span>
+        </div>
+        {confirmReset && hasProgress ? (
+          <div className="collection__resetbtns">
+            <button
+              type="button"
+              className="btn btn--danger"
+              onClick={() => {
+                setConfirmReset(false)
+                onResetAll()
+              }}
+            >
+              确定清空
+            </button>
+            <button type="button" className="btn btn--ghost" onClick={() => setConfirmReset(false)}>
+              先不清
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="btn btn--ghost"
+            disabled={!hasProgress}
+            onClick={() => setConfirmReset(true)}
+          >
+            重置全部进度
+          </button>
+        )}
       </div>
     </section>
   )
@@ -627,6 +814,10 @@ export function AboutSheet(): JSX.Element {
           <li>进度只存在孩子这台设备的浏览器里，不上传、不需要登录、没有服务器。</li>
           <li>换设备、换浏览器或清浏览器数据都会从零开始——这是不做账号体系的直接代价。</li>
           <li>顶栏「日志」可查看走过的每一步；「年表」可对照七次远航的史实。</li>
+          <li>
+            想从头再玩一遍：打开顶栏「图鉴」，拉到最下面点「重置全部进度」，
+            星星、徽章、动物图鉴与日志会一起清空（音效开关保留）。
+          </li>
         </ul>
       </div>
     </section>

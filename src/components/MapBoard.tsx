@@ -23,11 +23,16 @@ import type { MapConfig, MapLayerFlags, PartialMapConfig } from './map/mapConfig
 import {
   MapDecorations,
   MapDefs,
+  MapEggBubble,
   MapLandAnimals,
   MapLandLayer,
   MapOceanAndWeather,
   MapTopOverlay,
 } from './map/MapLayers'
+import type { EggBubbleState, EggPulseMap } from './map/MapLayers'
+import { EASTER_EGGS } from './map/mapEasterEggs'
+import type { EasterEggId } from './map/mapEasterEggs'
+import type { SoundKind } from '../lib/hooks'
 import { MapPorts, MapSeekTarget } from './map/MapPorts'
 import type { SeekState } from './map/MapPorts'
 import { MapRoutes, MapShip, SHIP_SCALE } from './map/MapRoutes'
@@ -55,6 +60,8 @@ export interface MapBoardProps {
   visited: string[]
   focus: string | null
   onPortClick: (id: string) => void
+  onAnimalClick?: (id: string, note: string) => void
+  onPlaySound?: (kind: SoundKind) => void
   onNext: () => void
   onPrev: () => void
   onReset: () => void
@@ -75,12 +82,56 @@ const LAYER_TOGGLES: readonly { key: keyof MapLayerFlags; label: string }[] = [
 ]
 
 export function MapBoard(props: MapBoardProps): JSX.Element {
-  const { voyage, visited, focus, onPortClick, onNext, onPrev, onReset, seek, nextTarget, config } =
-    props
+  const {
+    voyage,
+    visited,
+    focus,
+    onPortClick,
+    onAnimalClick,
+    onPlaySound,
+    onNext,
+    onPrev,
+    onReset,
+    seek,
+    nextTarget,
+    config,
+  } = props
   const [seaOpen, setSeaOpen] = useState(false)
   const [cfgOpen, setCfgOpen] = useState(false)
   const [userCfg, setUserCfg] = useState<PartialMapConfig>({})
+  const [eggPulse, setEggPulse] = useState<EggPulseMap>({})
+  const [eggBubble, setEggBubble] = useState<EggBubbleState | null>(null)
+  const eggCountRef = useRef<Partial<Record<EasterEggId, number>>>({})
+  const eggSeqRef = useRef(0)
+  const eggBubbleTimerRef = useRef(0)
   const mapView = useMapView()
+
+  const handleEggClick = useCallback(
+    (id: EasterEggId) => {
+      const def = EASTER_EGGS[id]
+      const count = eggCountRef.current[id] ?? 0
+      eggCountRef.current[id] = count + 1
+      const seq = ++eggSeqRef.current
+      const text = def.lines[count % def.lines.length]
+
+      setEggPulse((prev) => ({ ...prev, [id]: seq }))
+      setEggBubble({ id, text, seq })
+      onPlaySound?.(def.sound)
+
+      window.clearTimeout(eggBubbleTimerRef.current)
+      eggBubbleTimerRef.current = window.setTimeout(() => {
+        setEggBubble((cur) => (cur?.seq === seq ? null : cur))
+      }, 2600)
+    },
+    [onPlaySound],
+  )
+
+  useEffect(() => {
+    setEggBubble(null)
+    window.clearTimeout(eggBubbleTimerRef.current)
+  }, [voyage.n])
+
+  useEffect(() => () => window.clearTimeout(eggBubbleTimerRef.current), [])
 
   const activeConfig = useMemo<MapConfig>(() => {
     const withProp = resolveMapConfig(DEFAULT_MAP_CONFIG, config)
@@ -163,8 +214,10 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
       facingRef.current = -1
     }
 
-    const idx = focus ? stops.indexOf(focus) : 0
-    const target = idx >= 0 ? lengthsRef.current[idx] : targetRef.current
+    // 船位只前进不后退：回看已经走过的站，只挪焦点高亮，宝船留在最远处，避免来回跳
+    const focusIdxNow = focus ? stops.indexOf(focus) : 0
+    const shipIdx = Math.max(focusIdxNow >= 0 ? focusIdxNow : 0, reachedIdx)
+    const target = lengthsRef.current[shipIdx] ?? targetRef.current
     if (target === undefined) return
     targetRef.current = target
 
@@ -241,7 +294,7 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
       ship.classList.remove('is-sailing')
       ship.classList.remove('is-arrived')
     }
-  }, [voyage.n, stops, focus])
+  }, [voyage.n, stops, focus, reachedIdx])
 
   useEffect(() => () => cancelAnimationFrame(rafRef.current), [])
 
@@ -278,127 +331,127 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
     <div className="board">
       {/* 顶栏与配置面板共用定位上下文：面板浮在地图上方，不再挤压地图高度 */}
       <div className="board-head">
-      <div className="board-top">
-        <div className="board-title">
-          <b>航海图</b>
-          <span>
-            第{CN_NUM[voyage.n - 1] ?? voyage.n}次 · {voyage.short}
-          </span>
-        </div>
-        <div className="board-top__right">
-          <span className="board-note">
-            {explored === 0
-              ? '先点地图上闪动的港口出发'
-              : explored >= stops.length
-                ? '本程航线已走完，去右侧做任务'
-                : '接着点闪动的下一站'}
-          </span>
-          <button
-            type="button"
-            className={`map-cfg-btn${cfgOpen ? ' is-open' : ''}`}
-            aria-expanded={cfgOpen}
-            onClick={() => setCfgOpen((v) => !v)}
-          >
-            地图配置 {cfgOpen ? '▴' : '▾'}
-          </button>
-        </div>
-      </div>
-
-      {/* ---------- 可展开的地图要素与路线配置条 ---------- */}
-      {cfgOpen && (
-        <div className="map-cfg-bar" role="region" aria-label="地图要素与路线样式配置">
-          <div className="map-cfg-group">
-            <span className="map-cfg-label">路线颜色</span>
-            <div className="map-cfg-chips">
-              {ROUTE_COLOR_PRESETS.map((c) => {
-                const active = activeConfig.route.color.toUpperCase() === c.color.toUpperCase()
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    className={`cfg-swatch${active ? ' is-on' : ''}`}
-                    aria-pressed={active}
-                    title={c.label}
-                    onClick={() => updateRouteCfg({ color: c.color, arrowColor: c.color })}
-                  >
-                    <i style={{ background: c.color }} />
-                    {c.label}
-                  </button>
-                )
-              })}
-            </div>
+        <div className="board-top">
+          <div className="board-title">
+            <b>航海图</b>
+            <span>
+              第{CN_NUM[voyage.n - 1] ?? voyage.n}次 · {voyage.short}
+            </span>
           </div>
-
-          <div className="map-cfg-group">
-            <span className="map-cfg-label">线宽</span>
-            <div className="map-cfg-chips">
-              {ROUTE_WIDTH_PRESETS.map((w) => {
-                const active = activeConfig.route.width === w.width
-                return (
-                  <button
-                    key={w.id}
-                    type="button"
-                    className={`cfg-pill${active ? ' is-on' : ''}`}
-                    aria-pressed={active}
-                    onClick={() => updateRouteCfg({ width: w.width, underWidth: w.underWidth })}
-                  >
-                    {w.label}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="map-cfg-group">
-            <span className="map-cfg-label">线型</span>
-            <div className="map-cfg-chips">
-              {ROUTE_DASH_PRESETS.map((d) => {
-                const active = activeConfig.route.dashArray === d.dashArray
-                return (
-                  <button
-                    key={d.id}
-                    type="button"
-                    className={`cfg-pill${active ? ' is-on' : ''}`}
-                    aria-pressed={active}
-                    onClick={() => updateRouteCfg({ dashArray: d.dashArray })}
-                  >
-                    {d.label}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="map-cfg-group map-cfg-group--layers">
-            <span className="map-cfg-label">显示要素</span>
-            <div className="map-cfg-chips">
-              {LAYER_TOGGLES.map((t) => {
-                const on = activeConfig.layers[t.key]
-                return (
-                  <button
-                    key={t.key}
-                    type="button"
-                    className={`cfg-pill${on ? ' is-on' : ''}`}
-                    aria-pressed={on}
-                    onClick={() => toggleLayerCfg(t.key)}
-                  >
-                    {t.label}
-                  </button>
-                )
-              })}
-              {hasUserOverrides && (
-                <button
-                  type="button"
-                  className="cfg-reset"
-                  onClick={() => setUserCfg({})}
-                >
-                  恢复默认
-                </button>
-              )}
-            </div>
+          <div className="board-top__right">
+            <span className="board-note">
+              {explored === 0
+                ? '先点地图上闪动的港口出发'
+                : explored >= stops.length
+                  ? '本程航线已走完，去右侧做任务'
+                  : '接着点闪动的下一站'}
+            </span>
+            <button
+              type="button"
+              className={`map-cfg-btn${cfgOpen ? ' is-open' : ''}`}
+              aria-expanded={cfgOpen}
+              onClick={() => setCfgOpen((v) => !v)}
+            >
+              地图配置 {cfgOpen ? '▴' : '▾'}
+            </button>
           </div>
         </div>
-      )}
+
+        {/* ---------- 可展开的地图要素与路线配置条 ---------- */}
+        {cfgOpen && (
+          <div className="map-cfg-bar" role="region" aria-label="地图要素与路线样式配置">
+            <div className="map-cfg-group">
+              <span className="map-cfg-label">路线颜色</span>
+              <div className="map-cfg-chips">
+                {ROUTE_COLOR_PRESETS.map((c) => {
+                  const active = activeConfig.route.color.toUpperCase() === c.color.toUpperCase()
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      className={`cfg-swatch${active ? ' is-on' : ''}`}
+                      aria-pressed={active}
+                      title={c.label}
+                      onClick={() => updateRouteCfg({ color: c.color, arrowColor: c.color })}
+                    >
+                      <i style={{ background: c.color }} />
+                      {c.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
+            <div className="map-cfg-group">
+              <span className="map-cfg-label">线宽</span>
+              <div className="map-cfg-chips">
+                {ROUTE_WIDTH_PRESETS.map((w) => {
+                  const active = activeConfig.route.width === w.width
+                  return (
+                    <button
+                      key={w.id}
+                      type="button"
+                      className={`cfg-pill${active ? ' is-on' : ''}`}
+                      aria-pressed={active}
+                      onClick={() => updateRouteCfg({ width: w.width, underWidth: w.underWidth })}
+                    >
+                      {w.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
+            <div className="map-cfg-group">
+              <span className="map-cfg-label">线型</span>
+              <div className="map-cfg-chips">
+                {ROUTE_DASH_PRESETS.map((d) => {
+                  const active = activeConfig.route.dashArray === d.dashArray
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      className={`cfg-pill${active ? ' is-on' : ''}`}
+                      aria-pressed={active}
+                      onClick={() => updateRouteCfg({ dashArray: d.dashArray })}
+                    >
+                      {d.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
+            <div className="map-cfg-group map-cfg-group--layers">
+              <span className="map-cfg-label">显示要素</span>
+              <div className="map-cfg-chips">
+                {LAYER_TOGGLES.map((t) => {
+                  const on = activeConfig.layers[t.key]
+                  return (
+                    <button
+                      key={t.key}
+                      type="button"
+                      className={`cfg-pill${on ? ' is-on' : ''}`}
+                      aria-pressed={on}
+                      onClick={() => toggleLayerCfg(t.key)}
+                    >
+                      {t.label}
+                    </button>
+                  )
+                })}
+                {hasUserOverrides && (
+                  <button
+                    type="button"
+                    className="cfg-reset"
+                    onClick={() => setUserCfg({})}
+                  >
+                    恢复默认
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       <div
@@ -417,13 +470,22 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
         >
           <MapDefs />
           <g className="map-view" ref={mapView.zoomRef}>
-            <MapOceanAndWeather config={activeConfig} />
+            <MapOceanAndWeather
+              config={activeConfig}
+              eggPulse={eggPulse}
+              onEggClick={handleEggClick}
+            />
             <MapLandLayer config={activeConfig} />
-            <MapDecorations config={activeConfig} />
+            <MapDecorations
+              config={activeConfig}
+              eggPulse={eggPulse}
+              onEggClick={handleEggClick}
+            />
             <MapLandAnimals
               voyage={voyage}
               config={activeConfig}
               hideGiraffeForSeek={hideGiraffeForSeek}
+              onAnimalClick={onAnimalClick}
             />
             <MapRoutes
               stops={stops}
@@ -450,6 +512,7 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
               years={voyage.years}
               showDecorations={activeConfig.layers.decorations}
             />
+            <MapEggBubble bubble={eggBubble} />
           </g>
         </svg>
 

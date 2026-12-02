@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { JSX } from 'react'
 import { VOYAGES } from '../data/voyages'
-import { IconArt, assetUrl } from '../lib/art'
+import { BadgeArt, IconArt, assetUrl } from '../lib/art'
 
 /* ============================================================
    一、顶栏：作品标识 + 页头横幅/宝船 HUD + 进度读数 + 四个入口
@@ -220,6 +220,11 @@ export function VoyageDock({
             ✕
           </button>
         </div>
+        {/* 图例：一句话说明「每程都有一枚徽章，灰色的是还没点亮」 */}
+        <p className="vlegend">
+          <span aria-hidden="true">✦</span>
+          每程都有一枚徽章，点亮的会打上 ✓ 角标；灰色的还没拿到
+        </p>
         <div className="vbtns">
           {VOYAGES.map((v) => {
             const isOn = v.n === current
@@ -231,11 +236,21 @@ export function VoyageDock({
                 className={'vbtn' + (isOn ? ' on' : '') + (isDone ? ' done' : '')}
                 data-n={v.n}
                 aria-current={isOn}
+                aria-label={`第 ${v.n} 次远航 ${v.years} · 徽章「${v.badge.name}」${
+                  isDone ? '已点亮' : '还没点亮'
+                }`}
                 onClick={() => onSelect(v.n)}
               >
                 <span className="vn">第{v.n}次</span>
                 <span className="vy">{v.years}</span>
-                <span className="badge-dot">★</span>
+                {/* 这一程的徽章：拿到前是灰的，拿到后上色 */}
+                <span className="vbadge" aria-hidden="true">
+                  <BadgeArt icon={v.badge.icon} size={26} />
+                </span>
+                <span className="vbname">{v.badge.name}</span>
+                <span className="badge-dot" aria-hidden="true">
+                  ✓
+                </span>
               </button>
             )
           })}

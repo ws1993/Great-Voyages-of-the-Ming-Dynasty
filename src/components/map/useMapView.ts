@@ -329,7 +329,8 @@ export function useMapView(): MapViewControls {
   }, [commit, startTransition])
 
   const onDoubleClick = (event: ReactMouseEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement | null)?.closest('.map-zoom')) return
+    const target = event.target as Element | null
+    if (target?.closest('.map-zoom, [role="button"]')) return
     const anchor = toViewBox(event.clientX, event.clientY)
     startTransition()
     commit(zoomViewAt(viewRef.current, viewRef.current.k * DBLCLICK_STEP, anchor.x, anchor.y))

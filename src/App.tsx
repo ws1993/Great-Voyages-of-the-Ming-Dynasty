@@ -12,6 +12,7 @@ import type { NextStep } from './components/GoalsCard'
 import { Modal } from './components/Modal'
 import {
   AnimalSheet,
+  BadgeSheet,
   Collection,
   PortNote,
   StoryCard,
@@ -20,6 +21,7 @@ import {
   Toast,
   AboutSheet,
 } from './components/Panels'
+import { badgeState, routeComplete } from './lib/badges'
 import { useMotionPreference } from './lib/motion'
 import { Handbook } from './components/Handbook'
 import { QuizCard, TaskCard } from './components/Games'
@@ -34,11 +36,13 @@ export default function App(): JSX.Element {
     progress,
     setSound,
     setVoyage,
-    visitStop,
+    visitStops,
     completeTask,
     completeQuiz,
     unlockAnimals,
     addLog,
+    logBadges,
+    reset,
     resetVoyage,
   } = useProgress()
   const { motionOn, systemReduced, setMotion } = useMotionPreference()
@@ -63,6 +67,9 @@ export default function App(): JSX.Element {
   /** 点过地名之后才出现的知识条；null = 不占版面 */
   const [note, setNote] = useState<string | null>(null)
   const [sheetAnimal, setSheetAnimal] = useState<Animal | null>(null)
+  const [sheetNote, setSheetNote] = useState<string | null>(null)
+  /** 打开的徽章详情（存航次号，进度变了也能按最新状态重算） */
+  const [sheetBadgeN, setSheetBadgeN] = useState<number | null>(null)
   const [modal, setModal] = useState<ModalKind>(null)
   /** 航次选择浮层：默认收起，不占版面高度 */
   const [voyageOpen, setVoyageOpen] = useState(false)
@@ -84,19 +91,23 @@ export default function App(): JSX.Element {
   const closeAnimalSheet = useCallback(() => {
     stopAnimalSound()
     setSheetAnimal(null)
+    setSheetNote(null)
   }, [stopAnimalSound])
 
-  /* ---------- 统计 ---------- */
+  const closeBadgeSheet = useCallback(() => setSheetBadgeN(null), [])
+
+  /* ---------- 统计（全部走 lib/badges.ts 的同一份判定） ---------- */
   const { stars, badges, doneByVoyage } = useMemo(() => {
     let starCount = 0
     let badgeCount = 0
     const done: Record<number, boolean> = {}
     VOYAGES.forEach((v) => {
-      const route = (progress.visited[v.n] ?? []).length >= v.stops.length
+      // 航线是否走完按「每一站都走过」判定：数长度会被重复/异程 id 灌水
+      const route = routeComplete(v, progress)
       const t = progress.taskDone[v.n] === true
       const q = progress.quizDone[v.n] === true
       starCount += (route ? 1 : 0) + (t ? 1 : 0) + (q ? 1 : 0)
-      const all = route && t && q
+      const all = badgeState(v, progress).earned
       done[v.n] = all
       if (all) badgeCount += 1
     })
@@ -109,17 +120,32 @@ export default function App(): JSX.Element {
     return `【${p.name}】${p.info}${tail}`
   }
 
+  /**
+   * 点站点 = 走到这一站。
+   *
+   * 船位看「当前站在本程里的序号」，进度条看站点列表：只要两者能各说各话，
+   * 「跳着点靠后的站」就会让闪动的下一站落回船后方，宝船来回倒着开。
+   * 所以点第 i 站时，把沿途第 1..i 站一并记成走过，船就只往前开。
+   */
   const visitPort = useCallback(
     (id: string) => {
+      const idx = voyage.stops.indexOf(id)
+      const passed = idx > 0 ? voyage.stops.slice(0, idx + 1) : [id]
       const revisited = run.includes(id)
-      visitStop(voyageN, id)
+      const skipped = passed.filter((s) => s !== id && !run.includes(s))
+      visitStops(voyageN, passed)
       setFocus(id)
-      setNote(noteFor(id, revisited ? '（这回再看一遍，说不定有新发现。）' : ''))
+      const tail = revisited
+        ? '（这回再看一遍，说不定有新发现。）'
+        : skipped.length > 0
+          ? `（一路顺风过来，中途没停的 ${skipped.length} 站也算走过了。）`
+          : ''
+      setNote(noteFor(id, tail))
       sound('gem')
     },
     // noteFor 只依赖纯数据，不需要进依赖
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [run, visitStop, voyageN, sound],
+    [run, visitStops, voyageN, voyage, sound],
   )
 
   const nextPort = useCallback(() => {
@@ -223,22 +249,61 @@ export default function App(): JSX.Element {
     notify('航线走完，这一程的动物朋友加入图鉴了')
   }, [voyageN, voyage, visited.length, unlockedAnimals, unlockAnimals, addLog, notify])
 
-  /* ---------- 三项齐备 → 点亮徽章，记一条史册 ---------- */
-  const badgeKeyRef = useRef('')
+  /* ---------- 三项齐备 → 点亮徽章：补记史册 + 当场给反馈 ---------- */
+  /**
+   * 旧实现只盯着「当前这一程」：
+   * 1) 只有玩家正站在那一程上，才会补记「点亮徽章」这条日志——老存档、或日志被 200 条上限
+   *    挤掉之后，徽章记录就再也补不回来（图鉴里的获得时间因此是空的）；
+   * 2) 点亮徽章这件事本身**没有任何即时反馈**：不弹提示、不响音效，
+   *    玩家做完三项后界面毫无变化，于是以为「挑战成功了但图鉴没点亮」。
+   * 现在：所有航次缺的徽章日志一并补记（只补缺、不重复），
+   * 并且只有「本次会话里新点亮」的那一枚才弹提示，刷新页面不会刷屏。
+   */
+  const earnedRef = useRef<Set<number> | null>(null)
   useEffect(() => {
-    const routeDone = visited.length >= voyage.stops.length
-    const allDone = routeDone && taskDone && quizDone
-    if (!allDone) return
-    const key = String(voyageN)
-    if (badgeKeyRef.current === key) return
-    // 已存过的徽章不再重复记（刷新后重进同一程也不会刷日志）
-    if (progress.log.some((e) => e.kind === 'badge' && e.voyage === voyageN)) {
-      badgeKeyRef.current = key
-      return
+    const earnedNow = VOYAGES.filter((v) => badgeState(v, progress).earned).map((v) => v.n)
+    const prevEarned = earnedRef.current
+    earnedRef.current = new Set(earnedNow)
+
+    // 1) 补记史册：去重交给状态更新函数（见 hooks.logBadges），这里只管「谁该有」
+    logBadges(earnedNow)
+
+    // 2) 即时反馈：只在「这次新点亮、而且点的正是当前这一程」时提示一声
+    if (prevEarned && earnedNow.some((n) => !prevEarned.has(n)) && earnedNow.includes(voyageN)) {
+      sound('win')
+      notify(`第 ${voyageN} 次远航的徽章「${voyage.badge.name}」点亮啦，去图鉴看看`)
     }
-    badgeKeyRef.current = key
-    addLog({ ts: Date.now(), kind: 'badge', voyage: voyageN })
-  }, [voyageN, voyage.stops.length, visited.length, taskDone, quizDone, progress.log, addLog])
+  }, [progress, voyageN, voyage, sound, notify, logBadges])
+
+  /* ---------- 整体重置：清空进度与图鉴，回到第一次远航重新玩 ---------- */
+  /**
+   * `unlockKeyRef` 会挡住「同一程同一批动物重复入册」，重置后进度归零、
+   * 但这个 ref 还留着上次的 key，重玩到同一程时会被它拦住——动物进不了图鉴。
+   * 所以重置时一并清空。徽章那边不再用 key 挡重复（改成「补记缺失的日志」），
+   * 由 `earnedRef` 记录上一轮点亮集合，重置后为空集，下次点亮照常给提示。
+   */
+  const resetAll = useCallback(() => {
+    reset()
+    setVoyageN(1)
+    setFocus(null)
+    setNote(null)
+    setSheetAnimal(null)
+    setSheetNote(null)
+    setSheetBadgeN(null)
+    unlockKeyRef.current = ''
+    earnedRef.current = null
+    notify('全部进度已清空，回到第一次远航，可以重新出海啦')
+  }, [reset, notify])
+
+  /* ---------- 徽章详情：Esc 关闭 ---------- */
+  useEffect(() => {
+    if (sheetBadgeN === null) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeBadgeSheet()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [sheetBadgeN, closeBadgeSheet])
 
   /* ---------- 动物详情：Esc 关闭 ---------- */
   useEffect(() => {
@@ -292,12 +357,26 @@ export default function App(): JSX.Element {
       const info = ANIMAL_MAP[id]
       if (!info) return
       if (unlocked) {
+        const va = voyage.animals.find((a) => a.id === id)
         setSheetAnimal(info)
+        setSheetNote(va?.note ?? null)
       } else {
         notify(`走完这一程全部站点，就能解锁${info.name}的图鉴卡片`)
       }
     },
-    [notify],
+    [notify, voyage.animals],
+  )
+
+  const handleMapAnimal = useCallback(
+    (id: string, voyageNote: string) => {
+      const info = ANIMAL_MAP[id]
+      if (!info) return
+      stopAnimalSound()
+      sound('gem')
+      setSheetAnimal(info)
+      setSheetNote(voyageNote)
+    },
+    [sound, stopAnimalSound],
   )
 
   /* ---------- 弹层文案 ---------- */
@@ -337,6 +416,8 @@ export default function App(): JSX.Element {
             visited={run}
             focus={focus}
             onPortClick={visitPort}
+            onAnimalClick={handleMapAnimal}
+            onPlaySound={sound}
             onNext={nextPort}
             onPrev={prevPort}
             onReset={resetRoute}
@@ -418,15 +499,24 @@ export default function App(): JSX.Element {
       </Modal>
 
       {/* ---------- 弹层：图鉴 ---------- */}
-      <Modal open={modal === 'codex'} title="航海图鉴" size="lg" onClose={closeModal}>
+      <Modal
+        open={modal === 'codex'}
+        title="航海图鉴"
+        size="lg"
+        onClose={closeModal}
+        escClosable={sheetAnimal === null && sheetBadgeN === null}
+      >
         <Collection
           progress={progress}
           playingAnimalId={playingAnimalId}
           onOpenAnimal={(id) => {
             stopAnimalSound()
             setSheetAnimal(ANIMAL_MAP[id] ?? null)
+            setSheetNote(null)
           }}
           onToggleAnimalSound={toggleAnimalSound}
+          onOpenBadge={setSheetBadgeN}
+          onResetAll={resetAll}
         />
       </Modal>
 
@@ -447,9 +537,26 @@ export default function App(): JSX.Element {
 
       <AnimalSheet
         animal={sheetAnimal}
+        voyageNote={sheetNote}
         playingId={playingAnimalId}
         onToggleSound={toggleAnimalSound}
         onClose={closeAnimalSheet}
+      />
+
+      {/* 徽章详情：点图鉴里的徽章卡片打开；未点亮时按「还差的那一步」给出口 */}
+      <BadgeSheet
+        state={sheetBadgeN === null ? null : badgeState(VOYAGES[sheetBadgeN - 1], progress)}
+        onClose={closeBadgeSheet}
+        onGo={(kind) => {
+          const target = sheetBadgeN
+          closeBadgeSheet()
+          if (target === null) return
+          // 换到那枚徽章所属的航次再去做，避免「在第 1 程点了第 5 程的去答题」
+          if (target !== voyageN) selectVoyage(target)
+          if (kind === 'task') setModal('task')
+          else if (kind === 'quiz') setModal('quiz')
+          else setModal(null)
+        }}
       />
       <Toast message={message} />
     </div>

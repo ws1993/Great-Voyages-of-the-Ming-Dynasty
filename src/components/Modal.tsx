@@ -16,6 +16,7 @@ export function Modal({
   onClose,
   children,
   footer,
+  escClosable = true,
 }: {
   open: boolean
   title?: string
@@ -23,6 +24,12 @@ export function Modal({
   onClose: () => void
   children: ReactNode
   footer?: ReactNode
+  /**
+   * 上层是否还压着更靠前的弹层（如动物 / 徽章详情）。
+   * 那种时候 Esc 只该关掉最上面那层：传 false 让本弹层让位，
+   * 否则一次 Esc 会把「详情 + 图鉴」两层一起关掉。
+   */
+  escClosable?: boolean
 }): JSX.Element | null {
   const closeRef = useRef<HTMLButtonElement | null>(null)
   const cardRef = useRef<HTMLDivElement | null>(null)
@@ -30,7 +37,8 @@ export function Modal({
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      // 上层压着详情弹层时，Esc 交给详情处理，本层不要跟着关
+      if (e.key === 'Escape' && escClosable) onClose()
     }
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -41,7 +49,7 @@ export function Modal({
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = prevOverflow
     }
-  }, [open, onClose])
+  }, [open, onClose, escClosable])
 
   if (!open) return null
 

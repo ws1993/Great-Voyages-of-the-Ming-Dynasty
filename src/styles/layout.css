@@ -279,6 +279,14 @@
   box-shadow: none;
 }
 
+/* 危险动作用它：白底珊瑚描边，比主行动按钮（--go）退一步，但一眼看出是「要清空」 */
+.btn--danger {
+  background: #fff;
+  border-color: var(--coral);
+  color: var(--coral-deep);
+  box-shadow: 0 3px 0 #f6c4b9;
+}
+
 .btn--block {
   width: 100%;
 }
@@ -356,6 +364,42 @@
   color: #fff;
 }
 
+.vbtn .vbadge {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: 6px auto 2px;
+}
+
+.vbtn .vbadge img,
+.vbtn .vbadge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 没拿到的徽章压成灰的：一眼就能看出「哪几程已经点亮」 */
+.vbtn:not(.done) .vbadge {
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+
+.vbtn .vbname {
+  display: block;
+  font-size: 10px;
+  font-weight: 900;
+  color: #8a6e50;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vbtn.on .vbname {
+  color: #fff;
+}
+
+/* 已点亮：右上角一枚绿色 ✓（与图鉴里的点亮角标同一套语义） */
 .vbtn .badge-dot {
   position: absolute;
   top: -7px;
@@ -363,16 +407,34 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--yellow);
+  background: var(--green);
+  color: #fff;
   border: var(--stroke-sm) solid var(--line);
   display: none;
   place-items: center;
   font-size: 11px;
+  font-weight: 900;
   line-height: 1;
 }
 
 .vbtn.done .badge-dot {
   display: grid;
+}
+
+/* ---------- 航次浮层的徽章图例 ---------- */
+.vlegend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-faint);
+  line-height: 1.5;
+}
+
+.vlegend span {
+  color: var(--yellow-deep);
 }
 
 /* ---------- 通用章节外壳 ---------- */

@@ -570,6 +570,10 @@ export const VOYAGES: Voyage[] = [
       { id: 'zebra', note: '木骨都束送来的「花福鹿」，其实是斑马', confidence: 'record' },
       { id: 'camel', note: '「千里骆驼」能在沙漠里走很远', confidence: 'record' },
       { id: 'giraffe', note: '阿丹也送来了「麒麟」，还是长颈鹿', confidence: 'record' },
+      // 阿丹的贡物里还记有「长角马」（一般认为指非洲的长角羚一类）。
+      // 第 5 程的知识问答解析里就列了它，但动物列表原先漏了这一条：
+      // 图鉴里 oryx 这枚条目因此永远解锁不了（提示还会误导成「第 1 次航行才能遇到」）。
+      { id: 'oryx', note: '阿丹送来的「长角马」，其实是长角的羚羊', confidence: 'period' },
     ],
     badge: { name: '狮子', desc: '忽鲁谟斯进贡', icon: 'lion' },
     task: {

@@ -238,7 +238,7 @@ export function MapRoutes({
 
   return (
     <>
-      <g fill="none" strokeLinecap="round">
+      <g fill="none" strokeLinecap="round" pointerEvents="none">
         {layers.ghostRoute && (
           <path
             className="route-ghost"
