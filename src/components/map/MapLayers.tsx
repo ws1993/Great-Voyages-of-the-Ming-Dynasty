@@ -40,6 +40,10 @@ function CloudShape(): JSX.Element {
   )
 }
 
+const SUN_RAY_ANGLES = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330] as const
+
+const SPARKLE_STAR = 'M0 -5.2 Q0.9 -0.9 5.2 0 Q0.9 0.9 0 5.2 Q-0.9 0.9 -5.2 0 Q-0.9 -0.9 0 -5.2 Z'
+
 export function MapDefs(): JSX.Element {
   return (
     <defs>
@@ -183,13 +187,25 @@ export function MapOceanAndWeather({ config }: { config: MapConfig }): JSX.Eleme
           {water.showShimmer && (
             <g className="water-shimmers" fill="none" stroke={water.waveColor} strokeLinecap="round">
               {WATER_SHIMMERS.map((s, i) => (
-                <path
-                  key={`sh-${i}`}
-                  className="water-shimmer"
-                  style={{ animationDelay: `${s.delay}s` }}
-                  d={`M${s.x} ${s.y} q${s.w / 4} -4 ${s.w / 2} 0 t${s.w / 2} 0`}
-                  strokeWidth={2.6}
-                />
+                <g key={`sh-${i}`}>
+                  <path
+                    className="water-shimmer"
+                    style={{ animationDelay: `${s.delay}s` }}
+                    d={`M${s.x} ${s.y} q${s.w / 4} -4 ${s.w / 2} 0 t${s.w / 2} 0`}
+                    strokeWidth={2.6}
+                  />
+                  {i % 2 === 0 && (
+                    <g transform={`translate(${s.x + s.w * 0.5} ${s.y - 7})`}>
+                      <path
+                        className="sea-sparkle"
+                        style={{ animationDelay: `${(s.delay - 0.8).toFixed(1)}s` }}
+                        d={SPARKLE_STAR}
+                        fill="#FFFDF6"
+                        stroke="none"
+                      />
+                    </g>
+                  )}
+                </g>
               ))}
             </g>
           )}
@@ -240,11 +256,39 @@ export function MapOceanAndWeather({ config }: { config: MapConfig }): JSX.Eleme
         </>
       )}
 
-      {/* 6) 太阳（上中偏左开阔天空，与左上图签、右上中国大陆平衡） */}
-      <g transform="translate(476 92)">
-        <circle r={74} fill="url(#sun)" />
-        <circle r={38} fill="#FFE887" stroke="#E8AE2C" strokeWidth={4} />
-        <circle r={25} fill="#FFF6C9" opacity={0.78} />
+      {/* 6) 太阳（上中偏左开阔天空：光芒缓缓旋转 + 暖光呼吸 + 随天气明暗） */}
+      <g className="map-sun" transform="translate(476 92)">
+        <circle className="sun-halo" r={74} fill="url(#sun)" />
+        <g className="sun-rays" stroke="#FFE066" strokeLinecap="round">
+          {SUN_RAY_ANGLES.map((deg, i) => {
+            const rad = (deg * Math.PI) / 180
+            const r1 = 46
+            const r2 = i % 2 === 0 ? 59 : 53
+            return (
+              <line
+                key={deg}
+                x1={(Math.cos(rad) * r1).toFixed(1)}
+                y1={(Math.sin(rad) * r1).toFixed(1)}
+                x2={(Math.cos(rad) * r2).toFixed(1)}
+                y2={(Math.sin(rad) * r2).toFixed(1)}
+                strokeWidth={i % 2 === 0 ? 3.5 : 2.5}
+                strokeOpacity={i % 2 === 0 ? 0.86 : 0.62}
+              />
+            )
+          })}
+        </g>
+        <circle
+          className="sun-crown"
+          r={43}
+          fill="none"
+          stroke="#FFF6C9"
+          strokeOpacity={0.72}
+          strokeWidth={2.4}
+          strokeDasharray="3 9"
+          strokeLinecap="round"
+        />
+        <circle r={37} fill="#FFE887" stroke="#E8AE2C" strokeWidth={4} />
+        <circle className="sun-core" r={24} fill="#FFF6C9" opacity={0.78} />
       </g>
 
       {/* 7) 装饰虚线内框 */}
@@ -273,27 +317,31 @@ export function MapLandLayer({ config }: { config: MapConfig }): JSX.Element | n
 
   return (
     <g aria-hidden="true">
-      {/* 浅海双层岸带 */}
+      {/* 浅海双层岸带（带柔和潮汐呼吸） */}
       {layers.shoals && (
         <g fill="none" strokeLinejoin="round" strokeLinecap="round">
-          {visibleLands.map((s) => (
-            <path
-              key={`shoal-outer-${s.id}`}
-              d={s.d}
-              stroke={land.shoalOuterColor}
-              strokeOpacity={land.shoalOuterOpacity}
-              strokeWidth={s.island ? 18 : 26}
-            />
-          ))}
-          {visibleLands.map((s) => (
-            <path
-              key={`shoal-inner-${s.id}`}
-              d={s.d}
-              stroke={land.shoalInnerColor}
-              strokeOpacity={land.shoalInnerOpacity}
-              strokeWidth={s.island ? 10 : 13}
-            />
-          ))}
+          <g className="shoal-outer">
+            {visibleLands.map((s) => (
+              <path
+                key={`shoal-outer-${s.id}`}
+                d={s.d}
+                stroke={land.shoalOuterColor}
+                strokeOpacity={land.shoalOuterOpacity}
+                strokeWidth={s.island ? 18 : 26}
+              />
+            ))}
+          </g>
+          <g className="shoal-inner">
+            {visibleLands.map((s) => (
+              <path
+                key={`shoal-inner-${s.id}`}
+                d={s.d}
+                stroke={land.shoalInnerColor}
+                strokeOpacity={land.shoalInnerOpacity}
+                strokeWidth={s.island ? 10 : 13}
+              />
+            ))}
+          </g>
         </g>
       )}
 
@@ -373,9 +421,11 @@ export function MapLandLayer({ config }: { config: MapConfig }): JSX.Element | n
           <g className="deco" fill="#5D9B35" fillOpacity={0.52}>
             {TREE_TUFTS.map((t, i) => (
               <g key={`tree-${i}`} transform={`translate(${t.x} ${t.y})`}>
-                <circle cx={-5} cy={1} r={4.2} />
-                <circle cx={4} cy={1} r={3.8} />
-                <circle cx={0} cy={-3.5} r={4.6} />
+                <g className="tree-tuft" style={{ animationDelay: `${(-i * 1.1).toFixed(1)}s` }}>
+                  <circle cx={-5} cy={1} r={4.2} />
+                  <circle cx={4} cy={1} r={3.8} />
+                  <circle cx={0} cy={-3.5} r={4.6} />
+                </g>
               </g>
             ))}
           </g>
@@ -409,8 +459,13 @@ export function MapDecorations({ config }: { config: MapConfig }): JSX.Element |
 
   return (
     <g className="deco" aria-hidden="true">
-      {/* 宝船厂（中国南京/太仓一带，避开刘家港胶囊） */}
+      {/* 宝船厂（中国南京/太仓一带，避开刘家港胶囊；配袅袅炊烟） */}
       <g transform="translate(992 188)" filter="url(#tiny)">
+        <g className="depot-smoke-group" fill="#FFFDF6">
+          <circle className="depot-smoke s1" cx={6} cy={-20} r={4.5} />
+          <circle className="depot-smoke s2" cx={9} cy={-22} r={5.2} />
+          <circle className="depot-smoke s3" cx={4} cy={-21} r={4} />
+        </g>
         {depotUrl ? (
           <image href={depotUrl} x={-24} y={-26} width={48} height={48} preserveAspectRatio="xMidYMid meet" />
         ) : (
@@ -422,69 +477,108 @@ export function MapDecorations({ config }: { config: MapConfig }): JSX.Element |
         )}
       </g>
 
-      {/* 东南亚热带椰树 */}
+      {/* 东南亚热带椰树（树根锚定随风轻摆，季风/风浪下摇曳更明显） */}
       <g transform="translate(832 346)" filter="url(#tiny)">
-        {palmUrl ? (
-          <image href={palmUrl} x={-19} y={-26} width={38} height={38} preserveAspectRatio="xMidYMid meet" />
-        ) : (
-          <g>
-            <path d="M0 14 C2 4 3 -4 2 -12" fill="none" stroke="#B87C3E" strokeWidth={5} strokeLinecap="round" />
-            <path d="M2 -12 C-8 -18 -14 -16 -18 -8" fill="none" stroke="#3E7A22" strokeWidth={3.5} strokeLinecap="round" />
-            <path d="M2 -12 C10 -18 16 -16 20 -9" fill="none" stroke="#3E7A22" strokeWidth={3.5} strokeLinecap="round" />
-          </g>
-        )}
+        <g className="palm-sway">
+          {palmUrl ? (
+            <image href={palmUrl} x={-19} y={-26} width={38} height={38} preserveAspectRatio="xMidYMid meet" />
+          ) : (
+            <g>
+              <path d="M0 14 C2 4 3 -4 2 -12" fill="none" stroke="#B87C3E" strokeWidth={5} strokeLinecap="round" />
+              <path d="M2 -12 C-8 -18 -14 -16 -18 -8" fill="none" stroke="#3E7A22" strokeWidth={3.5} strokeLinecap="round" />
+              <path d="M2 -12 C10 -18 16 -16 20 -9" fill="none" stroke="#3E7A22" strokeWidth={3.5} strokeLinecap="round" />
+            </g>
+          )}
+        </g>
       </g>
 
-      {/* 右下经典罗盘玫瑰位（远离爪哇岛，周围全空海） */}
-      <g transform="translate(1112 682) rotate(-6)" filter="url(#tiny)">
-        {compassUrl ? (
-          <image href={compassUrl} x={-44} y={-44} width={88} height={88} preserveAspectRatio="xMidYMid meet" />
-        ) : (
-          <>
-            <circle r={40} fill="#FFFDF6" fillOpacity={0.94} stroke="#5A402C" strokeWidth={4} />
-            <circle r={30} fill="#A6EBF5" stroke="#5A402C" strokeWidth={2.5} />
-            <path d="M0 -26 L7 -5 L0 0 L-7 -5 Z" fill="#FF7457" stroke="#5A402C" strokeWidth={2.5} strokeLinejoin="round" />
-            <path d="M0 26 L7 5 L0 0 L-7 5 Z" fill="#FFFDF6" stroke="#5A402C" strokeWidth={2.5} strokeLinejoin="round" />
-            <circle r={3.5} fill="#5A402C" />
-          </>
-        )}
-      </g>
-
-      {/* 海上静态点缀：珊瑚、海星、宝箱、水母 */}
-      <g transform="translate(344 700)">
-        {coralUrl ? (
-          <image href={coralUrl} x={-22} y={-22} width={44} height={44} preserveAspectRatio="xMidYMid meet" />
-        ) : (
-          <g fill="none" stroke="#FF9E7A" strokeWidth={6.5} strokeLinecap="round">
-            <path d="M0 16 L0 0" />
-            <path d="M0 5 C-8 2 -10 -6 -6 -12" />
-            <path d="M0 2 C8 -2 10 -8 9 -14" />
-          </g>
-        )}
-      </g>
-
-      {starUrl ? (
-        <image href={starUrl} x={410} y={704} width={38} height={38} preserveAspectRatio="xMidYMid meet" />
-      ) : (
-        <path
-          transform="translate(429 723) scale(1.25)"
-          d="M0 -13 L4 -4 L13 -3 L6 3 L8 12 L0 7 L-8 12 L-6 3 L-13 -3 L-4 -4 Z"
-          fill="#FFC93C"
-          stroke="#D9A521"
-          strokeWidth={2.5}
-          strokeLinejoin="round"
+      {/* 右下经典罗盘玫瑰位（刻度虚环缓转 + 磁针柔和寻北微摆） */}
+      <g transform="translate(1112 682)" filter="url(#tiny)">
+        <circle
+          className="compass-ring"
+          r={48}
+          fill="none"
+          stroke="#FFFDF6"
+          strokeOpacity={0.55}
+          strokeWidth={2}
+          strokeDasharray="2 9"
+          strokeLinecap="round"
         />
-      )}
+        <g className="compass-body">
+          {compassUrl ? (
+            <image href={compassUrl} x={-44} y={-44} width={88} height={88} preserveAspectRatio="xMidYMid meet" />
+          ) : (
+            <>
+              <circle r={40} fill="#FFFDF6" fillOpacity={0.94} stroke="#5A402C" strokeWidth={4} />
+              <circle r={30} fill="#A6EBF5" stroke="#5A402C" strokeWidth={2.5} />
+              <path d="M0 -26 L7 -5 L0 0 L-7 -5 Z" fill="#FF7457" stroke="#5A402C" strokeWidth={2.5} strokeLinejoin="round" />
+              <path d="M0 26 L7 5 L0 0 L-7 5 Z" fill="#FFFDF6" stroke="#5A402C" strokeWidth={2.5} strokeLinejoin="round" />
+              <circle r={3.5} fill="#5A402C" />
+            </>
+          )}
+        </g>
+      </g>
+
+      {/* 海上生灵点缀：随流摇曳吐泡的珊瑚、懒洋洋伸展的海星、闪金光的宝箱、喷射游动的水母 */}
+      <g transform="translate(344 700)">
+        <g className="coral-bubbles" fill="none" stroke="#FFFDF6" strokeWidth={1.8}>
+          <circle className="coral-bubble b1" cx={-6} cy={-12} r={2.8} />
+          <circle className="coral-bubble b2" cx={6} cy={-16} r={2.2} />
+          <circle className="coral-bubble b3" cx={0} cy={-10} r={3.2} />
+        </g>
+        <g className="coral-sway">
+          {coralUrl ? (
+            <image href={coralUrl} x={-22} y={-22} width={44} height={44} preserveAspectRatio="xMidYMid meet" />
+          ) : (
+            <g fill="none" stroke="#FF9E7A" strokeWidth={6.5} strokeLinecap="round">
+              <path d="M0 16 L0 0" />
+              <path d="M0 5 C-8 2 -10 -6 -6 -12" />
+              <path d="M0 2 C8 -2 10 -8 9 -14" />
+            </g>
+          )}
+        </g>
+      </g>
+
+      <g transform="translate(429 723)">
+        <g className="starfish-wiggle">
+          {starUrl ? (
+            <image href={starUrl} x={-19} y={-19} width={38} height={38} preserveAspectRatio="xMidYMid meet" />
+          ) : (
+            <path
+              transform="scale(1.25)"
+              d="M0 -13 L4 -4 L13 -3 L6 3 L8 12 L0 7 L-8 12 L-6 3 L-13 -3 L-4 -4 Z"
+              fill="#FFC93C"
+              stroke="#D9A521"
+              strokeWidth={2.5}
+              strokeLinejoin="round"
+            />
+          )}
+        </g>
+      </g>
 
       <g transform="translate(1014 606)" filter="url(#tiny)">
-        {treasureUrl ? (
-          <image href={treasureUrl} x={-24} y={-22} width={48} height={44} preserveAspectRatio="xMidYMid meet" />
-        ) : (
-          <>
-            <rect x={-20} y={-6} width={40} height={20} rx={5} fill="#B87C3E" stroke="#5A402C" strokeWidth={3} />
-            <path d="M-20 -6 C-20 -16 20 -16 20 -6 Z" fill="#D9A15E" stroke="#5A402C" strokeWidth={3} strokeLinejoin="round" />
-          </>
-        )}
+        <circle className="treasure-glow" r={26} fill="#FFE887" />
+        <g className="treasure-hop">
+          {treasureUrl ? (
+            <image href={treasureUrl} x={-24} y={-22} width={48} height={44} preserveAspectRatio="xMidYMid meet" />
+          ) : (
+            <>
+              <rect x={-20} y={-6} width={40} height={20} rx={5} fill="#B87C3E" stroke="#5A402C" strokeWidth={3} />
+              <path d="M-20 -6 C-20 -16 20 -16 20 -6 Z" fill="#D9A15E" stroke="#5A402C" strokeWidth={3} strokeLinejoin="round" />
+            </>
+          )}
+        </g>
+        <g className="treasure-sparkles" fill="#FFFDF0">
+          <g transform="translate(-20 -16)">
+            <path className="treasure-sparkle sp1" d={SPARKLE_STAR} />
+          </g>
+          <g transform="translate(21 -14) scale(0.82)">
+            <path className="treasure-sparkle sp2" d={SPARKLE_STAR} />
+          </g>
+          <g transform="translate(2 -26) scale(0.68)">
+            <path className="treasure-sparkle sp3" d={SPARKLE_STAR} />
+          </g>
+        </g>
       </g>
 
       <g transform="translate(524 704)" filter="url(#tiny)">
@@ -498,6 +592,7 @@ export function MapDecorations({ config }: { config: MapConfig }): JSX.Element |
             strokeLinejoin="round"
           />
           <path
+            className="jelly-tentacles"
             d="M-7 3 q3 9 -1 14 M0 3 q0 10 2 15 M7 3 q-3 9 1 14"
             fill="none"
             stroke="#FF7457"
@@ -507,8 +602,10 @@ export function MapDecorations({ config }: { config: MapConfig }): JSX.Element |
         </g>
       </g>
 
-      {/* 三组活动海洋动物：鲸鱼（南印度洋）、海豚（阿拉伯海）、海鸥（北部天空） */}
+      {/* 三组活动海洋动物：鲸鱼（浮沉+扩散水圈+水花喷泉）、海豚（双涟漪+水珠跃水）、双海鸥（天空盘旋编队） */}
       <g transform="translate(658 684)" filter="url(#tiny)">
+        <ellipse className="whale-ripple" cx={8} cy={14} rx={44} ry={11} fill="none" stroke="#FFFDF6" strokeWidth={2.2} />
+        <ellipse className="whale-ripple alt" cx={18} cy={14} rx={36} ry={9} fill="none" stroke="#FFFDF6" strokeWidth={1.8} />
         <g className="swim-whale">
           {whaleUrl ? (
             <image href={whaleUrl} x={-48} y={-40} width={96} height={80} preserveAspectRatio="xMidYMid meet" />
@@ -518,12 +615,21 @@ export function MapDecorations({ config }: { config: MapConfig }): JSX.Element |
           <g className="whale-spout" fill="none" stroke="#FFFDF6" strokeWidth={3} strokeLinecap="round">
             <path d="M10 -24 Q3 -42 -6 -38" />
             <path d="M14 -24 Q22 -44 31 -38" />
+            <circle cx={-8} cy={-34} r={2.2} fill="#FFFDF6" stroke="none" />
+            <circle cx={12} cy={-44} r={2} fill="#FFFDF6" stroke="none" />
+            <circle cx={33} cy={-34} r={2.2} fill="#FFFDF6" stroke="none" />
           </g>
         </g>
       </g>
 
       <g transform="translate(412 496)" filter="url(#tiny)">
-        <ellipse className="dolphin-splash" cx={-26} cy={12} rx={15} ry={4.5} fill="none" stroke="#FFFDF6" strokeWidth={2.4} />
+        <ellipse className="dolphin-splash" cx={-32} cy={12} rx={16} ry={4.8} fill="none" stroke="#FFFDF6" strokeWidth={2.4} />
+        <ellipse className="dolphin-splash alt" cx={-32} cy={12} rx={13} ry={3.8} fill="none" stroke="#FFFDF6" strokeWidth={1.8} />
+        <g className="dolphin-drops" fill="#FFFDF6">
+          <circle cx={-42} cy={2} r={2.2} />
+          <circle cx={-28} cy={-4} r={2} />
+          <circle cx={-20} cy={4} r={1.8} />
+        </g>
         <g className="jump-dolphin">
           {dolphinUrl ? (
             <image href={dolphinUrl} x={-36} y={-30} width={72} height={60} preserveAspectRatio="xMidYMid meet" />
@@ -549,6 +655,17 @@ export function MapDecorations({ config }: { config: MapConfig }): JSX.Element |
             </g>
           )}
         </g>
+        <g transform="translate(46 -22) scale(0.62)">
+          <g className="fly-gull companion">
+            {gullUrl ? (
+              <image href={gullUrl} x={-42} y={-30} width={84} height={60} preserveAspectRatio="xMidYMid meet" />
+            ) : (
+              <g fill="none" stroke="#FFFDF6" strokeWidth={3.8} strokeLinecap="round">
+                <path d="M-18 4 q 8 -7 16 0 q 8 -7 16 0" />
+              </g>
+            )}
+          </g>
+        </g>
       </g>
     </g>
   )
@@ -570,7 +687,7 @@ export function MapLandAnimals({
 
   return (
     <g className="land-animals" aria-label="本次航线经过地块上的动物">
-      {placements.map((item) => {
+      {placements.map((item, idx) => {
         const url = assetUrl(`animal.${item.id}`)
         const shortLabel = item.alias ? `${item.name}（${item.alias}）` : item.name
         return (
@@ -581,23 +698,33 @@ export function MapLandAnimals({
             filter="url(#tiny)"
           >
             <title>{`${shortLabel} · ${item.note}`}</title>
-            {/* 手绘圆徽底盘，确保动物与绿地/沙漠都有清晰边界 */}
-            <circle r={20} fill="#FFFDF6" fillOpacity={0.94} stroke="#5A402C" strokeWidth={2.5} />
-            <circle r={16.5} fill="#FFF6E2" stroke="#E7CFA3" strokeWidth={1.2} strokeDasharray="3 2" />
-            {url ? (
-              <image
-                href={url}
-                x={-16}
-                y={-16}
-                width={32}
-                height={32}
-                preserveAspectRatio="xMidYMid meet"
-              />
-            ) : (
-              <text x={0} y={4} fontSize={11} fontWeight={900} fill="#4A3527" textAnchor="middle">
-                {item.name.slice(0, 2)}
-              </text>
-            )}
+            <g
+              className="land-animal__enter"
+              style={{ animationDelay: `${idx * 75}ms` }}
+            >
+              <g
+                className="land-animal__idle"
+                style={{ animationDelay: `${(idx * 1.9 + 0.6).toFixed(1)}s` }}
+              >
+                {/* 手绘圆徽底盘，确保动物与绿地/沙漠都有清晰边界 */}
+                <circle r={20} fill="#FFFDF6" fillOpacity={0.94} stroke="#5A402C" strokeWidth={2.5} />
+                <circle r={16.5} fill="#FFF6E2" stroke="#E7CFA3" strokeWidth={1.2} strokeDasharray="3 2" />
+                {url ? (
+                  <image
+                    href={url}
+                    x={-16}
+                    y={-16}
+                    width={32}
+                    height={32}
+                    preserveAspectRatio="xMidYMid meet"
+                  />
+                ) : (
+                  <text x={0} y={4} fontSize={11} fontWeight={900} fill="#4A3527" textAnchor="middle">
+                    {item.name.slice(0, 2)}
+                  </text>
+                )}
+              </g>
+            </g>
           </g>
         )
       })}
@@ -671,6 +798,15 @@ export function MapTopOverlay({
           </g>
           <g transform="translate(646 112)">
             <g className="cloud b">
+              {cloudUrl ? (
+                <image href={cloudUrl} x={-48} y={-34} width={96} height={68} preserveAspectRatio="xMidYMid meet" />
+              ) : (
+                <CloudShape />
+              )}
+            </g>
+          </g>
+          <g transform="translate(848 72) scale(0.72)">
+            <g className="cloud c">
               {cloudUrl ? (
                 <image href={cloudUrl} x={-48} y={-34} width={96} height={68} preserveAspectRatio="xMidYMid meet" />
               ) : (

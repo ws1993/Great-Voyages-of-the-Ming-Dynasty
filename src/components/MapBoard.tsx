@@ -203,9 +203,11 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
       return
     }
 
+    ship.classList.remove('is-arrived')
     ship.classList.add('is-sailing')
     const dir = target >= from ? 1 : -1
     const t0 = performance.now()
+    let arriveTimer = 0
     const step = (now: number) => {
       const k = Math.min(1, (now - t0) / SHIP_MS)
       const len = from + (target - from) * easeInOutCubic(k)
@@ -221,13 +223,19 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
         rafRef.current = requestAnimationFrame(step)
       } else {
         ship.classList.remove('is-sailing')
+        ship.classList.add('is-arrived')
+        arriveTimer = window.setTimeout(() => {
+          ship.classList.remove('is-arrived')
+        }, 560)
       }
     }
     rafRef.current = requestAnimationFrame(step)
 
     return () => {
       cancelAnimationFrame(rafRef.current)
+      window.clearTimeout(arriveTimer)
       ship.classList.remove('is-sailing')
+      ship.classList.remove('is-arrived')
     }
   }, [voyage.n, stops, focus])
 

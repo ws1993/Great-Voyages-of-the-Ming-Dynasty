@@ -48,15 +48,15 @@ function pointOnLeg(g: LegGeom, t: number): { x: number; y: number; angle: numbe
 function ShipBody(): JSX.Element {
   return (
     <g>
-      {/* 船尾航行尾迹水花 */}
+      {/* 船尾航行尾迹水花（航行时流动舒展） */}
       <g className="ship-wake" fill="none" stroke="#FFFDF6" strokeLinecap="round">
-        <path d="M-112 68 Q-154 78 -196 92" strokeWidth={5.5} strokeOpacity={0.78} />
-        <path d="M-108 56 Q-148 54 -184 62" strokeWidth={4} strokeOpacity={0.55} />
-        <path d="M-96 80 Q-132 94 -164 106" strokeWidth={3.5} strokeOpacity={0.45} />
+        <path className="ship-wake-line" d="M-112 68 Q-154 78 -196 92" strokeWidth={5.5} strokeOpacity={0.78} />
+        <path className="ship-wake-line alt" d="M-108 56 Q-148 54 -184 62" strokeWidth={4} strokeOpacity={0.55} />
+        <path className="ship-wake-line" d="M-96 80 Q-132 94 -164 106" strokeWidth={3.5} strokeOpacity={0.45} />
       </g>
 
-      {/* 船底拍岸浪花 */}
-      <g fill="#FFFDF6" opacity={0.9}>
+      {/* 船底拍岸浪花（随船行节奏起伏） */}
+      <g className="ship-bow-foam" fill="#FFFDF6" opacity={0.9}>
         <ellipse cx={-56} cy={82} rx={28} ry={8.5} opacity={0.88} />
         <ellipse cx={60} cy={85} rx={22} ry={7.5} opacity={0.8} />
         <path
@@ -135,11 +135,14 @@ function ShipBody(): JSX.Element {
         <circle cx={32} cy={-8} r={4} />
       </g>
 
-      {/* 灯笼 */}
+      {/* 灯笼（悬垂轻摆 + 暖光呼吸） */}
       <g transform="translate(-86 -16)">
-        <path d="M0 -12 L0 -4" stroke="#5A402C" strokeWidth={3} strokeLinecap="round" />
-        <circle cy={4} r={8} fill="#FFC93C" stroke="#5A402C" strokeWidth={3} />
-        <circle cy={4} r={3} fill="#FFF6C9" />
+        <g className="ship-lantern">
+          <circle className="ship-lantern-glow" cy={4} r={16} fill="#FFE887" />
+          <path d="M0 -12 L0 -4" stroke="#5A402C" strokeWidth={3} strokeLinecap="round" />
+          <circle cy={4} r={8} fill="#FFC93C" stroke="#5A402C" strokeWidth={3} />
+          <circle cy={4} r={3} fill="#FFF6C9" />
+        </g>
       </g>
 
       {/* 桅杆与缆绳 */}
@@ -149,53 +152,57 @@ function ShipBody(): JSX.Element {
       <path d="M0 -158 L-120 -8" stroke="#8A5628" strokeWidth={2} opacity={0.5} fill="none" />
       <path d="M0 -158 L120 -6" stroke="#8A5628" strokeWidth={2} opacity={0.5} fill="none" />
 
-      {/* 帆 */}
-      <path
-        d="M8 -152 L96 -140 L100 -94 L8 -100 Z"
-        fill="url(#sailRed)"
-        stroke="#5A402C"
-        strokeWidth={4}
-        strokeLinejoin="round"
-      />
-      <g stroke="#B83A25" strokeWidth={2.5} opacity={0.5} strokeLinecap="round">
-        <path d="M10 -138 L98 -127" />
-        <path d="M9 -124 L99 -113" />
-        <path d="M9 -110 L99 -101" />
+      {/* 帆（迎风鼓动） */}
+      <g className="ship-sails">
+        <path
+          d="M8 -152 L96 -140 L100 -94 L8 -100 Z"
+          fill="url(#sailRed)"
+          stroke="#5A402C"
+          strokeWidth={4}
+          strokeLinejoin="round"
+        />
+        <g stroke="#B83A25" strokeWidth={2.5} opacity={0.5} strokeLinecap="round">
+          <path d="M10 -138 L98 -127" />
+          <path d="M9 -124 L99 -113" />
+          <path d="M9 -110 L99 -101" />
+        </g>
+        <path
+          d="M-8 -150 L-92 -138 L-96 -96 L-8 -102 Z"
+          fill="url(#sailCream)"
+          stroke="#5A402C"
+          strokeWidth={4}
+          strokeLinejoin="round"
+        />
+        <g stroke="#C9B79A" strokeWidth={2.5} opacity={0.8} strokeLinecap="round">
+          <path d="M-10 -136 L-90 -125" />
+          <path d="M-10 -120 L-92 -111" />
+        </g>
+        <path
+          d="M-72 -70 L-108 -62 L-110 -26 L-72 -32 Z"
+          fill="url(#sailRed)"
+          stroke="#5A402C"
+          strokeWidth={3.5}
+          strokeLinejoin="round"
+        />
+        <path
+          d="M72 -74 L106 -66 L108 -28 L72 -34 Z"
+          fill="url(#sailCream)"
+          stroke="#5A402C"
+          strokeWidth={3.5}
+          strokeLinejoin="round"
+        />
       </g>
-      <path
-        d="M-8 -150 L-92 -138 L-96 -96 L-8 -102 Z"
-        fill="url(#sailCream)"
-        stroke="#5A402C"
-        strokeWidth={4}
-        strokeLinejoin="round"
-      />
-      <g stroke="#C9B79A" strokeWidth={2.5} opacity={0.8} strokeLinecap="round">
-        <path d="M-10 -136 L-90 -125" />
-        <path d="M-10 -120 L-92 -111" />
-      </g>
-      <path
-        d="M-72 -70 L-108 -62 L-110 -26 L-72 -32 Z"
-        fill="url(#sailRed)"
-        stroke="#5A402C"
-        strokeWidth={3.5}
-        strokeLinejoin="round"
-      />
-      <path
-        d="M72 -74 L106 -66 L108 -28 L72 -34 Z"
-        fill="url(#sailCream)"
-        stroke="#5A402C"
-        strokeWidth={3.5}
-        strokeLinejoin="round"
-      />
 
-      {/* 桅顶旗 */}
-      <path
-        d="M4 -158 L44 -150 L4 -138 Z"
-        fill="#FF7457"
-        stroke="#5A402C"
-        strokeWidth={3}
-        strokeLinejoin="round"
-      />
+      {/* 桅顶旗（海风中猎猎飘扬） */}
+      <g className="ship-flag">
+        <path
+          d="M4 -158 L44 -150 L4 -138 Z"
+          fill="#FF7457"
+          stroke="#5A402C"
+          strokeWidth={3}
+          strokeLinejoin="round"
+        />
+      </g>
       <circle cx={0} cy={-158} r={4.5} fill="#FFC93C" stroke="#5A402C" strokeWidth={2.5} />
     </g>
   )
@@ -283,15 +290,33 @@ export function MapRoutes({
             />
           )
         })}
+        {legs.map((d, i) => {
+          const isNext = i === nextIdx - 1
+          if (!isNext) return null
+          return (
+            <path
+              key={`next-glow-${i}`}
+              className="route-next-glow"
+              d={d}
+              style={{
+                stroke: route.color,
+                strokeWidth: route.width + 8,
+              }}
+            />
+          )
+        })}
         {route.showArrows &&
           arrows.map((a, i) => (
-            <path
+            <g
               key={`arrow-${i}`}
-              className="route-arrow"
-              d="M-7 -5.5 L7 0 L-7 5.5 Z"
-              style={{ fill: route.arrowColor }}
               transform={`translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${a.angle.toFixed(1)})`}
-            />
+            >
+              <path
+                className="route-arrow"
+                style={{ fill: route.arrowColor, animationDelay: `${(i * 0.55).toFixed(2)}s` }}
+                d="M-7 -5.5 L7 0 L-7 5.5 Z"
+              />
+            </g>
           ))}
       </g>
 
@@ -316,7 +341,9 @@ export function MapShip({
       filter="url(#tiny)"
     >
       <g className="float">
-        <ShipBody />
+        <g className="ship-arrive">
+          <ShipBody />
+        </g>
       </g>
     </g>
   )

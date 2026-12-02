@@ -103,6 +103,17 @@ export function MapSeekTarget({ seek }: { seek: SeekState | null }): JSX.Element
         }}
       >
         <circle className="seek-ring" r={48} />
+        <g className="seek-sparkles" fill="#FFFDF0" stroke="#E8AE2C" strokeWidth={1.2} pointerEvents="none">
+          <g transform="translate(-38 -34)">
+            <path className="seek-sparkle sp1" d="M0 -6.5 Q1.1 -1.1 6.5 0 Q1.1 1.1 0 6.5 Q-1.1 1.1 -6.5 0 Q-1.1 -1.1 0 -6.5 Z" />
+          </g>
+          <g transform="translate(40 -26) scale(0.85)">
+            <path className="seek-sparkle sp2" d="M0 -6.5 Q1.1 -1.1 6.5 0 Q1.1 1.1 0 6.5 Q-1.1 1.1 -6.5 0 Q-1.1 -1.1 0 -6.5 Z" />
+          </g>
+          <g transform="translate(32 36) scale(0.75)">
+            <path className="seek-sparkle sp3" d="M0 -6.5 Q1.1 -1.1 6.5 0 Q1.1 1.1 0 6.5 Q-1.1 1.1 -6.5 0 Q-1.1 -1.1 0 -6.5 Z" />
+          </g>
+        </g>
         <circle r={68} fill="#FFFFFF" fillOpacity={0} pointerEvents="all" />
         {seek.kind === 'giraffe' ? (
           giraffeUrl ? (
@@ -185,11 +196,11 @@ export function MapPorts({
         onKeyDown={
           interactive
             ? (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault()
-                  onPortClick(p.id)
-                }
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                onPortClick(p.id)
               }
+            }
             : undefined
         }
       >
@@ -231,16 +242,18 @@ export function MapPorts({
             </text>
 
             {isVisited && on && (
-              <g className="port-check" transform={`translate(${w / 2 - 2} ${-h / 2 + 2})`}>
-                <circle r={6.5} fill="#6CC24A" stroke="#5A402C" strokeWidth={2} />
-                <path
-                  d="M-2.8 0.2 L-0.6 2.6 L3.2 -2.4"
-                  fill="none"
-                  stroke="#FFFDF6"
-                  strokeWidth={2.2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+              <g transform={`translate(${w / 2 - 2} ${-h / 2 + 2})`}>
+                <g className="port-check">
+                  <circle r={6.5} fill="#6CC24A" stroke="#5A402C" strokeWidth={2} />
+                  <path
+                    d="M-2.8 0.2 L-0.6 2.6 L3.2 -2.4"
+                    fill="none"
+                    stroke="#FFFDF6"
+                    strokeWidth={2.2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </g>
               </g>
             )}
           </g>
