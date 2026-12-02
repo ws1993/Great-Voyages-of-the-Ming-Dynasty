@@ -264,6 +264,16 @@
   cursor: pointer;
 }
 
+.port:focus,
+.port:focus-visible {
+  outline: none;
+}
+
+.port:focus-visible .port-dot {
+  stroke: var(--blue);
+  stroke-width: 3.5;
+}
+
 .port.is-deco {
   cursor: default;
 }
@@ -454,6 +464,7 @@
   animation-delay: -1.6s;
 }
 
+.seek-target:focus,
 .seek-target:focus-visible {
   outline: none;
 }

@@ -85,8 +85,7 @@
 
 .hero,
 .board,
-.panel > *,
-.below > * {
+.panel > * {
   animation: m-rise var(--dur-4) var(--ease-out) both;
 }
 
@@ -110,15 +109,8 @@
   animation-delay: calc(var(--stagger) * 4);
 }
 
-.below > :nth-child(1) {
-  animation-delay: calc(var(--stagger) * 2);
-}
-
-.below > :nth-child(2) {
-  animation-delay: calc(var(--stagger) * 3);
-}
 /* ---------- 统一压感：所有可点按钮都有「按下去」的位移 ---------- */
-
+/* 航次选择从底部常驻条改成浮层后，入场改由浮层自己的 popIn 负责。 */
 .btn:active:not(:disabled),
 .vbtn:active,
 .mini:active,
@@ -145,7 +137,7 @@
     border-color var(--dur-1) var(--ease-out);
 }
 
-.voyage-bar .vbtn {
+.voyage-dock .vbtn {
   transition: transform var(--dur-1) var(--ease-spring), border-color var(--dur-1) var(--ease-out),
     background var(--dur-2) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
 }

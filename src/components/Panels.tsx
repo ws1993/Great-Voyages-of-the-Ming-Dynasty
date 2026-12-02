@@ -9,7 +9,7 @@ import type { JSX } from 'react'
 import { ANIMALS, ANIMAL_MAP, VOYAGES, ANIMAL_FIRST_VOYAGE } from '../data/voyages'
 import type { Animal, Voyage } from '../data/voyages'
 import { port } from '../data/ports'
-import { Art, BadgeArt, SceneArt } from '../lib/art'
+import { Art, BadgeArt, IconArt, SceneArt } from '../lib/art'
 import type { LogEntry, Progress } from '../lib/hooks'
 
 /* ============================================================
@@ -568,6 +568,67 @@ export function LogList({ log }: { log: LogEntry[] }): JSX.Element {
           )
         })}
       </ol>
+    </section>
+  )
+}
+/* ============================================================
+   九、关于本站：原来铺在页脚的两行史料说明 + 玩法与存档说明
+   —— 页脚常驻两行会一直吃掉版面高度，改成点开才看的弹层。
+   ============================================================ */
+
+export function AboutSheet(): JSX.Element {
+  return (
+    <section className="section about">
+      <div className="section__head">
+        <h2>关于这个作品</h2>
+      </div>
+
+      <p className="about__intro">
+        这是一个给 5–9 岁孩子看的互动历史小游戏：跟着郑和爷爷出海七次，在卡通航海图上点开航线、
+        玩小游戏、收集航海徽章，认识长颈鹿（麒麟）、狮子、斑马这些远道而来的动物朋友。
+      </p>
+
+      <div className="about__block">
+        <h3>
+          <span className="ico" aria-hidden="true">
+            <IconArt kind="compass" size={16} decorative />
+          </span>
+          地图与年表
+        </h3>
+        <ul className="about__list">
+          <li>卡通示意地图，不画现代国界，非真实比例；地名用明代称谓，括号内为今地。</li>
+          <li>个别航次的起讫月份学界有异说，本作采用通行年表。</li>
+          <li>地图上的位置为可读性做过调整，用于讲「大致往哪走」，不能当历史地图引用。</li>
+        </ul>
+      </div>
+
+      <div className="about__block">
+        <h3>
+          <span className="ico" aria-hidden="true">
+            <IconArt kind="ship" size={16} decorative />
+          </span>
+          怎么玩
+        </h3>
+        <ul className="about__list">
+          <li>先在航海图上点闪动的港口，把这一程的站点一一点过。</li>
+          <li>航线走完再做本程任务与知识小问答，三星齐即点亮一枚徽章。</li>
+          <li>航次随时可换：点顶栏「航次」按钮，或按键盘 <kbd>V</kbd> 呼出航次选择。</li>
+        </ul>
+      </div>
+
+      <div className="about__block">
+        <h3>
+          <span className="ico" aria-hidden="true">
+            <IconArt kind="depot" size={16} decorative />
+          </span>
+          记录与存档
+        </h3>
+        <ul className="about__list">
+          <li>进度只存在孩子这台设备的浏览器里，不上传、不需要登录、没有服务器。</li>
+          <li>换设备、换浏览器或清浏览器数据都会从零开始——这是不做账号体系的直接代价。</li>
+          <li>顶栏「日志」可查看走过的每一步；「年表」可对照七次远航的史实。</li>
+        </ul>
+      </div>
     </section>
   )
 }

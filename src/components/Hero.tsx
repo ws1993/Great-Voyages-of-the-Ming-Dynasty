@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import type { JSX } from 'react'
 import { VOYAGES } from '../data/voyages'
 import { IconArt, assetUrl } from '../lib/art'
@@ -15,9 +16,13 @@ export function TopBar({
   animalTotal,
   sound,
   onToggleSound,
+  voyageN,
+  voyageOpen,
+  onToggleVoyage,
   onOpenCodex,
   onOpenTimeline,
   onOpenLog,
+  onOpenAbout,
   motion,
   systemReducedMotion,
   onToggleMotion,
@@ -29,6 +34,11 @@ export function TopBar({
   animals: number
   animalTotal: number
   sound: boolean
+  /** 当前航次（1–7），显示在「航次」按钮上 */
+  voyageN: number
+  /** 航次浮层是否展开 */
+  voyageOpen: boolean
+  onToggleVoyage: () => void
   /** 站内动效是否开启 */
   motion: boolean
   /** 系统是否要求减少动效（决定按钮上要不要给一句解释） */
@@ -38,6 +48,7 @@ export function TopBar({
   onOpenCodex: () => void
   onOpenTimeline: () => void
   onOpenLog: () => void
+  onOpenAbout: () => void
 }): JSX.Element {
   const bannerUrl = assetUrl('hero.banner')
 
@@ -92,6 +103,17 @@ export function TopBar({
           </li>
         </ul>
         <div className="hero__actions">
+          {/* 航次选择原来是页面底部一整条，常驻占掉一行高度；现在默认收进浮层 */}
+          <button
+            type="button"
+            className={'btn btn--soft btn--voyage' + (voyageOpen ? ' is-open' : '')}
+            onClick={onToggleVoyage}
+            aria-expanded={voyageOpen}
+            aria-controls="voyage-dock"
+            title="换一程：选择第几次远航"
+          >
+            <span aria-hidden="true">⛵</span>第{voyageN}次航次▾
+          </button>
           <button type="button" className="btn btn--soft" onClick={onOpenCodex}>
             图鉴
           </button>
@@ -100,6 +122,9 @@ export function TopBar({
           </button>
           <button type="button" className="btn btn--soft" onClick={onOpenLog}>
             日志
+          </button>
+          <button type="button" className="btn btn--soft" onClick={onOpenAbout}>
+            关于
           </button>
           <button
             type="button"
@@ -131,55 +156,91 @@ export function TopBar({
 }
 
 /* ============================================================
-   二、航次选择条
+   二、航次选择浮层（原底部常驻航次条）
+   —— 常驻一整条会吃掉页面高度，改为默认隐藏、需要时呼出
+      （顶栏「航次」按钮 / 键盘 V），点遮罩或 Esc 收起。
+      收起时 DOM 里不留占位，高度完全还给地图。
    ============================================================ */
 
-export function VoyageTabs({
+export function VoyageDock({
+  open,
   current,
   onSelect,
+  onClose,
   done,
 }: {
+  open: boolean
   current: number
   onSelect: (n: number) => void
+  onClose: () => void
   done: Record<number, boolean>
-}): JSX.Element {
+}): JSX.Element | null {
+  const panelRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    // 与 Modal 同一套约定：浮层开着时锁住背景滚动，关掉还原
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    // 焦点进面板：键盘用户 Tab 就能依次走完 7 个航次
+    panelRef.current?.focus()
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [open, onClose])
+
+  if (!open) return null
+
   return (
-    <div className="voyage-bar">
-      <h2>选择航次</h2>
-      <div className="vbtns">
-        {VOYAGES.map((v) => {
-          const isOn = v.n === current
-          const isDone = !!done[v.n]
-          return (
-            <button
-              key={v.n}
-              type="button"
-              className={'vbtn' + (isOn ? ' on' : '') + (isDone ? ' done' : '')}
-              data-n={v.n}
-              aria-current={isOn}
-              onClick={() => onSelect(v.n)}
-            >
-              <span className="vn">第{v.n}次</span>
-              <span className="vy">{v.years}</span>
-              <span className="badge-dot">★</span>
-            </button>
-          )
-        })}
+    <div className="voyage-dock" onClick={onClose}>
+      <div
+        id="voyage-dock"
+        ref={panelRef}
+        className="voyage-dock__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="选择航次"
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="voyage-dock__head">
+          <h2>选择航次</h2>
+          <span className="voyage-dock__hint">按 V 呼出 · Esc 收起</span>
+          <button
+            type="button"
+            className="voyage-dock__close"
+            onClick={onClose}
+            aria-label="收起航次选择"
+          >
+            ✕
+          </button>
+        </div>
+        <div className="vbtns">
+          {VOYAGES.map((v) => {
+            const isOn = v.n === current
+            const isDone = !!done[v.n]
+            return (
+              <button
+                key={v.n}
+                type="button"
+                className={'vbtn' + (isOn ? ' on' : '') + (isDone ? ' done' : '')}
+                data-n={v.n}
+                aria-current={isOn}
+                onClick={() => onSelect(v.n)}
+              >
+                <span className="vn">第{v.n}次</span>
+                <span className="vy">{v.years}</span>
+                <span className="badge-dot">★</span>
+              </button>
+            )
+          })}
+        </div>
       </div>
     </div>
-  )
-}
-
-/* ============================================================
-   三、页脚：地图与年表的必要说明（史料层面，不是玩法说明）
-   ============================================================ */
-
-export function SiteFooter(): JSX.Element {
-  return (
-    <footer className="site-footer">
-      卡通示意地图，不画现代国界，非真实比例；地名用明代称谓，括号内为今地。
-      <br />
-      个别航次的起讫月份学界有异说，本作采用通行年表。
-    </footer>
   )
 }

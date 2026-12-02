@@ -6,7 +6,7 @@ import type { Animal } from './data/voyages'
 import { port } from './data/ports'
 
 import { MapBoard } from './components/MapBoard'
-import { SiteFooter, TopBar, VoyageTabs } from './components/Hero'
+import { TopBar, VoyageDock } from './components/Hero'
 import { GoalsCard } from './components/GoalsCard'
 import type { NextStep } from './components/GoalsCard'
 import { Modal } from './components/Modal'
@@ -18,6 +18,7 @@ import {
   Timeline,
   LogList,
   Toast,
+  AboutSheet,
 } from './components/Panels'
 import { useMotionPreference } from './lib/motion'
 import { Handbook } from './components/Handbook'
@@ -26,7 +27,7 @@ import { QuizCard, TaskCard } from './components/Games'
 import { useAnimalSound, useProgress, useSound, useToast } from './lib/hooks'
 
 /** 可以用弹层打开的内容种类；null 表示没有弹层 */
-type ModalKind = 'task' | 'quiz' | 'story' | 'codex' | 'timeline' | 'log' | null
+type ModalKind = 'task' | 'quiz' | 'story' | 'codex' | 'timeline' | 'log' | 'about' | null
 
 export default function App(): JSX.Element {
   const {
@@ -63,6 +64,8 @@ export default function App(): JSX.Element {
   const [note, setNote] = useState<string | null>(null)
   const [sheetAnimal, setSheetAnimal] = useState<Animal | null>(null)
   const [modal, setModal] = useState<ModalKind>(null)
+  /** 航次选择浮层：默认收起，不占版面高度 */
+  const [voyageOpen, setVoyageOpen] = useState(false)
 
   const voyage = VOYAGES[voyageN - 1]
   /** 历史足迹：只增不减，星星 / 徽章 / 图鉴都看这一份 */
@@ -151,6 +154,8 @@ export default function App(): JSX.Element {
       setFocus(null)
       setNote(null)
       setModal(null)
+      // 选完这一程就把浮层收起，把高度还给地图
+      setVoyageOpen(false)
     },
     [setVoyage],
   )
@@ -244,6 +249,25 @@ export default function App(): JSX.Element {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [sheetAnimal, closeAnimalSheet])
+  /* ---------- 航次浮层：键盘 V 呼出 ---------- */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      // 只在没有输入框焦点、也没开弹层时接管，避免误触
+      if (e.key !== 'v' && e.key !== 'V') return
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const tag = (e.target as HTMLElement | null)?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target as HTMLElement | null)?.isContentEditable) return
+      if (modal !== null) return
+      e.preventDefault()
+      setVoyageOpen((v) => !v)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [modal])
+
+  const toggleVoyage = useCallback(() => setVoyageOpen((v) => !v), [])
+  const closeVoyage = useCallback(() => setVoyageOpen(false), [])
+
 
   /* ---------- 「找一找」任务：目标画在地图上 ---------- */
   const seekTask =
@@ -294,12 +318,16 @@ export default function App(): JSX.Element {
         animalTotal={ALL_ANIMAL_IDS.length}
         sound={progress.sound}
         onToggleSound={() => setSound(!progress.sound)}
+        voyageN={voyageN}
+        voyageOpen={voyageOpen}
+        onToggleVoyage={toggleVoyage}
         motion={motionOn}
         systemReducedMotion={systemReduced}
         onToggleMotion={() => setMotion(!motionOn)}
         onOpenCodex={() => setModal('codex')}
         onOpenTimeline={() => setModal('timeline')}
         onOpenLog={() => setModal('log')}
+        onOpenAbout={() => setModal('about')}
       />
 
       <div className="stage">
@@ -344,10 +372,14 @@ export default function App(): JSX.Element {
         </aside>
       </div>
 
-      <div className="below">
-        <VoyageTabs current={voyageN} onSelect={selectVoyage} done={doneByVoyage} />
-      </div>
-      <SiteFooter />
+      {/* 航次选择：默认收起，顶栏「航次」按钮或键盘 V 呼出 */}
+      <VoyageDock
+        open={voyageOpen}
+        current={voyageN}
+        onSelect={selectVoyage}
+        onClose={closeVoyage}
+        done={doneByVoyage}
+      />
 
       {/* ---------- 弹层：任务 ---------- */}
       <Modal open={modal === 'task'} title="航海任务" onClose={closeModal} footer={backToMap}>
@@ -406,6 +438,11 @@ export default function App(): JSX.Element {
       {/* ---------- 弹层：航海日志（存在本地，刷新不丢） ---------- */}
       <Modal open={modal === 'log'} title="航海日志" onClose={closeModal}>
         <LogList log={progress.log} />
+      </Modal>
+
+      {/* ---------- 弹层：关于本站（原页脚两行说明 + 玩法/存档说明） ---------- */}
+      <Modal open={modal === 'about'} title="关于本站" size="lg" onClose={closeModal}>
+        <AboutSheet />
       </Modal>
 
       <AnimalSheet
