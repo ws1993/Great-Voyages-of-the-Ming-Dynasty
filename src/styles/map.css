@@ -1,46 +1,158 @@
 /* ============================================================
    航海图（MapBoard）专用样式
-   —— 只负责 SVG 内部的手绘交互：三层航线、地名胶囊、寻宝目标、宝船与云朵。
-      颜色一律取 tokens.css 的变量；动效统一由 base.css 的
-      prefers-reduced-motion 全局收口，这里不重复写媒体查询。
+   —— 覆盖航线、四向地名胶囊、沿线陆地动物圆徽、寻宝目标、
+      宝船尾迹与摇晃、W3 双层视差波浪 + 流光微闪、海洋动物、
+      史料天气（季风/风浪）、海况史料条与地图配置条。
    ============================================================ */
+
+/* ---------- 顶栏右侧 + 地图配置条 ---------- */
+
+.board-top__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.map-cfg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  color: var(--ink);
+  background: var(--white);
+  border: var(--stroke-sm) solid var(--line);
+  border-radius: var(--r-pill);
+  box-shadow: var(--elev-1);
+  transition: transform var(--dur-1, 120ms) ease, background 0.16s ease;
+}
+
+.map-cfg-btn:hover {
+  transform: translateY(-1px);
+  background: var(--chip-warm);
+}
+
+.map-cfg-btn.is-open {
+  background: var(--yellow);
+}
+
+.map-cfg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 20px;
+  background: #fff4da;
+  border-bottom: 3px dashed var(--paper-rule);
+}
+
+.map-cfg-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.map-cfg-group--layers {
+  flex: 1 1 100%;
+}
+
+.map-cfg-label {
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.map-cfg-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cfg-swatch,
+.cfg-pill,
+.cfg-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--card-line);
+  border-radius: var(--r-pill);
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+}
+
+.cfg-swatch i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+}
+
+.cfg-swatch.is-on,
+.cfg-pill.is-on {
+  background: var(--chip-warm);
+  border-color: var(--line);
+}
+
+.cfg-swatch:hover,
+.cfg-pill:hover,
+.cfg-reset:hover {
+  transform: translateY(-1px);
+}
+
+.cfg-reset {
+  border-style: dashed;
+  color: var(--coral-deep);
+  border-color: var(--coral);
+  background: transparent;
+}
 
 /* ---------- 航线三层 ---------- */
 
-/* 其他航次的淡白底图 */
 .route-ghost {
   stroke: var(--white);
-  stroke-width: 11;
-  opacity: 0.18;
+  stroke-width: 9;
+  opacity: 0.16;
 }
 
-/* 白色粗描边：让珊瑚色虚线在陆地与深海上都看得清 */
 .route-under {
   stroke: var(--white);
-  stroke-width: 19;
-  opacity: 0.8;
+  stroke-width: 16;
+  opacity: 0.82;
 }
 
-/* 本次航线：会自己往前流动的虚线 */
 .route-active {
   stroke: var(--coral);
-  stroke-width: 9.5;
+  stroke-width: 8;
   stroke-dasharray: 15 13;
   stroke-linecap: round;
-  animation: sail 2.2s linear infinite;
+  animation: sail var(--dur-sail, 2.2s) linear infinite;
 }
 
-/* 已经走过的段更亮；还没走的段压暗、流得慢一点 */
+.route-active.route-solid {
+  animation: none;
+}
+
 .route-done {
   opacity: 1;
 }
 
 .route-todo {
-  opacity: 0.55;
-  animation-duration: 3.6s;
+  opacity: 0.56;
 }
 
-/* 航线上的方向小三角 */
+.route-active.route-next {
+  opacity: 0.92;
+}
+
 .route-arrow {
   fill: var(--coral);
   stroke: var(--line);
@@ -48,10 +160,34 @@
   stroke-linejoin: round;
 }
 
-/* ---------- 站点（点 + 地名胶囊） ---------- */
+/* ---------- 路线上的陆地动物圆徽 ---------- */
+
+.land-animal {
+  cursor: default;
+  transition: transform 0.2s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.land-animal circle:first-of-type {
+  transition: stroke 0.16s ease, fill 0.16s ease;
+}
+
+.land-animal:hover circle:first-of-type {
+  stroke: var(--coral-deep);
+  fill: var(--chip-warm);
+}
+
+/* ---------- 站点（点 + 四向地名胶囊） ---------- */
 
 .port {
   cursor: pointer;
+}
+
+.port.is-deco {
+  cursor: default;
+}
+
+.port-dot-ring {
+  pointer-events: none;
 }
 
 .port-dot {
@@ -64,7 +200,7 @@
 }
 
 .port:hover .port-dot {
-  transform: scale(1.3);
+  transform: scale(1.28);
 }
 
 .port:active .port-dot {
@@ -87,12 +223,10 @@
 
 .port:hover .port-cap {
   stroke: var(--coral);
+  transform: translateY(-1.5px);
 }
 
-/* 本航次到达的站点：橙色胶囊（淡橙底 + 珊瑚描边），字仍是深墨色保证对比度 */
 .port.active .port-cap {
-  fill: #ffdda8;
-  stroke: var(--coral-deep);
   stroke-width: 3;
 }
 
@@ -100,7 +234,6 @@
   fill: var(--coral);
 }
 
-/* 当前所在的站点：加一层脉冲光环 */
 .port-halo {
   fill: var(--coral);
   opacity: 0;
@@ -118,12 +251,9 @@
 }
 
 .port.is-focus .port-cap {
-  fill: var(--yellow);
-  stroke: var(--line);
   stroke-width: 3;
 }
 
-/* 别的航次才去的灰点：默认只露灰点，鼠标/键盘聚焦时才浮出浅色地名 */
 .port.off .port-dot {
   fill: #9fb6c2;
   stroke: #6f8b9b;
@@ -155,7 +285,6 @@
   opacity: 1;
 }
 
-/* 键盘焦点：胶囊描边转蓝，和 base.css 的虚线焦点环一起给出双重提示 */
 .port:hover .port-cap,
 .port:focus-visible .port-cap {
   stroke: var(--blue);
@@ -165,160 +294,8 @@
   stroke: var(--coral-deep);
 }
 
-/* ---------- 「找一找」目标 ---------- */
+/* ---------- 引导层：下一站声呐 + 落点涟漪 ---------- */
 
-.seek-ring {
-  fill: rgba(255, 201, 60, 0.16);
-  stroke: var(--yellow);
-  stroke-width: 5;
-  stroke-dasharray: 10 10;
-  stroke-linecap: round;
-  filter: drop-shadow(0 2px 0 var(--line));
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: spin 9s linear infinite;
-}
-
-.seek-target {
-  cursor: pointer;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pulse 1.9s ease-in-out infinite;
-}
-
-/* 目标的焦点提示放在光环上，避免 base.css 的方形 outline 压住图形 */
-.seek-target:focus-visible {
-  outline: none;
-}
-
-.seek-target:focus-visible .seek-ring {
-  stroke: var(--blue);
-  opacity: 1;
-}
-
-/* ---------- 宝船与云 ---------- */
-
-/* 船本身不接收指针事件，免得盖住下面的站点 */
-.ship {
-  pointer-events: none;
-}
-
-.float {
-  animation: bob 3.4s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.cloud {
-  animation: drift 24s ease-in-out infinite alternate;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.cloud.b {
-  animation-duration: 32s;
-  animation-delay: -6s;
-  animation-direction: alternate-reverse;
-}
-
-/* 装饰件一律不吃点击 */
-.deco {
-  pointer-events: none;
-}
-
-/* ---------- 关键帧 ---------- */
-
-/* 虚线往前流一格：15 + 13 = 28 */
-@keyframes sail {
-  to {
-    stroke-dashoffset: -28;
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes bob {
-
-  0%,
-  100% {
-    transform: translateY(-5px);
-  }
-
-  50% {
-    transform: translateY(4px);
-  }
-}
-
-@keyframes drift {
-  from {
-    transform: translateX(-15px);
-  }
-
-  to {
-    transform: translateX(17px);
-  }
-}
-
-@keyframes pulse {
-
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.075);
-  }
-}
-
-/* ============================================================
-   窄屏（手机）专用：地图可左右拖动查看
-   —— 1200×780 的 viewBox 在 340px 宽的容器里会让 13 单位的地名
-      缩到约 4px，孩子看不清。这里给地图一个最小宽度并允许横向拖动，
-      宽屏（>620px）完全不生效，行为与原来一致。
-   ============================================================ */
-.map-hint {
-  display: none;
-}
-
-@media (max-width: 620px) {
-  .map-wrap {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* 用 min-width 而不是 width：按规范 min-width 优先于 base.css 里的 max-width:100%，
-     不会被压回容器宽度 */
-  .map-wrap svg {
-    min-width: 640px;
-    max-width: none;
-  }
-
-  .map-hint {
-    display: block;
-    margin: 0;
-    padding: 7px 12px;
-    text-align: center;
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #8a6e50;
-    background: var(--paper-deep);
-    border-top: 3px dashed #e7cfa3;
-    line-height: 1.4;
-  }
-}
-
-/* ============================================================
-   引导层：下一站声呐 + 落点涟漪 + 未走航段的流动虚线
-   —— 目的只有一个：让人一眼看出「现在该点哪里」。
-   ============================================================ */
-
-/* 下一站：两圈向外扩散的声呐波，错开半个周期，形成持续的呼吸感 */
 .port-next-ring {
   fill: none;
   stroke: var(--coral);
@@ -341,12 +318,9 @@
 }
 
 .port.is-next .port-cap {
-  fill: var(--yellow);
-  stroke: var(--coral-deep);
   stroke-width: 3.5;
 }
 
-/* 点完一站的一次性涟漪：只在 is-focus 时挂载，重新挂载即重播 */
 .port-burst {
   fill: none;
   stroke: var(--coral-deep);
@@ -357,30 +331,101 @@
   pointer-events: none;
 }
 
-/* 还没走的下一段航线：沿用同一套虚线流动，只把速度提快、亮度提上来，
-   让人一眼看出「下一步正是这一段」 */
-.route-active.route-next {
-  opacity: 0.85;
-  animation-duration: 1.1s;
+/* ---------- 「找一找」目标 ---------- */
+
+.seek-ring {
+  fill: rgba(255, 201, 60, 0.16);
+  stroke: var(--yellow);
+  stroke-width: 5;
+  stroke-dasharray: 10 10;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 0 var(--line));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin var(--dur-spin, 9s) linear infinite;
 }
 
-/* 非本航次的港口只是背景信息：不改指针形状，也不抢注意力 */
-.port.is-deco {
-  cursor: default;
+.seek-target {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 1.9s ease-in-out infinite;
 }
 
-/* ============================================================
-   地图动效与天气（本次改造新增）
-   —— 只用 transform / opacity，不碰 filter 动画，不碰 SMIL。
-      减小动效统一由 base.css 收口；本文件末尾只做一件事：
-      在 reduced-motion 下把「动层」直接隐藏（静止时不需要它）。
-   ============================================================ */
+.seek-target:focus-visible {
+  outline: none;
+}
 
-/* ---------- 会动的浪：位移量 = pattern 周期 96px，循环无缝 ---------- */
+.seek-target:focus-visible .seek-ring {
+  stroke: var(--blue);
+  opacity: 1;
+}
+
+/* ---------- 宝船（摇晃 + 航行尾迹）与云 ---------- */
+
+.ship {
+  pointer-events: none;
+}
+
+.float {
+  animation: bob var(--ship-bob-dur, var(--dur-bob, 3.4s)) ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ship-wake {
+  opacity: 0.16;
+  transform: scaleX(0.65);
+  transform-box: fill-box;
+  transform-origin: right center;
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+.ship.is-sailing .ship-wake {
+  opacity: 0.92;
+  transform: scaleX(1.08);
+}
+
+.cloud {
+  animation: drift var(--dur-drift, 24s) ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cloud.b {
+  animation-duration: 32s;
+  animation-delay: -6s;
+  animation-direction: alternate-reverse;
+}
+
+.deco {
+  pointer-events: none;
+}
+
+/* ---------- W3 双层视差流动波浪 + 水面微光涟漪 ---------- */
+
 .waves-drift {
   pointer-events: none;
-  animation: wave-drift var(--wave-speed, 18s) linear infinite;
   will-change: transform;
+}
+
+.waves-slow {
+  animation: wave-drift var(--wave-slow, var(--wave-slow-cfg, 22s)) linear infinite;
+}
+
+.waves-fast {
+  animation: wave-drift-reverse var(--wave-fast, var(--wave-fast-cfg, 12s)) linear infinite;
+  animation-delay: -4s;
+}
+
+.water-shimmers {
+  pointer-events: none;
+}
+
+.water-shimmer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: water-shimmer 4.6s ease-in-out infinite;
 }
 
 @keyframes wave-drift {
@@ -393,51 +438,104 @@
   }
 }
 
-/* ---------- 海洋动物 ----------
-   位置一律由外层 <g transform="…"> 属性负责，这里只写 CSS 动画；
-   若把 CSS transform 加到那层 g 上，SVG 的 transform 属性会被覆盖，
-   动物会跳回画布原点。所以类名只挂在没有 transform 属性的 <image> 上。 */
+@keyframes wave-drift-reverse {
+  from {
+    transform: translateX(0) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-48px) translateY(2.5px);
+  }
+
+  to {
+    transform: translateX(-96px) translateY(0);
+  }
+}
+
+@keyframes water-shimmer {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: translateX(-6px) scaleX(0.88);
+  }
+
+  50% {
+    opacity: 0.48;
+    transform: translateX(6px) scaleX(1.08);
+  }
+}
+
+/* ---------- 海洋动物 ---------- */
 
 .swim-whale {
   transform-box: fill-box;
   transform-origin: center;
   animation: whale-swim 26s ease-in-out infinite;
+  animation-delay: -7s;
+}
+
+.whale-spout {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: whale-spout 26s ease-in-out infinite;
+  animation-delay: -7s;
 }
 
 @keyframes whale-swim {
-  0% {
-    opacity: 0.5;
-    transform: translate(0, 0) rotate(0deg);
-  }
-
-  14% {
-    opacity: 1;
-  }
-
-  38% {
-    opacity: 1;
-    transform: translate(26px, -10px) rotate(-1.5deg);
-  }
-
-  66% {
-    opacity: 1;
-    transform: translate(44px, 5px) rotate(1.5deg);
-  }
-
-  88% {
-    opacity: 0.5;
-  }
-
+  0%,
   100% {
-    opacity: 0.5;
-    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.28;
+    transform: translate(-18px, 10px) rotate(2deg);
+  }
+
+  18% {
+    opacity: 1;
+    transform: translate(0, -6px) rotate(-1.5deg);
+  }
+
+  46% {
+    opacity: 1;
+    transform: translate(24px, -2px) rotate(1.2deg);
+  }
+
+  74% {
+    opacity: 0.95;
+    transform: translate(38px, 6px) rotate(2.5deg);
+  }
+
+  90% {
+    opacity: 0.28;
+    transform: translate(12px, 12px) rotate(1deg);
+  }
+}
+
+@keyframes whale-spout {
+  0%,
+  16%,
+  44%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  26%,
+  36% {
+    opacity: 0.92;
+    transform: scale(1.05);
   }
 }
 
 .jump-dolphin {
   transform-box: fill-box;
   transform-origin: center;
-  animation: dolphin-jump 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation: dolphin-jump 9.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: -3s;
+}
+
+.dolphin-splash {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dolphin-splash 9.5s ease-out infinite;
   animation-delay: -3s;
 }
 
@@ -449,22 +547,42 @@
   }
 
   64% {
-    transform: translate(-16px, -24px) rotate(-16deg);
+    transform: translate(-15px, -22px) rotate(-15deg);
   }
 
   76% {
-    transform: translate(-32px, 2px) rotate(8deg) scaleY(0.92);
+    transform: translate(-30px, 2px) rotate(8deg) scaleY(0.92);
   }
 
   88% {
-    transform: translate(-38px, 0) rotate(0deg);
+    transform: translate(-34px, 0) rotate(0deg);
+  }
+}
+
+@keyframes dolphin-splash {
+  0%,
+  72%,
+  92%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  78% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+
+  90% {
+    opacity: 0;
+    transform: scale(1.7);
   }
 }
 
 .fly-gull {
   transform-box: fill-box;
   transform-origin: center;
-  animation: gull-float 5s ease-in-out infinite;
+  animation: gull-float 5.2s ease-in-out infinite;
   animation-delay: -1.5s;
 }
 
@@ -479,68 +597,123 @@
   }
 }
 
-/* ---------- 天气：由 .map-wrap 的 data-sea 驱动，只改变量 ---------- */
+.breathe-jelly {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jelly-breathe 6.5s ease-in-out infinite;
+}
+
+@keyframes jelly-breathe {
+  0%,
+  100% {
+    transform: scaleY(0.95) translateY(0);
+  }
+
+  50% {
+    transform: scaleY(1.05) translateY(-3px);
+  }
+}
+
+/* ---------- 史料天气系统 ---------- */
 
 .map-wrap {
-  --wave-speed: 18s;
+  --wave-slow: var(--wave-slow-cfg, 22s);
+  --wave-fast: var(--wave-fast-cfg, 12s);
   --sea-veil: 0;
-  --rain: 0;
+  --wind-opacity: 0;
+  --rain-opacity: 0;
+  --ship-bob-dur: var(--dur-bob, 3.4s);
+  --bob-y: 4px;
+  --bob-rot: 1deg;
 }
 
 .map-wrap[data-sea='monsoon'] {
-  --wave-speed: 12s;
-  --sea-veil: 0.12;
+  --wave-slow: 15s;
+  --wave-fast: 8.5s;
+  --sea-veil: 0.1;
+  --wind-opacity: 0.44;
+  --ship-bob-dur: 2.6s;
+  --bob-y: 5.5px;
+  --bob-rot: 2deg;
 }
 
 .map-wrap[data-sea='squall'] {
-  --wave-speed: 7s;
-  --sea-veil: 0.2;
-  --rain: 0.35;
+  --wave-slow: 9.5s;
+  --wave-fast: 5.5s;
+  --sea-veil: 0.22;
+  --rain-opacity: 0.24;
+  --ship-bob-dur: 1.9s;
+  --bob-y: 7px;
+  --bob-rot: 3.2deg;
 }
 
-/* 起风时云飘得快一点（只加时长变化，不新增元素） */
 .map-wrap[data-sea='monsoon'] .cloud {
-  animation-duration: 17s;
+  animation-duration: 16s;
 }
 
 .map-wrap[data-sea='squall'] .cloud {
-  animation-duration: 12s;
+  animation-duration: 11s;
 }
 
-.map-wrap[data-sea='squall'] .swim-whale {
-  animation-duration: 18s;
-}
-
-/* 氛围层：数值见 MapBoard 里的注释（有效不透明度 ≈ opacity × 渐变 stopOpacity） */
 .sea-weather {
   opacity: var(--sea-veil);
   pointer-events: none;
   transition: opacity 0.4s ease;
 }
 
-.sea-rain {
-  opacity: var(--rain);
+.sea-monsoon {
+  opacity: var(--wind-opacity);
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.wind-stream {
+  animation: wind-flow 3.6s linear infinite;
+}
+
+.wind-stream.wind-1 {
+  animation-duration: 4.4s;
+  animation-delay: -1.8s;
+}
+
+@keyframes wind-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -114;
+  }
+}
+
+.sea-rain-wrap {
+  opacity: var(--rain-opacity);
   pointer-events: none;
   transition: opacity 0.4s ease;
-  animation: rain-fall 1.1s linear infinite;
+}
+
+.sea-rain {
+  animation: rain-fall 0.95s linear infinite;
+  will-change: transform;
 }
 
 @keyframes rain-fall {
   from {
-    transform: translate(0, -40px);
+    transform: translate(0, 0);
   }
 
   to {
-    transform: translate(-8px, 0);
+    transform: translate(-12px, 44px);
   }
 }
 
-/* ---------- 海况提示：贴在探索条最左，说明「这一段海上现在什么天气」 ---------- */
+/* ---------- 海况可点击徽章 + 史料轻展开条 ---------- */
+
 .sea-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 10px;
+  gap: 6px;
+  padding: 4px 10px;
   font-size: var(--fs-xs);
   font-weight: 900;
   color: var(--ink);
@@ -548,6 +721,24 @@
   border: var(--stroke-sm) solid var(--line);
   border-radius: var(--r-pill);
   white-space: nowrap;
+  transition: transform var(--dur-1, 120ms) ease, background 0.16s ease;
+}
+
+.sea-chip:hover {
+  transform: translateY(-1px);
+}
+
+.sea-chip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sky);
+  border: 1.5px solid var(--line);
+}
+
+.sea-chip__caret {
+  font-size: 10px;
+  opacity: 0.72;
 }
 
 .sea-chip[data-sea='monsoon'] {
@@ -561,26 +752,139 @@
   border-color: var(--line);
 }
 
-/* 减少动效：动层直接不画（静止画面本来就不需要它们），功能与信息不变 */
+.sea-chip[data-sea='squall'] .sea-chip__dot {
+  background: var(--yellow);
+}
+
+.sea-note {
+  padding: 10px 20px;
+  background: #f4fbfe;
+  border-top: 3px dashed var(--sky);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.sea-note[data-sea='squall'] {
+  background: #edf2fb;
+  border-top-color: var(--blue);
+}
+
+.sea-note__body {
+  font-weight: 800;
+}
+
+.sea-note__src {
+  margin-top: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* ---------- 通用关键帧 ---------- */
+
+@keyframes sail {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(calc(var(--bob-y, 4px) * -1)) rotate(calc(var(--bob-rot, 1deg) * -1));
+  }
+
+  50% {
+    transform: translateY(var(--bob-y, 4px)) rotate(var(--bob-rot, 1deg));
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-14px);
+  }
+
+  to {
+    transform: translateX(16px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.075);
+  }
+}
+
+/* ---------- 窄屏（手机）：地图可左右拖动查看 ---------- */
+
+.map-hint {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .map-wrap {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .map-wrap svg {
+    min-width: 640px;
+    max-width: none;
+  }
+
+  .map-hint {
+    display: block;
+    margin: 0;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: var(--fs-xs);
+    font-weight: 800;
+    color: var(--ink-mute);
+    background: var(--paper-deep);
+    border-top: 3px dashed var(--paper-rule);
+    line-height: 1.4;
+  }
+}
+
+/* ---------- 减少动效：隐藏循环动层，保持清晰静帧 ---------- */
+
 @media (prefers-reduced-motion: reduce) {
   .waves-drift,
-  .sea-rain {
+  .water-shimmers,
+  .sea-monsoon,
+  .sea-rain-wrap,
+  .whale-spout,
+  .dolphin-splash {
     display: none;
   }
 
   .swim-whale,
   .jump-dolphin,
-  .fly-gull {
+  .fly-gull,
+  .breathe-jelly {
     opacity: 1;
     transform: none;
   }
 }
 
-/* 用户显式打开动效时，覆盖上一个媒体查询里的隐藏（选择器权重更高） */
-html[data-motion='on'] .waves-drift {
+html[data-motion='on'] .waves-drift,
+html[data-motion='on'] .water-shimmers,
+html[data-motion='on'] .sea-monsoon,
+html[data-motion='on'] .sea-rain-wrap,
+html[data-motion='on'] .whale-spout,
+html[data-motion='on'] .dolphin-splash {
   display: block;
-}
-
-html[data-motion='on'] .sea-rain {
-  display: inline;
 }

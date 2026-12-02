@@ -36,32 +36,21 @@
   box-shadow: inset -4px 0 6px -3px rgba(90, 64, 44, 0.35);
 }
 
-/* 纸叠：右侧露出两层纸边，暗示后面还有页 */
-.hb::before,
+/* 纸叠：右侧露出两层纸边，顺着圆角自然裁切，暗示后面还有页 */
 .hb::after {
   content: '';
   position: absolute;
-  right: 0;
+  inset: 0 0 0 auto;
+  z-index: var(--z-content);
+  width: 8px;
   pointer-events: none;
-  border-radius: 0 var(--r-card) var(--r-card) 0;
-}
-
-.hb::before {
-  inset: 10px 4px 10px auto;
-  width: 6px;
-  background: var(--white-warm);
-  border: 2px solid var(--card-line);
-  border-left: none;
-  opacity: 0.9;
-}
-
-.hb::after {
-  inset: 16px 2px 16px auto;
-  width: 4px;
-  background: var(--paper);
-  border: 2px solid var(--card-line);
-  border-left: none;
-  opacity: 0.65;
+  background: linear-gradient(
+    90deg,
+    var(--card-line) 0 1.5px,
+    var(--white-warm) 1.5px 4.5px,
+    var(--card-line) 4.5px 6px,
+    var(--paper) 6px 8px
+  );
 }
 
 /* ---------- 手册主体 ---------- */
@@ -72,8 +61,11 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  padding: var(--gap-sm) var(--gap) var(--gap-sm) var(--gap-sm);
+  /* 左留 16px、右留 24px（含 8px 纸叠），内容区在顶页左右对称 */
+  padding: var(--gap-sm) 24px var(--gap-sm) 16px;
   outline: none;
+  /* 中缝阴影：紧贴书脊贯穿整页高度，像纸张自然弯进装订处 */
+  box-shadow: inset 12px 0 12px -10px rgba(90, 64, 44, 0.26);
   /* 纵向滚动交还页面，横向交给翻页手势 */
   touch-action: pan-y;
   user-select: none;
@@ -120,13 +112,13 @@
 
 /* ---------- 页 ---------- */
 .hb__page {
+  display: flex;
   flex: 1;
+  flex-direction: column;
   min-height: 0;
   overflow: hidden;
   font-size: var(--fs-base);
   line-height: 1.5;
-  /* 中缝阴影：靠脊一侧压一层，像纸张弯进书脊 */
-  box-shadow: inset 14px 0 14px -12px rgba(90, 64, 44, 0.32);
 }
 
 .hb__page--next {
@@ -212,15 +204,16 @@
   white-space: nowrap;
 }
 
-/* 右下折角：视觉 12px，命中区 28px，手指也点得到 */
+/* 右下折角：紧贴顶页右下角（纸叠左侧），视觉 12px，命中区 28px */
 .hb__corner {
   position: absolute;
-  right: 0;
+  right: 8px;
   bottom: 0;
-  z-index: var(--z-content);
+  z-index: calc(var(--z-content) + 1);
   width: 28px;
   height: 28px;
   padding: 0;
+  cursor: pointer;
   background: transparent;
   border: none;
 }
@@ -233,7 +226,7 @@
   width: 0;
   height: 0;
   border-style: solid;
-  border-width: 0 0 14px 14px;
+  border-width: 0 0 12px 12px;
   border-color: transparent transparent var(--paper-edge) transparent;
   filter: drop-shadow(-1px -1px 0 rgba(90, 64, 44, 0.45));
   transition: transform var(--dur-2, 200ms) ease, border-color var(--dur-2, 200ms) ease;
@@ -321,7 +314,8 @@
 .hb-sea {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  /* 标题与正文之间要留出「一行是标题」的呼吸，2px 会让两行挤成一段 */
+  gap: 4px;
   padding: 8px 12px;
   margin-top: var(--gap-xs);
   border: var(--stroke-sm) dashed var(--rule-warm);
@@ -440,4 +434,28 @@
 .hb__foot {
   padding-top: 4px;
   margin-top: 4px;
+}
+
+/* ============================================================
+   页高撑满
+   —— 手册高度被 .hb 固定住（必须矮于地图，翻页也不能跳高），
+      但内容少的页（实测第 1 页 227px、第 4 页 135px，页高 316px）
+      如果全堆在顶部，页脚上方就会剩一大片空白，看着像没写完。
+      做法：页根节点吃满页高，把富余高度均摊进块间距，
+      整页铺满，不出现一处突兀的大洞。
+   ============================================================ */
+.hb-leg,
+.hb-events,
+.hb-animals {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 第 1 页（航程）与第 3 页（大事）的块数与页高不成比例，
+   把富余高度均摊到块间距上：整页铺满，不留一处突兀的大洞。 */
+.hb-leg,
+.hb-events {
+  justify-content: space-between;
 }

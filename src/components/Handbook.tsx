@@ -294,11 +294,7 @@ function LegPage({ voyage }: { voyage: Voyage }): JSX.Element {
       <div className="dossier__depart">
         <div className="k">出发年份</div>
         <div className="v">{voyage.depart}</div>
-        <div className="u">
-          {voyage.era}
-          <br />
-          {voyage.scale}
-        </div>
+        <div className="u">{voyage.scale}</div>
       </div>
 
       <p className="hb-note">{voyage.short}</p>

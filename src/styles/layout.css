@@ -68,13 +68,11 @@
   right: 0;
   bottom: 0;
   height: 12px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--coral) 0 26px,
-    var(--yellow) 26px 52px,
-    var(--green) 52px 78px,
-    #5bb6e0 78px 104px
-  );
+  background: repeating-linear-gradient(90deg,
+      var(--coral) 0 26px,
+      var(--yellow) 26px 52px,
+      var(--green) 52px 78px,
+      #5bb6e0 78px 104px);
   opacity: 0.55;
   z-index: 1;
 }
@@ -287,9 +285,9 @@
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
-  padding: 12px 20px;
+  padding: 8px 20px;
   background: var(--paper-deep);
-  border-top: 4px dashed var(--paper-rule);
+  border-top: 3px dashed var(--paper-rule);
 }
 
 .lg {
@@ -434,6 +432,7 @@
   .stage {
     grid-template-columns: minmax(0, 1fr) minmax(280px, 0.68fr);
   }
+
   .vbtns {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -455,12 +454,13 @@
     order: 1;
   }
 
-  .panel {
+  /* 单列时右栏变成横排两张卡，把竖向长度换成横向宽度。
+     必须用 .stage > .panel：panels.css 在 layout.css 之后加载，且把 .panel
+     定义成 display:flex，同优先级的 .panel 会被它按加载顺序压掉，
+     结果 grid 断点失效、只剩 align-items:start 生效 ——
+     卡片会退化成 fit-content 宽度（右边缘参差，手册还会随翻页内容变宽变窄）。 */
+  .stage>.panel {
     order: 2;
-  }
-
-  /* 单列时右栏变成横排两张卡，把竖向长度换成横向宽度 */
-  .panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
@@ -470,7 +470,7 @@
 
 /* 620 以下再回到一列一卡：两列会把每张卡压到 150px，没法读 */
 @media (max-width: 620px) {
-  .panel {
+  .stage>.panel {
     grid-template-columns: 1fr;
   }
 }
@@ -479,21 +479,26 @@
   .page {
     padding: 16px 16px 40px;
   }
+
   .hero {
     padding: 18px 18px 24px;
     border-radius: 24px;
   }
+
   .hero__ship {
     width: 48px;
     height: 48px;
     border-radius: 14px;
   }
+
   .vbtns {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .section {
     padding: 16px 14px;
   }
+
   .explorer__progress {
     width: 100%;
   }

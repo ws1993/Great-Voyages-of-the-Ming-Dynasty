@@ -89,6 +89,7 @@ svg {
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
+
   html:not([data-motion='on']) *,
   html:not([data-motion='on']) *::before,
   html:not([data-motion='on']) *::after {
@@ -98,12 +99,17 @@ svg {
   }
 
   html:not([data-motion='on']) .waves-drift,
-  html:not([data-motion='on']) .sea-rain {
+  html:not([data-motion='on']) .water-shimmers,
+  html:not([data-motion='on']) .sea-monsoon,
+  html:not([data-motion='on']) .sea-rain-wrap {
     display: none;
   }
 }
 
-/* 用户显式打开动效时，这两层要恢复显示（其余规则本来就没隐藏它们） */
-html[data-motion='on'] .waves-drift {
+/* 用户显式打开动效时，动层恢复显示 */
+html[data-motion='on'] .waves-drift,
+html[data-motion='on'] .water-shimmers,
+html[data-motion='on'] .sea-monsoon,
+html[data-motion='on'] .sea-rain-wrap {
   display: block;
 }
