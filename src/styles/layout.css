@@ -123,12 +123,14 @@
   box-shadow: 0 4px 0 var(--lock);
 }
 
-/* ---------- 主舞台 ---------- */
+/* ---------- 主舞台 ----------
+   两块（本程目标 + 航海手册）与地图板等高：栅格默认拉伸，右栏吃满行高，
+   手册用 flex 承接剩余高度，右列底边与地图板底边对齐。 */
 .stage {
   display: grid;
   grid-template-columns: minmax(0, 1.62fr) minmax(320px, 1fr);
   gap: var(--gap);
-  align-items: start;
+  align-items: stretch;
   margin-bottom: var(--gap);
 }
 

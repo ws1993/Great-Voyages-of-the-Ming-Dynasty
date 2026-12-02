@@ -55,13 +55,13 @@ export function TopBar({
 
       <div className="hero__brand">
         <span className="hero__ship" aria-hidden="true">
-          <IconArt kind="ship" size={54} decorative />
+          <IconArt kind="ship" size={42} decorative />
         </span>
         <div className="hero__id">
-          <span className="hero__kicker">小小航海家</span>
-          <h1>
-            郑和下西洋 <span>七次远航</span>
-          </h1>
+          <div className="hero__head">
+            <span className="hero__kicker">小小航海家</span>
+            <h1>郑和下西洋 <span>七次远航</span></h1>
+          </div>
           <p className="hero__meta">1405—1433 · 二十八年 · 七下西洋</p>
         </div>
       </div>

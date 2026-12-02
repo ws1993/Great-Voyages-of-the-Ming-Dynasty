@@ -179,14 +179,46 @@ export function StoryCard({ voyage }: { voyage: Voyage }): JSX.Element {
    三、动物详情弹层
    ============================================================ */
 
+function SoundWaveIcon({ playing }: { playing: boolean }): JSX.Element {
+  if (playing) {
+    return (
+      <span className="sound-wave" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+    )
+  }
+  return (
+    <svg className="sound-ico" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+      <path
+        d="M3 7.5h3.2L10.5 4v12l-4.3-3.5H3z"
+        fill="currentColor"
+      />
+      <path
+        d="M13.3 7.2a4 4 0 0 1 0 5.6M15.6 5a7 7 0 0 1 0 10"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
 export function AnimalSheet({
   animal,
+  playingId,
+  onToggleSound,
   onClose,
 }: {
   animal: Animal | null
+  playingId: string | null
+  onToggleSound: (id: string) => void
   onClose: () => void
 }): JSX.Element | null {
   if (!animal) return null
+  const isPlaying = playingId === animal.id
 
   return (
     <div className="animal-sheet" onClick={onClose} role="presentation">
@@ -201,7 +233,13 @@ export function AnimalSheet({
           ✕
         </button>
 
-        <div className="animal-sheet__art">
+        <button
+          type="button"
+          className={'animal-sheet__art' + (isPlaying ? ' is-playing' : '')}
+          onClick={() => onToggleSound(animal.id)}
+          aria-label={isPlaying ? `停止播放${animal.name}的叫声` : `播放${animal.name}的叫声`}
+          aria-pressed={isPlaying}
+        >
           <Art
             spec={{
               id: 'animal.' + animal.id,
@@ -212,11 +250,22 @@ export function AnimalSheet({
             }}
             size={132}
           />
-        </div>
+        </button>
 
-        <div className="animal-sheet__name">
-          {animal.name}
-          {animal.alias && <span className="animal-sheet__alias">明朝叫它「{animal.alias}」</span>}
+        <div className="animal-sheet__header">
+          <div className="animal-sheet__name">
+            {animal.name}
+            {animal.alias && <span className="animal-sheet__alias">明朝叫它「{animal.alias}」</span>}
+          </div>
+          <button
+            type="button"
+            className={'animal-sound-btn' + (isPlaying ? ' is-playing' : '')}
+            onClick={() => onToggleSound(animal.id)}
+            aria-pressed={isPlaying}
+          >
+            <SoundWaveIcon playing={isPlaying} />
+            <span>{isPlaying ? '正在叫… 点一下停' : '听听叫声'}</span>
+          </button>
         </div>
 
         <div className="animal-sheet__row">
@@ -250,10 +299,14 @@ function badgeUnlocked(v: Voyage, progress: Progress): boolean {
 
 export function Collection({
   progress,
+  playingAnimalId,
   onOpenAnimal,
+  onToggleAnimalSound,
 }: {
   progress: Progress
+  playingAnimalId: string | null
   onOpenAnimal: (id: string) => void
+  onToggleAnimalSound: (id: string) => void
 }): JSX.Element {
   const badgeCount = VOYAGES.filter((v) => badgeUnlocked(v, progress)).length
   const animalCount = ANIMALS.filter((a) => progress.animals.includes(a.id)).length
@@ -298,35 +351,52 @@ export function Collection({
           <span className="collection__count">
             已收集 {animalCount}/{ANIMALS.length}
           </span>
+          {animalCount > 0 && <span className="collection__hint">点喇叭听叫声</span>}
         </div>
         <div className="badges">
           {ANIMALS.map((a) => {
             const open = progress.animals.includes(a.id)
+            const isPlaying = playingAnimalId === a.id
             return (
-              <button
-                key={a.id}
-                type="button"
-                className={'ccard ' + (open ? 'is-unlocked' : 'is-locked')}
-                onClick={() => open && onOpenAnimal(a.id)}
-                aria-label={open ? `打开${a.name}的图鉴` : `${a.name}还没收集到`}
-              >
-                <span className="ccard__art">
-                  <Art
-                    spec={{
-                      id: 'animal.' + a.id,
-                      figure: a.figure,
-                      tone: a.tone,
-                      accent: a.accent,
-                      label: a.name.slice(0, 2),
-                    }}
-                    size={48}
-                  />
-                </span>
-                <span className="ccard__name">{open ? a.name : '？？？'}</span>
-                <span className="ccard__desc">
-                  {open ? '已收进图鉴' : `第 ${ANIMAL_FIRST_VOYAGE[a.id] ?? 1} 次航行才能遇到`}
-                </span>
-              </button>
+              <div key={a.id} className="ccard-wrap">
+                <button
+                  type="button"
+                  className={
+                    'ccard ' + (open ? 'is-unlocked' : 'is-locked') + (isPlaying ? ' is-playing' : '')
+                  }
+                  onClick={() => open && onOpenAnimal(a.id)}
+                  aria-label={open ? `打开${a.name}的图鉴` : `${a.name}还没收集到`}
+                >
+                  <span className="ccard__art">
+                    <Art
+                      spec={{
+                        id: 'animal.' + a.id,
+                        figure: a.figure,
+                        tone: a.tone,
+                        accent: a.accent,
+                        label: a.name.slice(0, 2),
+                      }}
+                      size={48}
+                    />
+                  </span>
+                  <span className="ccard__name">{open ? a.name : '？？？'}</span>
+                  <span className="ccard__desc">
+                    {open ? '已收进图鉴' : `第 ${ANIMAL_FIRST_VOYAGE[a.id] ?? 1} 次航行才能遇到`}
+                  </span>
+                </button>
+                {open && (
+                  <button
+                    type="button"
+                    className={'ccard__sound' + (isPlaying ? ' is-playing' : '')}
+                    onClick={() => onToggleAnimalSound(a.id)}
+                    aria-label={isPlaying ? `停止播放${a.name}的叫声` : `听${a.name}的叫声`}
+                    aria-pressed={isPlaying}
+                    title={isPlaying ? '点一下停止' : '听叫声（约 5 秒）'}
+                  >
+                    <SoundWaveIcon playing={isPlaying} />
+                  </button>
+                )}
+              </div>
             )
           })}
         </div>

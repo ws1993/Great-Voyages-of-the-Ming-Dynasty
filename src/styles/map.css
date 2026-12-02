@@ -2,10 +2,10 @@
    航海图（MapBoard）专用样式
    —— 覆盖航线、四向地名胶囊、沿线陆地动物圆徽、寻宝目标、
       宝船尾迹与摇晃、W3 双层视差波浪 + 流光微闪、海洋动物、
-      史料天气（季风/风浪）、海况史料条与地图配置条。
+     史料天气（季风/风浪）、海况史料条与地图配置悬浮面板。
    ============================================================ */
 
-/* ---------- 顶栏右侧 + 地图配置条 ---------- */
+/* ---------- 顶栏右侧 + 地图配置（悬浮面板） ---------- */
 
 .board-top__right {
   display: flex;
@@ -39,13 +39,67 @@
 }
 
 .map-cfg-bar {
+  /* 批注 1：由内联展开条改为悬浮面板 —— 挂在顶栏下方浮在地图上，展开不再挤压地图高度 */
+  position: absolute;
+  top: calc(100% + 8px);
+  /* 右移让开画框右上角的缩放控件（34px 宽 + 12px 边距 + 12px 气口） */
+  right: 58px;
+  z-index: calc(var(--z-sticky) + 2);
+  width: min(600px, calc(100% - 78px));
+  max-height: min(56vh, 420px);
+  overflow: auto;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  padding: 10px 20px;
-  background: #fff4da;
-  border-bottom: 3px dashed var(--paper-rule);
+  align-items: flex-start;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: var(--stroke-md) solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--elev-3), var(--shadow-float);
+  transform-origin: top right;
+  animation: map-cfg-pop var(--dur-2, 180ms) var(--ease-out, ease) both;
+}
+
+/* 弹出：从按钮下方展开，只走位移与透明度，不做缩放（缩放会让 chip 文字发糊） */
+@keyframes map-cfg-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  /* 动效降级：直接落位，不位移 */
+  html:not([data-motion='on']) .map-cfg-bar {
+    animation: none;
+  }
+}
+
+/* 定位上下文：配置面板与尖角都以顶栏底边为基准浮在地图上 */
+.board-head {
+  position: relative;
+}
+
+/* 指向按钮的尖角：只在面板展开时绘制（画在顶栏与面板之间，下半截被面板压住即成箭头） */
+.board-head:has(.map-cfg-bar)::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 4px);
+  right: 66px;
+  width: 12px;
+  height: 12px;
+  background: var(--paper);
+  border-top: var(--stroke-md) solid var(--line);
+  border-left: var(--stroke-md) solid var(--line);
+  border-radius: 3px 0 0 0;
+  transform: rotate(45deg);
 }
 
 .map-cfg-group {
@@ -1697,7 +1751,7 @@
   cursor: grabbing;
 }
 
-/* 缩放按钮组：贴在画框右上角 */
+/* 缩放按钮组：贴在画框右上角，静置自动淡出，交互或聚焦即唤醒 */
 .map-zoom {
   position: absolute;
   top: 12px;
@@ -1707,6 +1761,10 @@
   flex-direction: column;
   gap: 6px;
   line-height: 1;
+  transform-origin: top right;
+  transition:
+    opacity 280ms var(--ease-out, ease),
+    transform 280ms var(--ease-out, ease);
 }
 
 .map-zoom__btn {
@@ -1717,7 +1775,11 @@
   font-size: var(--fs-md);
   font-weight: 900;
   color: var(--ink);
+  /* 半透明暖白 + 轻模糊：压住的那一小块地图仍透出轮廓；color-mix 不支持时退回纯暖白 */
   background: var(--white-warm);
+  background: color-mix(in srgb, var(--white-warm) 78%, transparent);
+  backdrop-filter: blur(3px) saturate(1.15);
+  -webkit-backdrop-filter: blur(3px) saturate(1.15);
   border: var(--stroke-sm) solid var(--line);
   border-radius: var(--r-sm);
   box-shadow: var(--elev-1);
@@ -1741,6 +1803,19 @@
   cursor: not-allowed;
 }
 
+/* 静置淡出：只降透明度与轻微回缩，命中区原样保留，淡出状态下第一下点击直接生效 */
+.map-zoom[data-idle='on'] {
+  opacity: 0.25;
+  transform: scale(0.92);
+}
+
+/* 兜底唤醒：状态位没来得及切换时，悬停或键盘聚焦必须立刻恢复可读 */
+.map-zoom[data-idle='on']:hover,
+.map-zoom[data-idle='on']:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
 /* ---------- 地图操作提示 ---------- */
 
 .map-hint {
@@ -1761,6 +1836,18 @@
   .map-wrap svg {
     min-width: 100%;
     max-width: 100%;
+  }
+
+  /* 画框只有 ~226px 高：竖条控件收到 64px（30×2 + gap 4），默认态仅剩 ＋/－ 两键 */
+  .map-zoom {
+    top: 8px;
+    right: 8px;
+    gap: 4px;
+  }
+
+  .map-zoom__btn {
+    width: 30px;
+    height: 30px;
   }
 }
 
@@ -1804,6 +1891,15 @@
 
   html:not([data-motion='on']) .map-view {
     transition: none;
+  }
+
+  /* 静置淡出降级：只保留明暗变化，取消位移与回缩 */
+  html:not([data-motion='on']) .map-zoom {
+    transition-property: opacity;
+  }
+
+  html:not([data-motion='on']) .map-zoom[data-idle='on'] {
+    transform: none;
   }
 }
 

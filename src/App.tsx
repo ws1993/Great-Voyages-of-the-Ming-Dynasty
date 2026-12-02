@@ -23,7 +23,7 @@ import { useMotionPreference } from './lib/motion'
 import { Handbook } from './components/Handbook'
 import { QuizCard, TaskCard } from './components/Games'
 
-import { useProgress, useSound, useToast } from './lib/hooks'
+import { useAnimalSound, useProgress, useSound, useToast } from './lib/hooks'
 
 /** 可以用弹层打开的内容种类；null 表示没有弹层 */
 type ModalKind = 'task' | 'quiz' | 'story' | 'codex' | 'timeline' | 'log' | null
@@ -43,6 +43,14 @@ export default function App(): JSX.Element {
   const { motionOn, systemReduced, setMotion } = useMotionPreference()
   const { play: sound } = useSound(progress.sound)
   const { message, notify } = useToast()
+  const handleAnimalSoundMuted = useCallback(() => {
+    notify('声音已关闭，点右上角喇叭打开声音就能听叫声啦')
+  }, [notify])
+  const {
+    playingId: playingAnimalId,
+    toggle: toggleAnimalSound,
+    stop: stopAnimalSound,
+  } = useAnimalSound(progress.sound, handleAnimalSoundMuted)
 
   /* ---------- 界面状态 ---------- */
   // 初始航次取自存档：刷新后回到上次看到的那一程
@@ -65,7 +73,15 @@ export default function App(): JSX.Element {
   const taskDone = progress.taskDone[voyageN] === true
   const quizDone = progress.quizDone[voyageN] === true
 
-  const closeModal = useCallback(() => setModal(null), [])
+  const closeModal = useCallback(() => {
+    stopAnimalSound()
+    setModal(null)
+  }, [stopAnimalSound])
+
+  const closeAnimalSheet = useCallback(() => {
+    stopAnimalSound()
+    setSheetAnimal(null)
+  }, [stopAnimalSound])
 
   /* ---------- 统计 ---------- */
   const { stars, badges, doneByVoyage } = useMemo(() => {
@@ -223,11 +239,11 @@ export default function App(): JSX.Element {
   useEffect(() => {
     if (!sheetAnimal) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSheetAnimal(null)
+      if (e.key === 'Escape') closeAnimalSheet()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [sheetAnimal])
+  }, [sheetAnimal, closeAnimalSheet])
 
   /* ---------- 「找一找」任务：目标画在地图上 ---------- */
   const seekTask =
@@ -373,7 +389,12 @@ export default function App(): JSX.Element {
       <Modal open={modal === 'codex'} title="航海图鉴" size="lg" onClose={closeModal}>
         <Collection
           progress={progress}
-          onOpenAnimal={(id) => setSheetAnimal(ANIMAL_MAP[id] ?? null)}
+          playingAnimalId={playingAnimalId}
+          onOpenAnimal={(id) => {
+            stopAnimalSound()
+            setSheetAnimal(ANIMAL_MAP[id] ?? null)
+          }}
+          onToggleAnimalSound={toggleAnimalSound}
         />
       </Modal>
 
@@ -387,7 +408,12 @@ export default function App(): JSX.Element {
         <LogList log={progress.log} />
       </Modal>
 
-      <AnimalSheet animal={sheetAnimal} onClose={() => setSheetAnimal(null)} />
+      <AnimalSheet
+        animal={sheetAnimal}
+        playingId={playingAnimalId}
+        onToggleSound={toggleAnimalSound}
+        onClose={closeAnimalSheet}
+      />
       <Toast message={message} />
     </div>
   )

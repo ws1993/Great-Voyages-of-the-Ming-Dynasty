@@ -7,7 +7,7 @@
  * - 每次切换航次，自动将本程路线对应的动物安放到相应地块上；
  * - 宝船沿真实曲线航行并按切线自动左右转向，兼容站内动效开关与系统 reduced-motion。
  */
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, JSX } from 'react'
 import { VOYAGES } from '../data/voyages'
 import type { Voyage } from '../data/voyages'
@@ -38,6 +38,8 @@ export type { MapConfig, PartialMapConfig, SeekState }
 
 const CN_NUM = ['一', '二', '三', '四', '五', '六', '七']
 const SHIP_MS = 760
+/** 缩放控件静置多久后淡出（ms）：期间任何地图交互立刻唤醒 */
+const ZOOM_IDLE_MS = 2400
 
 const easeInOutCubic = (t: number): number =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
@@ -250,8 +252,32 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
 
   const hideGiraffeForSeek = Boolean(seek && !seek.done && seek.kind === 'giraffe')
 
+  /* ---------- 缩放控件静置淡出：交互即唤醒，命中区不受透明度影响 ---------- */
+  const [zoomIdle, setZoomIdle] = useState(false)
+  const zoomIdleTimer = useRef(0)
+
+  const wakeZoom = useCallback(() => {
+    window.clearTimeout(zoomIdleTimer.current)
+    setZoomIdle(false)
+    zoomIdleTimer.current = window.setTimeout(() => setZoomIdle(true), ZOOM_IDLE_MS)
+  }, [])
+
+  useEffect(() => {
+    const el = mapView.wrapRef.current
+    if (!el) return
+    const events = ['pointerdown', 'pointermove', 'wheel', 'dblclick'] as const
+    for (const name of events) el.addEventListener(name, wakeZoom, { passive: true })
+    wakeZoom()
+    return () => {
+      for (const name of events) el.removeEventListener(name, wakeZoom)
+      window.clearTimeout(zoomIdleTimer.current)
+    }
+  }, [mapView.wrapRef, wakeZoom])
+
   return (
     <div className="board">
+      {/* 顶栏与配置面板共用定位上下文：面板浮在地图上方，不再挤压地图高度 */}
+      <div className="board-head">
       <div className="board-top">
         <div className="board-title">
           <b>航海图</b>
@@ -373,6 +399,7 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
           </div>
         </div>
       )}
+      </div>
 
       <div
         ref={mapView.wrapRef}
@@ -427,7 +454,14 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
         </svg>
 
         {/* ---------- 缩放 / 复位（贴在画框右上角） ---------- */}
-        <div className="map-zoom" role="group" aria-label="地图缩放与复位">
+        <div
+          className="map-zoom"
+          data-idle={zoomIdle ? 'on' : 'off'}
+          role="group"
+          aria-label="地图缩放与复位"
+          onFocus={wakeZoom}
+          onClick={wakeZoom}
+        >
           <button
             type="button"
             className="map-zoom__btn"
@@ -448,38 +482,39 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
           >
             －
           </button>
-          <button
-            type="button"
-            className="map-zoom__btn map-zoom__btn--reset"
-            onClick={mapView.reset}
-            disabled={mapView.isDefault}
-            aria-label="回到初始视角"
-            title="回到初始视角"
-          >
-            <svg width={16} height={16} viewBox="0 0 16 16" aria-hidden="true">
-              <path
-                d="M2.6 8.4 L8 3.6 L13.4 8.4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M4.6 8.3 V13 H11.4 V8.3"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
+          {!mapView.isDefault && (
+            <button
+              type="button"
+              className="map-zoom__btn map-zoom__btn--reset"
+              onClick={mapView.reset}
+              aria-label="回到初始视角"
+              title="回到初始视角"
+            >
+              <svg width={16} height={16} viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M2.6 8.4 L8 3.6 L13.4 8.4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M4.6 8.3 V13 H11.4 V8.3"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          )}
         </div>
       </div>
 
       <p className="map-hint" aria-hidden="true">
-        拖动查看 · 滚轮或双指缩放 · 双击放大 · 右上角小房子回到初始视角
+        拖动查看 · 滚轮或双指缩放 · 双击放大 · 放大后右上角会多出小房子，点它回到初始视角
       </p>
       {/* ---------- 探索控制条 ---------- */}
       <div className="explorer">

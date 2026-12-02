@@ -15,8 +15,10 @@
   position: relative;
   display: flex;
   min-width: 0;
-  /* 必须矮于地图内容区，右栏总高才不会把首屏拉长 */
-  height: clamp(300px, 46vh, 420px);
+  /* 与地图板等高：手册吃掉右栏剩余高度（.stage 拉伸），只保留可读下限 */
+  flex: 1 1 auto;
+  height: auto;
+  min-height: clamp(260px, 34vh, 380px);
   padding: 0;
   overflow: hidden;
   /* 封面板：比内页纸色深一档，纸页才像"压"在封面上 */

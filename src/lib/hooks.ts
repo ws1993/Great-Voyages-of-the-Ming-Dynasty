@@ -395,6 +395,81 @@ export function useSound(enabled: boolean): { play: (kind: SoundKind) => void } 
 }
 
 /* ============================================================
+   二之二、动物叫声播放（静态 MP3，单轨互斥）
+   ============================================================ */
+
+/** 获取某只动物的叫声音频地址（兼容 base: './' 与任意子目录部署） */
+export function animalSoundUrl(id: string): string {
+  return `${import.meta.env.BASE_URL}sounds/animals/${id}.mp3`
+}
+
+export function useAnimalSound(
+  enabled: boolean,
+  onMuted?: () => void,
+): {
+  playingId: string | null
+  toggle: (animalId: string) => void
+  stop: () => void
+} {
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const [playingId, setPlayingId] = useState<string | null>(null)
+
+  const stop = useCallback(() => {
+    const el = audioRef.current
+    if (el) {
+      el.pause()
+      el.currentTime = 0
+      el.onended = null
+      el.onerror = null
+    }
+    setPlayingId(null)
+  }, [])
+
+  // 全局静音切关时，正在播放的动物叫声也立刻停下
+  useEffect(() => {
+    if (!enabled) stop()
+  }, [enabled, stop])
+
+  const toggle = useCallback(
+    (animalId: string) => {
+      if (!enabled) {
+        onMuted?.()
+        return
+      }
+      if (playingId === animalId) {
+        stop()
+        return
+      }
+      stop()
+      try {
+        const audio = new Audio(animalSoundUrl(animalId))
+        audioRef.current = audio
+        audio.onended = () => {
+          if (audioRef.current === audio) setPlayingId(null)
+        }
+        audio.onerror = () => {
+          if (audioRef.current === audio) setPlayingId(null)
+        }
+        setPlayingId(animalId)
+        const p = audio.play()
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (audioRef.current === audio) setPlayingId(null)
+          })
+        }
+      } catch {
+        setPlayingId(null)
+      }
+    },
+    [enabled, onMuted, playingId, stop],
+  )
+
+  useEffect(() => stop, [stop])
+
+  return { playingId, toggle, stop }
+}
+
+/* ============================================================
    三、提示气泡
    ============================================================ */
 

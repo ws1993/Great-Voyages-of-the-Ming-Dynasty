@@ -502,11 +502,36 @@ details.fact p {
 .animal-sheet__art {
   display: flex;
   justify-content: center;
+  width: 100%;
   background: linear-gradient(160deg, #fff3d0, #ffe6c2);
   border: var(--stroke-sm) dashed #dfbf8a;
   border-radius: var(--r-md);
   padding: 12px;
   margin-bottom: 16px;
+  cursor: pointer;
+  transition: transform var(--dur-1, 120ms) ease, border-color var(--dur-1, 120ms) ease,
+    box-shadow var(--dur-1, 120ms) ease;
+}
+
+.animal-sheet__art:hover {
+  border-color: var(--coral);
+  transform: translateY(-2px);
+}
+
+.animal-sheet__art.is-playing {
+  border-style: solid;
+  border-color: var(--coral);
+  background: linear-gradient(160deg, #fff0b8, #ffd9c7);
+  box-shadow: 0 0 0 4px rgba(255, 116, 87, 0.18);
+}
+
+.animal-sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
 }
 
 .animal-sheet__name {
@@ -516,7 +541,91 @@ details.fact p {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 4px;
+}
+
+.animal-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: var(--fs-sm);
+  font-weight: 900;
+  color: var(--ink);
+  background: var(--yellow);
+  border: var(--stroke-sm) solid var(--line);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-yellow);
+  cursor: pointer;
+  transition: transform var(--dur-1, 120ms) ease, background var(--dur-1, 120ms) ease,
+    box-shadow var(--dur-1, 120ms) ease;
+}
+
+.animal-sound-btn:hover {
+  transform: translateY(-1px);
+  background: #ffd35c;
+}
+
+.animal-sound-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--yellow-deep);
+}
+
+.animal-sound-btn.is-playing {
+  color: #fff;
+  background: var(--coral);
+  box-shadow: var(--shadow-coral);
+}
+
+.animal-sound-btn.is-playing:active {
+  box-shadow: 0 1px 0 var(--coral-deep);
+}
+
+.sound-ico {
+  flex: none;
+  display: block;
+}
+
+.sound-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  width: 14px;
+  justify-content: center;
+}
+
+.sound-wave i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: soundBar 0.72s ease-in-out infinite alternate;
+}
+
+.sound-wave i:nth-child(2) {
+  height: 12px;
+  animation-delay: 0.16s;
+}
+
+.sound-wave i:nth-child(3) {
+  height: 8px;
+  animation-delay: 0.32s;
+}
+
+@keyframes soundBar {
+  from {
+    transform: scaleY(0.4);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-wave i {
+    animation: none;
+  }
 }
 
 .animal-sheet__alias {
@@ -598,10 +707,27 @@ details.fact p {
   padding: 4px 12px;
 }
 
+.collection__hint {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
 .badges {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 12px;
+}
+
+.ccard-wrap {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.ccard-wrap .ccard {
+  width: 100%;
 }
 
 .ccard {
@@ -626,6 +752,46 @@ details.fact p {
 .ccard.is-unlocked {
   border-color: var(--yellow);
   box-shadow: 0 4px 0 #e5bc55;
+}
+
+.ccard.is-playing {
+  border-color: var(--coral);
+  box-shadow: 0 4px 0 var(--coral-deep);
+}
+
+.ccard__sound {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  border: var(--stroke-xs) solid var(--line);
+  box-shadow: 0 2px 0 var(--yellow-deep);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform var(--dur-1, 120ms) ease, background var(--dur-1, 120ms) ease;
+}
+
+.ccard__sound:hover {
+  transform: scale(1.08);
+  background: #ffd35c;
+}
+
+.ccard__sound:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ccard__sound.is-playing {
+  background: var(--coral);
+  color: #fff;
+  box-shadow: 0 2px 0 var(--coral-deep);
 }
 
 .ccard__art {
@@ -770,11 +936,16 @@ table.timeline-table tr.is-current td {
 }
 
 /* ---------- 提示气泡 ---------- */
+/* 隐藏态必须整体离开视口。原先用 translate(-50%, -140%)：只按自身高度上推，
+   空气泡仅 30px 高，24px 的顶距抵消不了，底部 12px 长期露在屏幕顶端，
+   成了页面顶部一条「黑色胶囊 + 黄描边」的视觉残留。 */
 .toast {
   position: fixed;
   left: 50%;
   top: 24px;
-  transform: translate(-50%, -140%);
+  transform: translate(-50%, calc(-100% - 32px));
+  opacity: 0;
+  pointer-events: none;
   background: var(--ink);
   color: #ffe9b8;
   border: 3px solid var(--yellow);
@@ -783,7 +954,7 @@ table.timeline-table tr.is-current td {
   font-size: 14px;
   font-weight: 900;
   z-index: 90;
-  transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+  transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.2s ease;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
   max-width: min(90vw, 520px);
   text-align: center;
@@ -791,6 +962,7 @@ table.timeline-table tr.is-current td {
 
 .toast.show {
   transform: translate(-50%, 0);
+  opacity: 1;
 }
 
 @keyframes fadeIn {
@@ -842,21 +1014,54 @@ table.timeline-table tr.is-current td {
    ============================================================ */
 
 .hero--bar {
-  padding: 16px 24px 20px;
+  padding: 16px 24px;
   align-items: center;
+}
+
+/* 品牌块要有明确的可分配宽度：否则标题会被右侧读数挤成两行，
+   顶栏反而更高。min-width 同时决定窄屏时读数是否另起一行。 */
+.hero--bar .hero__brand {
+  flex: 1 1 auto;
+  min-width: min(420px, 100%);
+}
+
+/* 第一行：徽标与标题同行（原本徽标独占一行，是顶栏偏高的主因） */
+.hero__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  min-width: 0;
 }
 
 .hero__id {
   min-width: 0;
 }
 
+/* 船图缩一号（58 → 48），与压缩后的两行文字同高 */
+.hero--bar .hero__ship {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+/* 徽标缩成小标签，贴在标题前面 */
+.hero--bar .hero__kicker {
+  font-size: var(--fs-xs);
+  padding: 3px 10px;
+  margin-bottom: 0;
+  box-shadow: 0 2px 0 var(--coral-deep);
+}
+
 .hero--bar h1 {
-  font-size: clamp(23px, 2.3vw, 31px);
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.15;
   letter-spacing: 0.5px;
 }
 
+/* 与标题行只留 2px，行距不再把顶栏撑高 */
 .hero__meta {
-  margin-top: 4px;
+  margin-top: 2px;
   font-size: var(--fs-sm);
   font-weight: 800;
   color: var(--ink-faint);
