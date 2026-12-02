@@ -184,7 +184,13 @@ export function Handbook({
 
   return (
     <section className="hb card" aria-label="航海手册">
-      <div className="hb__spine" aria-hidden="true" />
+      {/* 线装脊：四枚线眼均分脊高（缝线由 CSS 斜纹绘制，不占 DOM） */}
+      <div className="hb__spine" aria-hidden="true">
+        <span className="hb__eye" />
+        <span className="hb__eye" />
+        <span className="hb__eye" />
+        <span className="hb__eye" />
+      </div>
 
       <div
         className={'hb__body' + (dragging ? ' is-dragging' : '')}

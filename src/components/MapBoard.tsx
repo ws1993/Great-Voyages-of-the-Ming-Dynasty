@@ -31,6 +31,7 @@ import {
 import { MapPorts, MapSeekTarget } from './map/MapPorts'
 import type { SeekState } from './map/MapPorts'
 import { MapRoutes, MapShip, SHIP_SCALE } from './map/MapRoutes'
+import { useMapView } from './map/useMapView'
 import '../styles/map.css'
 
 export type { MapConfig, PartialMapConfig, SeekState }
@@ -77,6 +78,7 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
   const [seaOpen, setSeaOpen] = useState(false)
   const [cfgOpen, setCfgOpen] = useState(false)
   const [userCfg, setUserCfg] = useState<PartialMapConfig>({})
+  const mapView = useMapView()
 
   const activeConfig = useMemo<MapConfig>(() => {
     const withProp = resolveMapConfig(DEFAULT_MAP_CONFIG, config)
@@ -372,7 +374,14 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
         </div>
       )}
 
-      <div className="map-wrap" data-sea={sea} style={waterVars}>
+      <div
+        ref={mapView.wrapRef}
+        className={`map-wrap${mapView.isPannable ? ' is-pannable' : ''}${mapView.isPanning ? ' is-panning' : ''}`}
+        data-sea={sea}
+        data-zoom={mapView.isPannable ? 'on' : 'off'}
+        style={waterVars}
+        {...mapView.handlers}
+      >
         <svg
           className="map-svg"
           viewBox="0 0 1200 780"
@@ -380,46 +389,98 @@ export function MapBoard(props: MapBoardProps): JSX.Element {
           aria-label={`郑和${voyageLabel}航海图：从${startPort.name}出发向西航行，共 ${stops.length} 站，最远到${port(stops[stops.length - 1]).name}`}
         >
           <MapDefs />
-          <MapOceanAndWeather config={activeConfig} />
-          <MapLandLayer config={activeConfig} />
-          <MapDecorations config={activeConfig} />
-          <MapLandAnimals
-            voyage={voyage}
-            config={activeConfig}
-            hideGiraffeForSeek={hideGiraffeForSeek}
-          />
-          <MapRoutes
-            stops={stops}
-            legs={legs}
-            ghostRoute={ghostRoute}
-            reachedIdx={reachedIdx}
-            nextIdx={nextIdx}
-            config={activeConfig}
-            legRefs={legRefs}
-            trackRef={trackRef}
-          />
-          <MapSeekTarget seek={seek} />
-          <MapShip shipRef={shipRef} startPort={startPort} />
-          <MapPorts
-            stops={stops}
-            visitedSet={visitedSet}
-            focus={focus}
-            nextTarget={nextTarget}
-            config={activeConfig}
-            onPortClick={onPortClick}
-          />
-          <MapTopOverlay
-            voyageLabel={voyageLabel}
-            years={voyage.years}
-            showDecorations={activeConfig.layers.decorations}
-          />
+          <g className="map-view" ref={mapView.zoomRef}>
+            <MapOceanAndWeather config={activeConfig} />
+            <MapLandLayer config={activeConfig} />
+            <MapDecorations config={activeConfig} />
+            <MapLandAnimals
+              voyage={voyage}
+              config={activeConfig}
+              hideGiraffeForSeek={hideGiraffeForSeek}
+            />
+            <MapRoutes
+              stops={stops}
+              legs={legs}
+              ghostRoute={ghostRoute}
+              reachedIdx={reachedIdx}
+              nextIdx={nextIdx}
+              config={activeConfig}
+              legRefs={legRefs}
+              trackRef={trackRef}
+            />
+            <MapSeekTarget seek={seek} />
+            <MapShip shipRef={shipRef} startPort={startPort} />
+            <MapPorts
+              stops={stops}
+              visitedSet={visitedSet}
+              focus={focus}
+              nextTarget={nextTarget}
+              config={activeConfig}
+              onPortClick={onPortClick}
+            />
+            <MapTopOverlay
+              voyageLabel={voyageLabel}
+              years={voyage.years}
+              showDecorations={activeConfig.layers.decorations}
+            />
+          </g>
         </svg>
+
+        {/* ---------- 缩放 / 复位（贴在画框右上角） ---------- */}
+        <div className="map-zoom" role="group" aria-label="地图缩放与复位">
+          <button
+            type="button"
+            className="map-zoom__btn"
+            onClick={mapView.zoomIn}
+            disabled={!mapView.canZoomIn}
+            aria-label="放大地图"
+            title="放大"
+          >
+            ＋
+          </button>
+          <button
+            type="button"
+            className="map-zoom__btn"
+            onClick={mapView.zoomOut}
+            disabled={!mapView.canZoomOut}
+            aria-label="缩小地图"
+            title="缩小"
+          >
+            －
+          </button>
+          <button
+            type="button"
+            className="map-zoom__btn map-zoom__btn--reset"
+            onClick={mapView.reset}
+            disabled={mapView.isDefault}
+            aria-label="回到初始视角"
+            title="回到初始视角"
+          >
+            <svg width={16} height={16} viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M2.6 8.4 L8 3.6 L13.4 8.4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M4.6 8.3 V13 H11.4 V8.3"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <p className="map-hint" aria-hidden="true">
-        ← 左右拖动，看整张航海图 →
+        拖动查看 · 滚轮或双指缩放 · 双击放大 · 右上角小房子回到初始视角
       </p>
-
       {/* ---------- 探索控制条 ---------- */}
       <div className="explorer">
         {seaHere && (

@@ -1662,35 +1662,105 @@
   }
 }
 
-/* ---------- 窄屏（手机）：地图可左右拖动查看 ---------- */
+/* ---------- 交互视口：缩放 / 平移 ---------- */
 
-.map-hint {
-  display: none;
+/* 内容图层：CSS 变换按 viewBox 用户单位作用，原点固定在 (0,0)，与视口数学保持一致 */
+.map-view {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 320ms var(--ease-out, cubic-bezier(0.22, 0.61, 0.36, 1));
+  will-change: transform;
 }
 
+.map-wrap {
+  overflow: hidden; /* 放大后由画框裁切，不撑破版面 */
+  touch-action: pan-y; /* 手机上竖向留给页面滚动，横向拖动与双指缩放交给地图 */
+  /* 拖动时不要顺手把地名/史料文字刷成蓝色选区；pointer-events 保持默认，
+     地图上的港口、声呐目标等要素依旧可点击、可聚焦 */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none; /* iOS 长按不弹「拷贝/查询」气泡 */
+}
+
+/* SVG 文本在部分内核里不随祖先继承 user-select，单独兜一层 */
+.map-svg text {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.map-wrap.is-pannable {
+  cursor: grab;
+}
+
+.map-wrap.is-panning {
+  cursor: grabbing;
+}
+
+/* 缩放按钮组：贴在画框右上角 */
+.map-zoom {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1;
+}
+
+.map-zoom__btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-md);
+  font-weight: 900;
+  color: var(--ink);
+  background: var(--white-warm);
+  border: var(--stroke-sm) solid var(--line);
+  border-radius: var(--r-sm);
+  box-shadow: var(--elev-1);
+  transition: transform var(--dur-1, 120ms) var(--ease-out, ease),
+    background var(--dur-1, 120ms) var(--ease-out, ease);
+}
+
+.map-zoom__btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--chip-warm);
+}
+
+.map-zoom__btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--paper-edge);
+}
+
+.map-zoom__btn:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ---------- 地图操作提示 ---------- */
+
+.map-hint {
+  display: block;
+  margin: 0;
+  padding: 8px 16px;
+  text-align: center;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-mute);
+  background: var(--paper-deep);
+  border-top: 3px dashed var(--paper-rule);
+  line-height: 1.4;
+}
+
+/* 窄屏：地图不再靠横向滚动，改为视口内缩放平移 */
 @media (max-width: 620px) {
-  .map-wrap {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-
   .map-wrap svg {
-    min-width: 640px;
-    max-width: none;
-  }
-
-  .map-hint {
-    display: block;
-    margin: 0;
-    padding: 8px 12px;
-    text-align: center;
-    font-size: var(--fs-xs);
-    font-weight: 800;
-    color: var(--ink-mute);
-    background: var(--paper-deep);
-    border-top: 3px dashed var(--paper-rule);
-    line-height: 1.4;
+    min-width: 100%;
+    max-width: 100%;
   }
 }
 
@@ -1730,6 +1800,10 @@
   html:not([data-motion='on']) .route-arrow {
     opacity: 1;
     transform: none;
+  }
+
+  html:not([data-motion='on']) .map-view {
+    transition: none;
   }
 }
 

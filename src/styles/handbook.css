@@ -1,9 +1,13 @@
 /* ============================================================
-   航海手册（Handbook）
-   —— 右栏辅助位（视觉权重 L2：4px 描边 / 18px 圆角 / --elev-3），
+   航海手册（Handbook）—— 线装册页形态
+   —— 右栏辅助位（视觉权重 L2：4px 描边 / 3px 圆角 / --elev-3），
       比地图板（L1：5px / 30px / --elev-4）矮一档，永远不抢主体。
 
-   手感四件套：书脊、纸叠、中缝阴影、右下折角。
+   书感靠三件实物，不是靠"内部贴一条竖条"：
+   1) 靛蓝布脊 + 四枚线眼 + 斜向缝线（装订处是结构，不是装饰条）；
+   2) 页内版心框（册页才有的页框，把"页"和"面板"分开）；
+   3) 书口纸叠 + 右下折角（页边与"可翻"的物理证据）。
+   圆角必须小：书的边是直的，圆角一大就退回贴纸面板。
    页内不滚动：翻页是唯一前进方式（scrollbar 会把它退化成普通面板）。
    ============================================================ */
 
@@ -15,23 +19,66 @@
   height: clamp(300px, 46vh, 420px);
   padding: 0;
   overflow: hidden;
-  background: var(--paper-deep);
+  /* 封面板：比内页纸色深一档，纸页才像"压"在封面上 */
+  background: linear-gradient(180deg, #f3e3c0 0%, #eddcb8 100%);
   border: 4px solid var(--line);
-  border-radius: var(--r-card);
+  border-radius: 3px;
+  /* 只用全站硬投影：模糊投影会在地图板旁形成一条 20px 暗带，读作"脏边" */
   box-shadow: var(--elev-3);
 }
 
-/* 书脊：左侧深色条 + 一道内阴影，暗示装订 */
+/* 书签缎带：从封面顶部垂下、落在书口一侧，最省的一笔「这是本书」 */
+.hb::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 9px;
+  z-index: calc(var(--z-content) + 1);
+  width: 11px;
+  height: 42px;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--coral-deep) 0%, var(--coral) 100%);
+  box-shadow: -2px 2px 0 rgba(90, 64, 44, 0.22);
+}
+
+/* 书脊：靛蓝布脊，四枚线眼均分脊高，缝线由斜纹绘制（线装册页的装订处） */
 .hb__spine {
   position: relative;
   flex: none;
-  width: 12px;
-  background: linear-gradient(90deg,
-      var(--paper-edge) 0%,
-      #e8d4b0 42%,
-      #d2b58a 100%);
-  border-right: 2px solid rgba(90, 64, 44, 0.28);
-  box-shadow: inset -4px 0 6px -3px rgba(90, 64, 44, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 24px;
+  padding: 9% 0;
+  background: linear-gradient(180deg, #3d5fa2 0%, #2c4687 42%, #233c74 100%);
+  box-shadow:
+    inset -3px 0 0 rgba(0, 0, 0, 0.22),
+    inset 3px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* 缝线：沿脊的稀疏斜纹；密了就成斜纹布，像印刷贴图而不像手缝 */
+.hb__spine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    52deg,
+    transparent 0 14px,
+    rgba(255, 253, 240, 0.5) 14px 15.4px
+  );
+}
+
+/* 线眼：麻线穿过的孔，内凹 + 一圈极细的高光边 */
+.hb__eye {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1b2c55;
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 /* 纸叠：右侧露出两层纸边，顺着圆角自然裁切，暗示后面还有页 */
@@ -49,7 +96,7 @@
       var(--paper) 6px 8px);
 }
 
-/* ---------- 手册主体 ---------- */
+/* ---------- 手册主体（内页） ---------- */
 .hb__body {
   position: relative;
   z-index: var(--z-content);
@@ -57,15 +104,32 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  /* 左留 16px、右留 24px（含 8px 纸叠），内容区在顶页左右对称 */
+  /* 左留 16px、右留 24px（含 8px 书口纸叠），内容区在顶页左右对称 */
   padding: var(--gap-sm) 24px var(--gap-sm) 16px;
   outline: none;
-  /* 中缝阴影：紧贴书脊贯穿整页高度，像纸张自然弯进装订处 */
-  box-shadow: inset 12px 0 12px -10px rgba(90, 64, 44, 0.26);
+  /* 内页必须是纸色：封面底色只在脊外露出，内页要"白"才有页的实感 */
+  background: var(--paper-deep);
+  /* 脊与页的分界：一道浅线 + 极轻的渗暗（线装册页不靠重阴影造缝） */
+  border-left: 2px solid #dcc59b;
+  box-shadow: inset 6px 0 8px -6px rgba(74, 53, 39, 0.28);
   /* 纵向滚动交还页面，横向交给翻页手势 */
   touch-action: pan-y;
   user-select: none;
   perspective: 1200px;
+}
+
+/* 版心框：册页四周的细双线 —— 把「一页纸」和「一块面板」彻底分开 */
+.hb__body::before {
+  content: '';
+  position: absolute;
+  inset: 6px 8px;
+  z-index: var(--z-deco);
+  border-radius: 1px;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 1.5px #dcc59b,
+    inset 0 0 0 2.5px rgba(255, 253, 240, 0.7),
+    inset 0 0 0 3.5px rgba(220, 197, 155, 0.5);
 }
 
 .hb__body:focus-visible {
