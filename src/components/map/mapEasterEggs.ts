@@ -148,7 +148,7 @@ export const EASTER_EGGS: Record<EasterEggId, EasterEggDef> = {
     sound: 'egg-depot',
     lines: [
       '叮叮当当！宝船厂正在造大船～',
-      '一艘大宝船足有四十多丈长呢！',
+      '一艘大宝船，是当时世界上最大的木帆船！',
       '船坞炊烟升起，新船快下水啦',
     ],
   },
