@@ -243,9 +243,8 @@ export function VoyageDock({
                 className={'vbtn' + (isOn ? ' on' : '') + (isDone ? ' done' : '')}
                 data-n={v.n}
                 aria-current={isOn}
-                aria-label={`第 ${v.n} 次远航 ${v.years} · 徽章「${v.badge.name}」${
-                  isDone ? '已点亮' : '还没点亮'
-                }`}
+                aria-label={`第 ${v.n} 次远航 ${v.years} · 徽章「${v.badge.name}」${isDone ? '已点亮' : '还没点亮'
+                  }`}
                 onClick={() => onSelect(v.n)}
               >
                 <span className="vn">第{v.n}次</span>
